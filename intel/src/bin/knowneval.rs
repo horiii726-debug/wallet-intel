@@ -15,7 +15,8 @@ use std::process::Command;
 use intel::types::{SLOTS_PER_10MIN, SLOT_S};
 
 const GAP_SLOTS: u64 = SLOTS_PER_10MIN;
-const HORIZONS_S: [u64; 2] = [3600, 600];
+/// owner 12 Dec: also 1 day and 6 hours ("not 1 hour, 1 day"); the live table stays the 1 h one
+const HORIZONS_S: [u64; 4] = [86_400, 21_600, 3600, 600];
 
 /// Logistic regression on the wallet's create history (`intel::kfeat`) against the bucket table, on the SAME newest
 /// 40 % of creates. Installed only when its log-loss is lower with a 95 % interval below 0 (whole wallets resampled).

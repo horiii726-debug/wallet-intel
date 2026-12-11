@@ -3,6 +3,50 @@
 Program `knowneval` (rules in its header). Creates 34420, wallets 7455, capture gaps > 10 min: 12 (total 18620 min).
 Train = first 20652 creates (labels censored at the split), test = last 13768.
 
+## Horizon 1440 min
+
+Test: 11151 labelled examples (2617 censored), 11151 positives. Brier 0.0000 vs constant baseline 0.0000 (train rate 1.000).
+
+| k (creates so far) | train n | predicted p | test n | test actual | |diff| |
+|---|--:|--:|--:|--:|--:|
+| 1 | 1700 | 0.999 | 698 | 1.000 | 0.001 |
+| 2 | 1167 | 0.999 | 517 | 1.000 | 0.001 |
+| 3-4 | 1624 | 0.999 | 774 | 1.000 | 0.001 |
+| 5-9 | 2422 | 1.000 | 1336 | 1.000 | 0.000 |
+| 10+ | 8303 | 1.000 | 7826 | 1.000 | 0.000 |
+
+| τ | alerts (test) | precision | test creates warned (recall) | median lead s |
+|--:|--:|--:|--:|--:|
+| 0.0 | 11151 | 1.000 | 11434 of 13768 = 83.0 % | 69 |
+| 0.3 | 11151 | 1.000 | 11434 of 13768 = 83.0 % | 69 |
+| 0.5 | 11151 | 1.000 | 11434 of 13768 = 83.0 % | 69 |
+| 0.7 | 11151 | 1.000 | 11434 of 13768 = 83.0 % | 69 |
+| 0.8 | 11151 | 1.000 | 11434 of 13768 = 83.0 % | 69 |
+
+Gates: positives ≥ 30 true · Brier < baseline false · calibration ≤ 0.10 true → **FAIL**
+
+## Horizon 360 min
+
+Test: 11236 labelled examples (2532 censored), 11150 positives. Brier 0.0076 vs constant baseline 0.0077 (train rate 1.000).
+
+| k (creates so far) | train n | predicted p | test n | test actual | |diff| |
+|---|--:|--:|--:|--:|--:|
+| 1 | 1666 | 0.999 | 753 | 0.927 | 0.072 |
+| 2 | 1154 | 0.999 | 526 | 0.981 | 0.018 |
+| 3-4 | 1615 | 0.999 | 785 | 0.986 | 0.013 |
+| 5-9 | 2399 | 1.000 | 1341 | 0.996 | 0.003 |
+| 10+ | 8282 | 1.000 | 7831 | 0.999 | 0.001 |
+
+| τ | alerts (test) | precision | test creates warned (recall) | median lead s |
+|--:|--:|--:|--:|--:|
+| 0.0 | 11236 | 0.992 | 11388 of 13768 = 82.7 % | 69 |
+| 0.3 | 11236 | 0.992 | 11388 of 13768 = 82.7 % | 69 |
+| 0.5 | 11236 | 0.992 | 11388 of 13768 = 82.7 % | 69 |
+| 0.7 | 11236 | 0.992 | 11388 of 13768 = 82.7 % | 69 |
+| 0.8 | 11236 | 0.992 | 11388 of 13768 = 82.7 % | 69 |
+
+Gates: positives ≥ 30 true · Brier < baseline true · calibration ≤ 0.10 true → **PASS**
+
 ## Horizon 60 min
 
 Test: 13125 labelled examples (643 censored), 10814 positives. Brier 0.0955 vs constant baseline 0.1471 (train rate 0.778).

@@ -1,0 +1,53 @@
+# Corong: transfer (Alg 1) -> riwayat pengirim (Alg 2) -> ML-1 -> ML-2 -> RAM (execcards 1796989233391)
+
+Urutan ketat: sebuah transfer baru dinilai ML-2 dan disimpan SETELAH Algoritma 2 (riwayat Helius) selesai untuk pengirimnya.
+
+- Helius di .rpc.env: **ada**
+- pengirim yang sudah selesai ditelusuri: 249
+- pengirim baru dikirim ke antrean Algoritma 2 kali ini: 0
+
+| tahap | jumlah |
+|---|--:|
+| transfer calon yang dinilai ML-1 (`ml_scores`) | 9835 |
+| menunggu Algoritma 2 (riwayat Helius belum selesai) | 9631 |
+| sudah bikin coin (kartu selesai) | 90 |
+| ML-2 belum lolos uji | 86 |
+| ML-1: peluang bikin coin di bawah batas | 28 |
+| **wallet di RAM (exec_cards)** | **0** |
+
+- batas ML-1 (`alg4_min_p_create`): 0.05
+- ML-2: belum lolos uji (daftar kosong)
+- ML-3: belum lolos uji (tidak ada keputusan BELI)
+- yang tidak layak hanya disimpan di DuckDB `transfer_archive` (bahan latihan), tidak dimuat ke RAM.
+- catatan evaluasi `ml_decision_log` (SEMUA keputusan, bagus dan jelek, dengan model yang memutuskan): 9848 baris, 13 baru kali ini.
+- order beli belum dikirim oleh program: `live sniper` mencatat keputusan BELI/LEWATI ke `alg4_hits`.
+
+## Prediksi ML-2 (bayangan): SHADOW 1796988207 (lolos uji: tidak)
+
+Peluang coin dari wallet penerima naik >= 2x, dari rapor pengirim (gRPC + Helius). **Hanya prediksi: tidak memutuskan RAM** sampai modelnya lolos uji.
+
+- transfer yang pengirimnya selesai Algoritma 2: 120
+- ambang (dari data validasi): 1.000 -> akan masuk RAM: **0**, tidak: 120
+
+| peluang ML-2 | peluang ML-1 | pengirim | penerima | creator yang pernah didanai | coin mereka | coin jelek / selesai dinilai | keputusan bayangan | status sekarang |
+|--:|--:|---|---|--:|--:|--:|---|---|
+| 26.1 % | 1.5 % | F7p3..gmNe | HsDC..EtW1 | 1 | 1 | - (belum ada) | tidak | ML-1: peluang bikin coin di bawah batas |
+| 26.1 % | 0.8 % | F7p3..gmNe | BHDL..GnLp | 1 | 1 | - (belum ada) | tidak | ML-1: peluang bikin coin di bawah batas |
+| 24.6 % | 0.5 % | ASTy..iaJZ | Cpwj..tFtA | 2 | 2 | 2 / 2 | tidak | ML-1: peluang bikin coin di bawah batas |
+| 22.6 % | 0.6 % | F7p3..gmNe | BK89..AfRm | 1 | 1 | - (belum ada) | tidak | ML-1: peluang bikin coin di bawah batas |
+| 21.9 % | 0.7 % | F7p3..gmNe | BrbN..ZUAV | 1 | 1 | - (belum ada) | tidak | ML-1: peluang bikin coin di bawah batas |
+| 21.8 % | 15.2 % | ASTy..iaJZ | 9qh5..J5R6 | 4 | 4 | 2 / 2 | tidak | ML-2 belum lolos uji |
+| 19.5 % | 0.9 % | ASTy..iaJZ | AKKk..6w8C | 2 | 2 | 2 / 2 | tidak | ML-1: peluang bikin coin di bawah batas |
+| 19.5 % | 0.6 % | ASTy..iaJZ | 5HvP..1wrt | 2 | 2 | 2 / 2 | tidak | ML-1: peluang bikin coin di bawah batas |
+| 17.8 % | 0.7 % | F7p3..gmNe | 139M..Ea4r | 5 | 17 | - (belum ada) | tidak | ML-1: peluang bikin coin di bawah batas |
+| 17.4 % | 6.6 % | 3bwC..jEHR | 43FA..35Hg | 0 | 0 | - (belum ada) | tidak | ML-2 belum lolos uji |
+| 17.4 % | 7.5 % | CVvG..SKcm | E8QD..gR2U | 0 | 0 | - (belum ada) | tidak | ML-2 belum lolos uji |
+| 17.4 % | 5.0 % | 3bwC..jEHR | 2oJZ..DEzb | 0 | 0 | - (belum ada) | tidak | ML-2 belum lolos uji |
+| 17.4 % | 98.6 % | GJju..5NaE | GYug..4AhX | 0 | 0 | - (belum ada) | tidak | sudah bikin coin (kartu selesai) |
+| 17.4 % | 7.4 % | 3bwC..jEHR | H5BD..XcdF | 0 | 0 | - (belum ada) | tidak | ML-2 belum lolos uji |
+| 17.1 % | 14.4 % | ASTy..iaJZ | 7pat..9y4t | 4 | 4 | 2 / 2 | tidak | ML-2 belum lolos uji |
+| 14.6 % | 0.8 % | ASTy..iaJZ | 5PYt..siVe | 2 | 2 | 2 / 2 | tidak | ML-1: peluang bikin coin di bawah batas |
+| 13.6 % | 3.0 % | 3bwC..jEHR | 2UPz..Mt4s | 0 | 0 | - (belum ada) | tidak | ML-1: peluang bikin coin di bawah batas |
+| 13.6 % | 86.2 % | BTf4..sadd | JDd3..CJPN | 0 | 0 | - (belum ada) | tidak | sudah bikin coin (kartu selesai) |
+| 13.6 % | 88.7 % | FM1Y..Jgke | EJCK..1Eqd | 0 | 0 | - (belum ada) | tidak | sudah bikin coin (kartu selesai) |
+| 12.1 % | 14.4 % | FM1Y..Jgke | BVMo..w9No | 1 | 4 | - (belum ada) | tidak | ML-2 belum lolos uji |

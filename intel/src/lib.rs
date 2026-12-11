@@ -1,0 +1,64 @@
+//! Wallet-intel track (spec 01, SOP 02). Standard library only.
+//! Data flow: TxSource (gRPC later) → capture::Engine → decode (IDL) → store (raw/staging/intel)
+//! → loader::load → World → features::run (as-of pipeline) → model / snapshot / replay.
+#![allow(clippy::needless_range_loop, clippy::too_many_arguments, clippy::type_complexity)]
+
+pub mod alg4;
+pub mod bt;
+pub mod calib;
+pub mod capture;
+pub mod catboost;
+pub mod classes;
+pub mod clean;
+pub mod codec;
+pub mod config;
+pub mod dataset;
+pub mod decode;
+pub mod devqual;
+pub mod evidence;
+pub mod exit;
+pub mod f1;
+pub mod famcheck;
+pub mod features;
+pub mod funder;
+pub mod gbdt;
+pub mod gates;
+pub mod graph;
+pub mod grpc_live;
+pub mod h2;
+pub mod hazard;
+pub mod hist;
+pub mod hyp;
+pub mod iforest;
+pub mod idl;
+pub mod inflate;
+pub mod json;
+pub mod kfeat;
+pub mod killtest;
+pub mod known;
+pub mod label;
+pub mod linalg;
+pub mod live_sink;
+pub mod loader;
+pub mod markov;
+pub mod netfeat;
+pub mod measure;
+pub mod outcome;
+pub mod pcreate;
+pub mod q4;
+pub mod qualify;
+pub mod replay;
+pub mod sim;
+pub mod trade_label;
+pub mod reputation;
+pub mod rng;
+pub mod roles;
+pub mod snapshot;
+pub mod stats;
+pub mod store;
+pub mod survival;
+pub mod trade;
+pub mod txview;
+pub mod types;
+pub mod uf;
+

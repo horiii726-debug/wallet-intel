@@ -1,0 +1,26 @@
+coin_outcome ok
+creator_coin_behavior ok
+creator_profile_v2 ok
+creator_profiles ok
+early_trades ok
+exec_cards ok
+family_links ok
+funder_queue ok
+funding_pos ok
+funding_pos_v2 ok
+launches ok
+migrations ok
+ml_decision_log ok
+ml_predictions ok
+ml_scores ok
+scores ok
+sim_trades ok
+slot_times ok
+trades ok
+transfer_archive ok
+transfers_neg ok
+transfers_neg_v2 ok
+transfers_sample ok
+watch_hits ok
+xfer_index ok
+EXPORT_DONE

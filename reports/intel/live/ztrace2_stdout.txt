@@ -1,0 +1,4 @@
+ztrace: 59511 wallets to trace (funder_queue, highest p_create first, not traced before), max 700; create index 6863 wallets since 1795819972
+0: ok 1 with creators 1 failed 0; day calls left Some(16)
+16: key 1 at its reserve, switching to key 2
+20: ok 21 with creators 3 failed 0; day calls left Some(296)

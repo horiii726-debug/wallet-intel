@@ -1,0 +1,18 @@
+# mltrain p_create (1796008416)
+
+- data: 61 positives / 411 negatives (neg weight 100); time split train 330 / test 142 rows
+- TEST (newest 30 %): 25 positives; AUC 0.849; log-loss 0.0135 vs constant prior 0.0155 (+13.0 %); top-10: 10 positives, prior-corrected precision 1.000; top-100: 24 positives, prior-corrected precision 0.003; 
+- FUNDER-DISJOINT test: 18 positives; AUC 0.841; log-loss 0.0092 vs 0.0130; top-10: 8 positives, prior-corrected precision 0.038; top-100: 17 positives, prior-corrected precision 0.002; 
+- verdict: NOT USED: fewer than 30 test positives
+- strongest features: b_creates_before +1.27, fam_moons +0.48, nonce +0.34, log_fam_creators +0.30, log_sol +0.26, log_a_since_prev -0.22, a_out_1h -0.18, round_01 +0.18
+- model file data/intel/models/p_create_1796008416.txt
+
+# mltrain p_create (1796012018)
+
+- data: 533 positives / 666 negatives (neg weight 100); time split train 839 / test 360 rows
+- TEST (newest 30 %): 159 positives; AUC 0.887; log-loss 0.0474 vs constant prior 0.0459 (-3.2 %); top-10: 8 positives, prior-corrected precision 0.038; top-100: 85 positives, prior-corrected precision 0.054; 
+- FUNDER-DISJOINT test: 109 positives; AUC 0.900; log-loss 0.0347 vs 0.0374; top-10: 7 positives, prior-corrected precision 0.023; top-100: 83 positives, prior-corrected precision 0.047; 
+- verdict: NOT USED: not better than the prior
+- strongest features: b_creates_before +1.03, log_fam_creators +1.02, fam_moons +0.99, log_cu_price +0.47, round_001 +0.30, log_b_pre -0.29, fam_hops -0.26, nonce +0.26
+- model file data/intel/models/p_create_1796012018.txt
+

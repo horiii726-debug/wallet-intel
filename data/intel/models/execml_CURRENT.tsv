@@ -1,0 +1,3 @@
+execml v1
+model	GBDT
+features	dev_trades_known_log,dev_win_post,dev_mean_net,family_trades_known_log,family_win_post,last_dev_win,last_dev_loss,plan_s_log,plan_from_wallet,plan_from_family,launches_before_log,launches_24h_log,min_since_prev_log,dev_buy_sol_log

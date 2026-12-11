@@ -1,0 +1,18 @@
+# secrets: never upload
+.rpc.env
+.rpc.env*
+*.env
+.git-credentials
+# build output
+target/
+target2/
+# live database and in-flight files (the same data is in data_export/ as Parquet)
+data/intel/live/
+*.duckdb
+*.duckdb.wal
+# 78 MB CLI binary: download DuckDB 2.0.1 from duckdb.org
+tools/duckdb/
+# temporary
+*.tmp
+*~
+logs_run_live.out

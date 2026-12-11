@@ -1,0 +1,56 @@
+relabel: 637 coins, 50455 stored trades, labels {"DEV_SELF_DUMP": 4, "FLAT": 1, "HEALTHY": 2, "NO_STORED_TRADES": 154, "NO_TRADES": 67, "OPEN": 268, "QUIET": 13, "RUG_LIKE": 128}
+# mlrise — P(coin rises >= 2x with real liquidity), known before birth
+
+data: 262 coins (64 rose = base rate 24.4 %), 121 creators; features = creator's last clean funding (27)
+
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.800 (min 0.715, max 0.843); top-20 % precision 68.1 % (CI 54.7-79.1 %, per shuffle n 53) vs base 24.4 %
+(b) time split (train oldest 70 %, test newest 79 coins, 24 rose): AUC 0.736; top-20 % precision 9/16; l2 0.01
+(c) label-shuffle control: AUC 0.483 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 2.51x, max 8.9x, >= 2x 36/52; rest -> median 1.00x, >= 2x 28/210
+
+verdict: signal on never-seen creators (still small data: re-check on new days)
+
+---
+
+# mlrise — P(coin rises >= 3x with real liquidity), known before birth
+
+data: 262 coins (32 rose = base rate 12.2 %), 121 creators; features = creator's last clean funding (27)
+
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.901 (min 0.847, max 0.924); top-20 % precision 40.8 % (CI 28.7-54.3 %, per shuffle n 53) vs base 12.2 %
+(b) time split (train oldest 70 %, test newest 79 coins, 15 rose): AUC 0.903; top-20 % precision 12/16; l2 1
+(c) label-shuffle control: AUC 0.533 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 2.69x, max 8.9x, >= 3x 22/52; rest -> median 1.00x, >= 3x 10/210
+
+verdict: signal on never-seen creators (still small data: re-check on new days)
+
+---
+
+# mlrise — P(coin rises >= 5x with real liquidity), known before birth
+
+data: 262 coins (11 rose = base rate 4.2 %), 121 creators; features = creator's last clean funding (27)
+
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.698 (min 0.569, max 0.775); top-20 % precision 7.8 % (CI 3.1-18.2 %, per shuffle n 53) vs base 4.2 %
+(b) time split (train oldest 70 %, test newest 79 coins, 7 rose): AUC 0.712; top-20 % precision 3/16; l2 0.01
+(c) label-shuffle control: AUC 0.583 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 1.79x, max 8.9x, >= 5x 4/52; rest -> median 1.00x, >= 5x 7/210
+
+verdict: TOO FEW positives (< 30): no accuracy claim
+
+---
+
+# mlrise — P(coin rises >= 10x with real liquidity), known before birth
+
+data: 262 coins (1 rose = base rate 0.4 %), 121 creators; features = creator's last clean funding (27)
+
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.437 (min 0.272, max 0.544); top-20 % precision 0.0 % (CI 0.0-6.8 %, per shuffle n 53) vs base 0.4 %
+(b) time split (train oldest 70 %, test newest 79 coins, 0 rose): AUC NaN; top-20 % precision 0/16; l2 0.01
+(c) label-shuffle control: AUC 0.414 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 1.00x, max 7.0x, >= 10x 0/52; rest -> median 1.00x, >= 10x 1/210
+
+verdict: TOO FEW positives (< 30): no accuracy claim
+
+---
+
+
+
+[exited with code 0]

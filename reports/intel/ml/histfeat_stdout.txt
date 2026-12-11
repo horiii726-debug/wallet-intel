@@ -1,0 +1,9 @@
+0/155 coins, rows 0, without a funding row 1, calls 7
+20/155 coins, rows 7, without a funding row 14, calls 174
+40/155 coins, rows 13, without a funding row 28, calls 353
+60/155 coins, rows 19, without a funding row 42, calls 527
+80/155 coins, rows 21, without a funding row 60, calls 728
+100/155 coins, rows 28, without a funding row 73, calls 904
+120/155 coins, rows 31, without a funding row 90, calls 1042
+140/155 coins, rows 37, without a funding row 104, calls 1185
+histfeat: 155 coins, funding rows 44, without 111, calls 1288

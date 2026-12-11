@@ -1,0 +1,47 @@
+ftrace: 45 funders to trace (20 already done), index 258441 creates, 6 workers, batch 50
+1/45 14s calls 2 reqs 1 limited 0 | 8jqArMA6a5uqH4JrsB7AGCY1ckB9PF5UybrJ9u5SkBmJ	OK	20	20	2	0	0	0	0	0	0	0	0.000	-	NEW	2	14.1
+2/45 15s calls 2 reqs 1 limited 0 | iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu	BUSY	500+ transfers
+3/45 17s calls 2 reqs 1 limited 0 | 8vuPmufx3SnRnZiXLfef14fv87xkmXW4YYenTyMkqwwy	BUSY	500+ transfers
+4/45 18s calls 5 reqs 3 limited 0 | CUZKGjcfbFCFoRKGFMDL1Hx6cwxLfhqr71v1rtkmUAzT	OK	2	2	1	0	0	0	0	0	0	0	0.000	-	NEW	5	17.7
+5/45 20s calls 14 reqs 9 limited 3 | Gpwj7UDLVfjBN5uhX2Xc8vFyud3oQjeMA9ptaaqe3V3B	OK	7	7	1	0	0	0	0	0	0	0	0.000	-	NEW	12	5.9
+6/45 20s calls 14 reqs 9 limited 3 | qi22xBD2oJZQzYACwgLnckkEVZfPvWyDt3C8uBuyudW	OK	2	2	1	1	1	0	0	0	0	0	0.000	-	NEW	9	2.8
+7/45 24s calls 23 reqs 12 limited 4 | is6MTRHEgyFLNTfYcuV4QBWLjrZBfmhVNYR6ccgr8KV	BUSY	500+ transfers
+8/45 31s calls 33 reqs 20 limited 12 | A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR	BUSY	500+ transfers
+9/45 31s calls 34 reqs 21 limited 12 | B2wS2i761h1g4YXRCLC3cFKyqw2g2GMmANipgpcL6Dkw	OK	2	2	1	1	1	0	0	0	0	0	0.000	-	NEW	20	11.2
+10/45 32s calls 35 reqs 22 limited 12 | 2yzDfMGKYF6YTzwbBjQvritfciEmpePWaw1duAgHZ46c	BUSY	500+ transfers
+11/45 32s calls 35 reqs 22 limited 12 | CyeZjkJKnucrF1VABmbYkKBc78WB2m6UKPE273s2F7Ha	PARTIAL	51	51	2	1	0	0	0	0	0	0	0.000	-	NEW	33	17.1
+12/45 32s calls 35 reqs 22 limited 12 | NRm5U87St1G6RSsFS7mvYykAFWTwuCkUUvEiP2nHfSj	OK	2	2	1	0	0	0	0	0	0	0	0.000	-	NEW	12	7.3
+13/45 36s calls 41 reqs 25 limited 15 | 9cDDJ5g2wPqVZUZwpPuwqzxN7ouvc6QFauFwrX2TTTAX	BUSY	500+ transfers
+14/45 37s calls 41 reqs 25 limited 15 | Gq1RQQcvbZu9Ud2wVRy6Krh9RsS1ZYbLBsBuMuvCgyRU	BUSY	500+ transfers
+15/45 38s calls 43 reqs 26 limited 15 | CSEncqtqbmNRjve42sNnbs5cCSmrjUNsAEwc17XY2RCs	BUSY	500+ transfers
+16/45 38s calls 43 reqs 26 limited 15 | 8Czzjeh2igeE7gSsbuuXVZUmZZ42yZTCNUZoZcCGRKdr	BUSY	500+ transfers
+17/45 42s calls 48 reqs 29 limited 17 | CEMN6fyB4naMpiGJvjyZzxXfvAtQ63aebtMWFERcHFnr	OK	2	2	1	1	2	0	0	0	0	0	0.000	-	NEW	5	3.5
+18/45 42s calls 48 reqs 29 limited 17 | 6dC4Rvt1c6mv6M27QeAxRCCbXjUaZPFRZPxZn2rLXN7s	BUSY	500+ transfers
+19/45 42s calls 48 reqs 29 limited 17 | Cc3bpPzUvgAzdW9Nv7dUQ8cpap8Xa7ujJgLdpqGrTCu6	BUSY	500+ transfers
+20/45 43s calls 48 reqs 29 limited 17 | 2jR9pJnoRF7W8JQeHPENwK9DmkoroDSEte1h552dDusw	BUSY	500+ transfers
+21/45 43s calls 48 reqs 29 limited 17 | CK1waHRcKXxNvmXgtF8gvBLfubYz8cd3wr3ttmP4EvY	PARTIAL	95	95	5	1	0	0	0	0	0	0	0.000	-	NEW	46	26.5
+22/45 44s calls 48 reqs 29 limited 17 | GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE	BUSY	500+ transfers
+23/45 46s calls 52 reqs 31 limited 17 | Dw2r5tXzAKKgrRWXZXaPFbcraf9NDnY4gny7857J5hsq	OK	8	8	3	1	1	0	0	0	0	0	0.000	-	NEW	4	3.9
+24/45 47s calls 52 reqs 31 limited 17 | 8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU	BUSY	500+ transfers
+25/45 47s calls 52 reqs 31 limited 17 | F62kwG7MXTekqwhZqFC4xxSppcCWdLWgCLdzBgomRv1s	BUSY	500+ transfers
+26/45 48s calls 52 reqs 31 limited 17 | AafGzY9eiC5Ud3YFZQwkaKApp48cVBAT2kksGvEjhUvH	BUSY	500+ transfers
+27/45 50s calls 57 reqs 32 limited 18 | AxiomRXZAq1Jgjj9pHmNqVP7Lhu67wLXZJZbaK87TTSk	BUSY	500+ transfers
+28/45 51s calls 59 reqs 33 limited 18 | 7fEXteaTtmX1uR8fpChEXsevM4icH5vq8LNL9dzDupX2	BUSY	500+ transfers
+29/45 54s calls 63 reqs 37 limited 21 | FL6ndUpiPouCAyL4b3oR7dVgekC71mgrBG3kZMhYYvMX	OK	29	29	2	1	1	0	0	0	0	0	0.000	-	NEW	11	6.8
+30/45 55s calls 65 reqs 39 limited 21 | 8MtTPtN3cEwh541e1HgEfoQrTK3nDYaVMrZb1mNbnn5c	OK	50	50	5	1	1	0	0	0	0	0	0.000	-	NEW	17	11.7
+31/45 55s calls 65 reqs 39 limited 21 | EMXJqHznGSnSzeMyigBGQNEFw4EeaNDbj1UwaFTpp3sg	BUSY	500+ transfers
+32/45 55s calls 65 reqs 39 limited 21 | BwRY7BVYkG2SnhgPSaxk1nQW54YCgKbmdTJytzKS8GoL	BUSY	500+ transfers
+33/45 56s calls 65 reqs 39 limited 21 | ALpUXHw8v739Dkt4oS8sjew1V8ymm7Bb7UKpJ6S4VAb7	BUSY	500+ transfers
+34/45 59s calls 70 reqs 43 limited 23 | 32JLZGcK9Sabjnk3pXViCsHmEm1TzG2PXrC2wMAXkgg3	BUSY	500+ transfers
+35/45 59s calls 70 reqs 43 limited 23 | EqBDrLj6zNp3QF6deSsKEg1HWhmzq8FHE52VjMTrwdNd	OK	7	7	2	1	1	0	0	0	0	0	0.000	-	NEW	7	5.4
+36/45 60s calls 70 reqs 43 limited 23 | 5ZdusGZMC14SP6eh2XWdoeZDm3612psfxUsKS11DCqkG	BUSY	500+ transfers
+37/45 60s calls 70 reqs 43 limited 23 | 8JUEoHNMbWM4eegcMvx6ZQJt3V3fbo8JNjpWiCtJgxfF	BUSY	500+ transfers
+38/45 61s calls 70 reqs 43 limited 23 | CecvU18jFeFUE8cJa5WHPWUo2HCUe9NmBuPpQbjjky2K	BUSY	500+ transfers
+39/45 62s calls 72 reqs 45 limited 23 | 5Yr7R3r7ymy73YEpaUpGUrRyHWLHhuG9U3jZejWCkNTM	BUSY	500+ transfers
+40/45 65s calls 79 reqs 47 limited 26 | GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN	BUSY	500+ transfers
+41/45 97s calls 142 reqs 72 limited 47 | Dg1iLifLbEpSnp3X3BUFCznmymz8fkkb8os12CseEUVC	PARTIAL	3	3	1	1	0	0	0	0	0	0	0.000	-	NEW	72	37.7
+42/45 97s calls 143 reqs 73 limited 47 | Fv1heWPJPganAybcxTkoAiod6Hq6LqhMtQkkPcrg9ADk	OK	16	16	4	1	1	0	0	0	0	0	0.000	-	NEW	73	36.7
+43/45 101s calls 150 reqs 77 limited 49 | iaAKRqJPprqmwmAsdy87oZ5BkKudcJNhiUGgGh4hVyx	OK	14	14	10	1	1	0	0	0	0	0	0.000	-	NEW	80	40.1
+44/45 110s calls 158 reqs 85 limited 58 | C8kdAibyzwdrZymAnNaYxQZ4grQFHZMwJXyEbeWxVhc1	PARTIAL	181	181	3	1	0	0	0	0	0	0	0.000	-	NEW	88	51.6
+45/45 112s calls 158 reqs 85 limited 58 | AMcvmus1Kc5WhsPGfjPF5EqP6rUV8Et1King2o6tqnxW	PARTIAL	16	16	2	1	0	0	0	0	0	0	0.000	-	NEW	86	50.1
+ftrace done: 45 funders, calls 158, http requests 85, limited 58, 112s

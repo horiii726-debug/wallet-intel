@@ -1,0 +1,55 @@
+# clean c1_capture — FAIL
+
+run_ms 1796042427774
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 1305 | 1305 | 0 | 0 | yes |
+
+- time sanity launches: 3584 of 14860 rows with receive time > 10 min away from the median of its slot hour
+- time sanity funding_pos_v2: 933 of 4871 rows with receive time > 10 min away from the median of its slot hour
+- time sanity transfers_neg_v2: 477 of 2209 rows with receive time > 10 min away from the median of its slot hour
+- last 2 finished capture runs: protobuf decode errors 0, replayed transactions dropped by (signature) dedupe 0
+- slot gaps marked unrecovered (data/intel/live/meta/gaps.tsv, never silent): 1 ["475668126\t475668126\tunrecovered"]
+- FAIL: launches: 3584 rows with insane receive time
+- FAIL: funding_pos_v2: 933 rows with insane receive time
+- FAIL: transfers_neg_v2: 477 rows with insane receive time
+
+# clean c2_filter — PASS
+
+run_ms 1796042427774
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 8882 | 4872 | 0 | 4010 | yes |
+
+- quarantined NO_TIME: 4010
+- capture_detect27_stdout.txt: transfers seen 1245 = dropped by rule 901 + candidates 344: yes
+- capture_detect26_stdout.txt: transfers seen 3689 = dropped by rule 3101 + candidates 588: yes
+- funding_pos_v2: 8882 rows, 4010 without time (rule-dropped rows stored before the 30 Nov 15:15 fix; quarantined, excluded from ML), 0 without a rule, 0 with two decisions
+- transfers_sample (0.5 % of all transfers): 3828 rows, 0 without a rule
+
+# clean c3_ftrace — PASS
+
+run_ms 1796042427774
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 7639 | 6819 | 820 | 0 | yes |
+
+- dropped SUPERSEDED_BY_RECHECK: 820
+- funder_coins.tsv: 326 rows, 283 unique (funder, recipient, mint); 43 older rows superseded by a recheck (latest row wins)
+- ftrace.rs: getTransaction param builders 1, with tx version 1: 1 (K1)
+- latest state per wallet: [("BUSY_LIMITED", 1010), ("COMPLETE", 2394), ("OK", 3268), ("PARTIAL", 141), ("RECHECK", 6)]
+
+# clean c4_labels — PASS
+
+run_ms 1796042427774
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 637 | 637 | 0 | 0 | yes |
+
+- data/intel/labels/coin_labels_L3.tsv: labels [("DEV_SELF_DUMP", 4), ("FLAT", 1), ("HEALTHY", 2), ("NO_STORED_TRADES", 154), ("NO_TRADES", 67), ("OPEN", 268), ("QUIET", 13), ("RUG_LIKE", 128)]
+- unknown liquidity (K22, never counted as liquid): 0 coins labelled UNKNOWN_LIQ
+

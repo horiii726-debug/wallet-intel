@@ -1,0 +1,13 @@
+exit policy exitbt v4
+hold_without_record_s	300
+stop_loss	0
+rule	per wallet (>=3 known sells) else family (same first funder, >=3) else population: P10 of known first sells
+latency_s	0.214
+buffer_s	5
+min_hold_s	1
+take_profit_x	3.6
+sell_share	0.25
+runner_trail	0.2
+tp_min_liquidity_sol	1
+exit_on_dev_sell	true
+skip_blacklist	true

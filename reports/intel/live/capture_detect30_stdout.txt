@@ -1,0 +1,14 @@
+seeded family records from DuckDB/staging: 19955 rows
+creator outcome records for the simulation: 108
+1796044792676 60s msgs 650 (11/s) MB 1.4 decode_err 0 pings 1 slot 475776210 lag_s 45 queue 14 qmax 18 lagrc 0
+1796044852752 120s msgs 2063 (17/s) MB 3.7 decode_err 0 pings 3 slot 475776303 lag_s 86 queue 16 qmax 45 lagrc 0
+1796044912752 180s msgs 21512 (119/s) MB 25.2 decode_err 0 pings 5 slot 475776609 lag_s 79 queue 8 qmax 276 lagrc 1
+1796044972754 240s msgs 50653 (211/s) MB 59.5 decode_err 0 pings 15 slot 475777248 lag_s 4 queue 3 qmax 276 lagrc 1
+1796045033076 301s msgs 56357 (187/s) MB 69.1 decode_err 0 pings 21 slot 475777531 lag_s 4 queue 15 qmax 276 lagrc 1
+1796045093083 361s msgs 58729 (163/s) MB 73.9 decode_err 0 pings 24 slot 475777680 lag_s 32 queue 7 qmax 94 lagrc 1
+1796045153293 421s msgs 65437 (155/s) MB 87.5 decode_err 0 pings 30 slot 475778095 lag_s 3 queue 12 qmax 94 lagrc 1
+1796045213374 481s msgs 69944 (145/s) MB 97.1 decode_err 0 pings 36 slot 475778361 lag_s 6 queue 1 qmax 94 lagrc 1
+1796045274763 542s msgs 71703 (132/s) MB 100.5 decode_err 0 pings 38 slot 475778454 lag_s 47 queue 0 qmax 0 lagrc 1
+1796045334921 602s msgs 80637 (134/s) MB 117.0 decode_err 0 pings 44 slot 475778939 lag_s 3 queue 11 qmax 70 lagrc 1
+1796045394977 663s msgs 87466 (132/s) MB 129.2 decode_err 0 pings 50 slot 475779227 lag_s 2 queue 14 qmax 70 lagrc 1
+1796045454989 723s msgs 92368 (128/s) MB 139.8 decode_err 0 pings 56 slot 475779510 lag_s 2 queue 4 qmax 70 lagrc 1

@@ -1,0 +1,97 @@
+ztrace: 57590 wallets to trace (funder_queue, highest p_create first, not traced before), max 280; create index 6676 wallets since 1795819972
+0: ok 1 with creators 0 failed 0; day calls left Some(296)
+20: ok 21 with creators 4 failed 0; day calls left Some(276)
+40: ok 41 with creators 5 failed 0; day calls left Some(256)
+60: ok 61 with creators 5 failed 0; day calls left Some(236)
+80: ok 81 with creators 6 failed 0; day calls left Some(216)
+100: ok 101 with creators 6 failed 0; day calls left Some(196)
+120: ok 121 with creators 6 failed 0; day calls left Some(176)
+140: ok 141 with creators 6 failed 0; day calls left Some(156)
+160: ok 161 with creators 6 failed 0; day calls left Some(136)
+180: ok 181 with creators 8 failed 0; day calls left Some(116)
+200: ok 201 with creators 8 failed 0; day calls left Some(96)
+220: ok 221 with creators 10 failed 0; day calls left Some(76)
+240: ok 241 with creators 11 failed 0; day calls left Some(56)
+260: ok 261 with creators 11 failed 0; day calls left Some(36)
+ztrace done: traced 280, wallets whose recipients created coins 12, provider failures 0
+ztrace priority: 297 funders of real creators first, then the queue by p_create
+ztrace: 59720 wallets to trace (funder_queue, highest p_create first, not traced before), max 2000; create index 6876 wallets since 1795819972
+0: key 1 answered 429, switching to key 2
+0: ok 1 with creators 1 failed 0; day calls left Some(288)
+20: ok 21 with creators 21 failed 0; day calls left Some(268)
+40: ok 41 with creators 38 failed 0; day calls left Some(248)
+60: ok 61 with creators 56 failed 0; day calls left Some(228)
+80: ok 81 with creators 75 failed 0; day calls left Some(208)
+100: ok 101 with creators 94 failed 0; day calls left Some(188)
+120: ok 121 with creators 114 failed 0; day calls left Some(168)
+140: ok 141 with creators 134 failed 0; day calls left Some(148)
+160: ok 161 with creators 153 failed 0; day calls left Some(128)
+180: ok 181 with creators 173 failed 0; day calls left Some(108)
+200: ok 201 with creators 189 failed 0; day calls left Some(88)
+220: ok 221 with creators 209 failed 0; day calls left Some(68)
+240: ok 241 with creators 229 failed 0; day calls left Some(48)
+260: ok 261 with creators 249 failed 0; day calls left Some(28)
+280: ok 281 with creators 269 failed 0; day calls left Some(8)
+day budget reserve reached on the last key (Some(0) left): stop
+ztrace done: traced 289, wallets whose recipients created coins 277, provider failures 0
+ztrace priority: 0 funders of real creators first, then the queue by p_create
+ztrace priority: 15 funders of real creators first, then the queue by p_create
+ztrace: 61200 wallets to trace (funder_queue, highest p_create first, not traced before), max 2000; create index 6828 wallets since 1795819972
+0: ok 1 with creators 0 failed 0; day calls left Some(299)
+20: ok 21 with creators 7 failed 0; day calls left Some(279)
+40: ok 41 with creators 7 failed 0; day calls left Some(259)
+60: ok 61 with creators 7 failed 0; day calls left Some(239)
+80: ok 81 with creators 7 failed 0; day calls left Some(219)
+100: ok 101 with creators 7 failed 0; day calls left Some(199)
+120: ok 121 with creators 7 failed 0; day calls left Some(179)
+140: ok 141 with creators 8 failed 0; day calls left Some(159)
+160: ok 161 with creators 8 failed 0; day calls left Some(139)
+180: ok 181 with creators 8 failed 0; day calls left Some(119)
+200: ok 201 with creators 8 failed 0; day calls left Some(99)
+220: ok 221 with creators 8 failed 0; day calls left Some(79)
+240: ok 241 with creators 8 failed 0; day calls left Some(59)
+260: ok 261 with creators 8 failed 0; day calls left Some(39)
+280: ok 281 with creators 8 failed 0; day calls left Some(19)
+299: key 1 at its reserve, switching to key 2
+300: ok 301 with creators 8 failed 0; day calls left Some(299)
+320: ok 321 with creators 8 failed 0; day calls left Some(279)
+340: ok 341 with creators 8 failed 0; day calls left Some(259)
+360: ok 361 with creators 8 failed 0; day calls left Some(239)
+380: ok 381 with creators 8 failed 0; day calls left Some(219)
+400: ok 401 with creators 8 failed 0; day calls left Some(199)
+420: ok 421 with creators 8 failed 0; day calls left Some(179)
+440: ok 441 with creators 8 failed 0; day calls left Some(159)
+460: ok 461 with creators 8 failed 0; day calls left Some(139)
+480: ok 481 with creators 8 failed 0; day calls left Some(119)
+500: ok 501 with creators 8 failed 0; day calls left Some(99)
+520: ok 521 with creators 9 failed 0; day calls left Some(79)
+540: ok 541 with creators 9 failed 0; day calls left Some(59)
+560: ok 561 with creators 9 failed 0; day calls left Some(39)
+580: ok 581 with creators 9 failed 0; day calls left Some(19)
+day budget reserve reached on the last key (Some(0) left): stop
+ztrace done: traced 600, wallets whose recipients created coins 9, provider failures 0
+ztrace priority: 0 funders of real creators first, then the queue by p_create
+ztrace: 60600 wallets to trace (funder_queue, highest p_create first, not traced before), max 2000; create index 7001 wallets since 1795819972
+0: key 1 answered 429, switching to key 2
+0: 429 on every key, stop (day budgets used up)
+ztrace done: traced 0, wallets whose recipients created coins 0, provider failures 0
+ztrace priority: 0 funders of real creators first, then the queue by p_create
+ztrace: 60600 wallets to trace (funder_queue, highest p_create first, not traced before), max 2000; create index 7001 wallets since 1795819972
+0: key 1 answered 429, switching to key 2
+0: 429 on every key, stop (day budgets used up)
+ztrace done: traced 0, wallets whose recipients created coins 0, provider failures 0
+ztrace priority: 0 funders of real creators first, then the queue by p_create
+ztrace: 60600 wallets to trace (funder_queue, highest p_create first, not traced before), max 2000; create index 7001 wallets since 1795819972
+0: key 1 answered 429, switching to key 2
+0: 429 on every key, stop (day budgets used up)
+ztrace done: traced 0, wallets whose recipients created coins 0, provider failures 0
+ztrace priority: 0 funders of real creators first, then the queue by p_create
+ztrace: 60600 wallets to trace (funder_queue, highest p_create first, not traced before), max 2000; create index 7001 wallets since 1795819972
+0: key 1 answered 429, switching to key 2
+0: 429 on every key, stop (day budgets used up)
+ztrace done: traced 0, wallets whose recipients created coins 0, provider failures 0
+ztrace priority: 0 funders of real creators first, then the queue by p_create
+ztrace: 60600 wallets to trace (funder_queue, highest p_create first, not traced before), max 2000; create index 7001 wallets since 1795819972
+0: key 1 answered 429, switching to key 2
+0: 429 on every key, stop (day budgets used up)
+ztrace done: traced 0, wallets whose recipients created coins 0, provider failures 0

@@ -1,0 +1,2 @@
+index page failed, stopping
+create index: 17038 creates over 0.4 days, calls 41 in 37s

@@ -1,0 +1,412 @@
+# Frozen parameters for the wallet-intel transfer-first track (09_FIELD_FINDINGS_AND_NEXT.md).
+# Every value: reason, step, date, measuring command. Read by `cdata` (intel::config). Change = log in STEP_LOG.md.
+
+[param.min_fund_sol]
+value = "0"
+reason = "owner 11 Dec: no minimum (the 0.05 SOL floor still cut creator fundings after live_min_sol went to 0). Before: 0.05, 09 §4.1 default trigger floor"
+step = "09 item 3"
+date = "2026-11-29"
+command = "cdata blocks"
+
+[param.split_identical_tol_sol]
+value = "0.001"
+reason = "09 §5.1 exact-repeat tolerance; same tolerance for identical splits"
+step = "09 item 3"
+date = "2026-11-29"
+command = "cdata classes"
+
+[param.split_fresh_min]
+value = "5"
+reason = "09 §4.4 INFRA_SPLIT: one tx sends identical amounts to >= 5 fresh wallets (FF3)"
+step = "09 item 3"
+date = "2026-11-29"
+command = "cdata classes"
+
+[param.split_big_sol]
+value = "100"
+reason = "09 §4.4 INFRA_SPLIT: >= 100 SOL identical amount to >= 2 wallets (FF3: 2,042.2 / 579.0 SOL splits)"
+step = "09 item 3"
+date = "2026-11-29"
+command = "cdata classes"
+
+[param.platform_creators_min]
+value = "10"
+reason = "09 §4.4 PLATFORM (likely): funder of >= 10 distinct creators in the sample; flagged, needs evidence"
+step = "09 item 3"
+date = "2026-11-29"
+command = "cdata classes"
+
+[decisions]
+cex_list = "empty: no exchange wallet with a source link has been added yet; CEX class therefore = 0 (reported)"
+busy_rule = "expand: > 3 pages x 1000 sigs before the window or > 300 txs in the +-48 h window = BUSY"
+
+[param.bad_min]
+value = "0.6"
+reason = "09 §6.1 SKIP_BAD: bad_share Wilson lower bound >= 0.6"
+step = "09 item 6"
+date = "2026-11-29"
+command = "cdata rep"
+
+[param.n_min_closed]
+value = "3"
+reason = "09 §6.1 TOO_FEW: fewer than 3 closed (labelled) coins → no SKIP/WATCH verdict"
+step = "09 item 6"
+date = "2026-11-29"
+command = "cdata rep"
+
+[param.busy_prior_min]
+value = "1000"
+reason = "10 §3 F1: sender with >= 1000 prior txs (one getSignatures page cap) = BUSY, kept as NoTrail (no F2-F4); 78 % of random transfers (PROJEK_29NOV T8)"
+step = "10 P3"
+date = "2026-11-29"
+command = "f1noise"
+
+[param.bot_refill_prior_min]
+value = "20"
+reason = "10 §3 F1 bot refill: recipient with >= N prior txs at the funding = refilled wallet, not a new one (T10); START value, sweep 1/5/20/50/100 reported by f1noise"
+step = "10 P3"
+date = "2026-11-29"
+command = "f1noise"
+
+[param.live_window_s]
+value = "3600"
+reason = "live sink keeps SOL transfers in RAM this long to link them to a later CREATE; live link 30 Nov: funding->create p50 79.6 s, p75 1645 s (mixed window, not final)"
+step = "owner 30 Nov: unused raw data never on disk"
+date = "2026-11-30"
+command = "live link <since_ms>"
+
+[param.live_neg_per_mille]
+value = "10"
+reason = "hash sample of all live SOL transfers written as ML negatives (1 %); the rest is dropped after the window"
+step = "owner 30 Nov: unused raw data never on disk"
+date = "2026-11-30"
+command = "live capture <min> detect (sink_status.txt)"
+
+[param.live_watch_s]
+value = "7200"
+reason = "live ATH watch: follow the bonding curve of every create whose payer was seen funded (gRPC filter s3) for 2 h"
+step = "owner 30 Nov: see ATH fast via gRPC"
+date = "2026-11-30"
+command = "live capture <min> detect (sink_status.txt watch)"
+
+[param.live_watch_max]
+value = "300"
+reason = "cap of watched curves at once (bandwidth: full Pump trade stream lagged at ~0.75 MB/s); over-cap creates counted as full-skipped"
+step = "owner 30 Nov: see ATH fast via gRPC"
+date = "2026-11-30"
+command = "live capture <min> detect (sink_status.txt watch)"
+
+[param.max_hops]
+value = "5"
+reason = "mission 10 F3 start value: trace funding up to the main wallet at most this many hops (live: in RAM from the gRPC buffer)"
+step = "mission 10 P5 / owner 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (family_links)"
+
+[param.live_entry_delay_s]
+value = "3"
+reason = "realistic entry = first trade at or after create + 3 s (mission 10 F4, same d as coins2 main d)"
+step = "owner 30 Nov live outcome"
+date = "2026-11-30"
+command = "live capture <min> detect (coin_outcome)"
+
+[param.live_moon_x]
+value = "2"
+reason = "owner 30 Nov: moonshot = peak >= 2x from the realistic entry"
+step = "owner 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (coin_outcome MOON)"
+
+[param.live_good_min_moons]
+value = "1"
+reason = "family/address enters WATCH when its gRPC-built record has >= this many moonshot coins (start value, to be measured)"
+step = "owner 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (watch_hits)"
+
+[param.live_hit_min_sol]
+value = "0.5"
+reason = "WATCH hit floor; peek59 30 Nov: <0.05 SOL fundings 1/25 coins >=2x vs 0.5-20 SOL 5/25 (PEEK, small)"
+step = "owner 30 Nov (0.5-20 SOL agreed)"
+date = "2026-11-30"
+command = "cdata coins2 150 ... peek59"
+
+[param.live_hit_max_sol]
+value = "20"
+reason = "WATCH hit cap (owner 30 Nov 0.5-20 SOL)"
+step = "owner 30 Nov"
+date = "2026-11-30"
+command = "-"
+
+[param.live_rep_ttl_s]
+value = "172800"
+reason = "mission 10 F5: WATCH/SKIP and address records expire after 48 h; only model + config carry over"
+step = "mission 10"
+date = "2026-11-30"
+command = "-"
+
+[param.live_min_sol]
+value = "0"
+reason = "owner 11 Dec (later): NO minimum, so no creator funding is cut before ML-1 (cascade rule, Viola-Jones 2001: the first stage keeps ~all positives; at 0.1 SOL 45% of creator fundings were cut). Before: 0.1 (owner choice; replay 0.1: +47% creator fundings caught, candidates x1.65, purity 0.183%; 0.2: (replay: +24% creator fundings caught, candidates x1.31, purity 0.195% vs 0.207%). Before: owner 30 Nov: only 0.4-20 SOL transfers enter the machine; peek59: <0.05 SOL fundings 1/25 coins >=2x"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (sink_status dropped below_min)"
+
+[param.live_max_sol]
+value = "20"
+reason = "owner 30 Nov: upper bound of the candidate band"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (sink_status dropped above_max)"
+
+[param.live_busy_out_per_h]
+value = "100"
+reason = "exchange-like / busy sender: >= this many plain SOL transfers out in the last hour (gRPC RAM counter); owner: exchange transfers never enter the machine. Start value, to be measured from the drop counts"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (sink_status dropped busy_sender)"
+
+[param.live_skip_min_closed]
+value = "3"
+reason = "family with >= this many finished coins and 0 moonshots = SKIP 48 h (start value)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (scores SKIP)"
+
+[param.live_rug_last_x]
+value = "0.1"
+reason = "finished coin with last price <= 0.1x entry = rug (same 90 % crash rule as coins2 RUG_LIKE)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "-"
+
+[param.live_quiet_max_trades]
+value = "30"
+reason = "finished coin with <= 30 trades in the watch = quiet (coins2 QUIET uses < 30 trades in 1 h)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "-"
+
+[param.live_down_last_x]
+value = "0.5"
+reason = "finished coin with last price < 0.5x entry (not rug, not quiet) = down (coins2 DECLINE fin_x < 0.5)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "-"
+
+[param.live_busy_in_per_h]
+value = "100"
+reason = "noise: recipient receiving >= this many plain SOL transfers in the last hour = exchange deposit / bot hot wallet (owner 30 Nov: no noise into the machine). Start value; the sink reports creator fundings this rule would remove"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (dropped busy_recipient vs creator fundings by verdict)"
+
+[param.live_active_recipient_out]
+value = "20"
+reason = "noise: recipient that itself sent >= this many plain SOL transfers in the last hour = active bot / trader, not a wallet preparing a coin (start value, measured like above)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (dropped active_recipient)"
+
+[param.live_airdrop_fanout]
+value = "10"
+reason = "noise: one tx sending SOL to >= this many recipients = airdrop / spam / payout batch (start value)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (dropped airdrop_fanout)"
+
+[param.live_watch_min_closed]
+value = "3"
+reason = "owner 30 Nov: only QUALITY families are stored; an address needs >= this many finished (watched) coins before it can be WATCH (no verdict from 1 lucky coin)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live capture <min> detect (verdicts)"
+
+[param.live_moon_lb_min]
+value = "0.2"
+reason = "WATCH needs moonshot-rate (>= 2x) Wilson 95 % lower bound >= this (2 of 3 = 0.21, 3 of 3 = 0.44); start value, to be set from live eval"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live eval"
+
+[param.live_bad_rate_max]
+value = "0.5"
+reason = "WATCH needs (rug + down + quiet) share of finished coins <= this (owner: families that rug / go down / quiet are not stored)"
+step = "owner flow 30 Nov"
+date = "2026-11-30"
+command = "live eval"
+
+[param.ftrace_workers]
+value = "10"
+reason = "ftrace: funders traced in parallel (owner 30 Nov: thousands at once, no jam); real limit = provider rate, paced globally"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_batch]
+value = "50"
+reason = "ftrace: JSON-RPC requests per HTTP call (batch) - far fewer round trips than one curl per call"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_max_funder_tx]
+value = "150"
+reason = "ftrace budget: newest txs of a funder read to find its outgoing SOL transfers (more = PARTIAL)"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_max_recipients]
+value = "100"
+reason = "ftrace budget: recipients whose signatures are checked against the create index (newest fundings first)"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_max_coins]
+value = "10"
+reason = "ftrace budget: newest coins per funder whose outcome is measured"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_coin_tx]
+value = "40"
+reason = "ftrace budget: curve txs read per coin (2/3 from the start for entry / early peak / dev sell, rest spread + last)"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_lookback_d]
+value = "7"
+reason = "ftrace create index depth (all Pump CREATE sigs of the mint authority, 1 call per 1000 creates)"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace index"
+
+[param.ftrace_min_sol]
+value = "0.05"
+reason = "ftrace: outgoing transfers of the funder counted from this size (record keeps all; the live candidate band is separate)"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_funder_budget_s]
+value = "120"
+reason = "ftrace: time budget per funder; past it the funder is written as PARTIAL so heavy wallets never block the queue"
+step = "owner 30 Nov ftrace"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_feed_pages]
+value = "5"
+reason = "ftrace: Goldsky Feeds pages (100 parsed SOL transfers each) read per funder; more pages left = PARTIAL"
+step = "owner 30 Nov: fast funder history without RPC"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.ftrace_busy_transfers]
+value = "500"
+reason = "ftrace: funder with >= this many SOL transfers in the pages read AND more pages left = BUSY (exchange/bot), not traced"
+step = "owner 30 Nov"
+date = "2026-11-30"
+command = "ftrace run <file>"
+
+[param.live_hub_min_recips]
+value = "20"
+reason = "S4 hub rule (K5/K10): a sender with >= this many unique recipients in 24 h is a hub when few of them create. Evidence 30 Nov: WATCH senders Cc3bpP 101 recipients / 3 created, GJRs4 76 / 1 (both ftrace BUSY); 0/115 WATCH recipients created"
+step = "S4"
+date = "2026-11-30"
+command = "live capture <min> detect (sink n_hub_cut); scores WATCH replay"
+
+[param.live_hub_conv_max]
+value = "0.2"
+reason = "S4 hub rule: creator conversion (recipients that created / recipients) below this = hub (passes no reputation); a deployer main wallet funding burners that create stays above it. Evidence: hubs above had 0.03 and 0.013"
+step = "S4"
+date = "2026-11-30"
+command = "live capture <min> detect"
+
+[param.ml_label_horizon_h]
+value = "1"
+reason = "1 Dec (T2): owner target 15 h (temporary) - tried 1 Dec: 0 negatives, because the negative sample (transfers_neg_v2) covers only 12.0 h and observation ends with it, so no 15 h horizon is ever complete; set 15 once the new capture has stored > 15 h of continuous negatives (about 1.5 days).72 h could never be trained: the funding data covers ~24 h, so every negative was censored (C5: 583 positive / 0 negative episodes, mltrain TOO FEW). 1 h is measurable (pcreval AUC 0.87 unseen funders) and matches the 1 h RAM window that sees the fundings. Was 72 (owner 30 Nov, burner wallets ~48 h): return to 72 once >= 4 days of continuous capture exist. A negative still needs its full horizon observed, no capture gap inside it"
+step = "T2"
+date = "2026-12-01"
+command = "mltrain loop 60"
+
+[param.sim_p_track]
+value = "0.05"
+reason = "paper simulation (owner 30 Nov, NO real buy): coins whose creator was funded with p_create >= this are followed and recorded (BUY / SKIP_BAD / LOW_P) so every decision can be checked"
+step = "sim"
+date = "2026-11-30"
+command = "live capture <min> detect -> sim_trades; simreport"
+
+[param.sim_p_min]
+value = "0.3"
+reason = "simulated BUY only when p_create >= this (pre-registered start value, chosen before any result; results are reported per p band so it can be re-chosen on unseen days)"
+step = "sim"
+date = "2026-11-30"
+command = "simreport"
+
+[param.sim_tp_x]
+value = "2"
+reason = "take profit at 2x, only at a point with real liquidity >= 1 SOL (label L3)"
+step = "sim"
+date = "2026-11-30"
+command = "simreport"
+
+[param.sim_sl_x]
+value = "0.5"
+reason = "stop loss at 0.5x (exit at the observed price, can be lower)"
+step = "sim"
+date = "2026-11-30"
+command = "simreport"
+
+[param.sim_cost]
+value = "0.05"
+reason = "round-trip cost (Pump fee 2 x 1 % + slippage), applied to every filled position"
+step = "sim"
+date = "2026-11-30"
+command = "simreport"
+
+[param.sim_bad_rug]
+value = "0.6"
+reason = "creator is BAD (no buy) when its smoothed rug rate (rugs+1)/(finished+2) >= this with >= 2 finished coins, or its funding family is SKIP"
+step = "sim"
+date = "2026-11-30"
+command = "simreport"
+
+[param.ml1_horizon_s]
+value = "0"
+reason = "owner 11 Dec (2): 0 = NO time limit, label = B created at any time after the transfer (no horizon or gap censoring). Before: owner 11 Dec: no 60 minute limit on 'will B create'; target 2 days. autotune uses the longest horizon the recorded data can check until this is reachable"
+step = "alg4"
+date = "2026-12-11"
+command = "autotune"
+
+[param.alg4_min_p_create]
+value = "0.05"
+reason = "a transfer enters the RAM list only when ML-1 gives its recipient at least this chance of creating (base rate about 0.5 %)"
+step = "alg4"
+date = "2026-12-11"
+command = "execcards"
+
+[param.ftrace_fresh_age_min]
+value = "30"
+reason = "owner 11 Dec: Algorithm 2 fresh lane, only transfers of the last N minutes (older ones: the coin is born or will not be)"
+step = "owner 11 Dec ftrace speed"
+date = "2026-12-11"
+command = "ftrace loop"
+
+[param.ftrace_fresh_min_p]
+value = "0.05"
+reason = "owner 11 Dec: fresh lane takes senders whose recipient has ML-1 p >= this (about 2 per minute), traced before everything else"
+step = "owner 11 Dec ftrace speed"
+date = "2026-12-11"
+command = "ftrace loop"
+
+[param.live_drop_noise]
+value = "0"
+reason = "owner 11 Dec: no data is thrown away. 0 = the noise rules (busy sender/recipient, airdrop, program flow, return flow, F1) only flag and count; every transfer except Jito tips is a candidate scored by ML-1, which learns the noise from its features. 1 = old behaviour (drop)."
+step = "owner 11 Dec"
+date = "2026-12-11"
+command = "live capture (sink_status noise rule hits)"

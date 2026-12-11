@@ -1,0 +1,59 @@
+seeded family records from DuckDB/staging: 11821 rows
+1796024617112 60s msgs 3300 (55/s) MB 6.3 decode_err 0 pings 6 slot 475682142 lag_s 3 queue 5 qmax 37 lagrc 0
+1796024677187 120s msgs 6797 (56/s) MB 12.9 decode_err 0 pings 12 slot 475682426 lag_s 3 queue 7 qmax 37 lagrc 0
+1796024737233 181s msgs 10935 (61/s) MB 21.5 decode_err 0 pings 18 slot 475682708 lag_s 2 queue 11 qmax 37 lagrc 0
+1796024819736 263s msgs 15453 (59/s) MB 28.8 decode_err 0 pings 24 slot 475682948 lag_s 32 queue 0 qmax 0 lagrc 0
+1796024884391 328s msgs 15458 (47/s) MB 28.8 decode_err 0 pings 25 slot 475682949 lag_s 97 queue 0 qmax 1 lagrc 0
+1796024944531 388s msgs 26292 (68/s) MB 47.4 decode_err 0 pings 31 slot 475683676 lag_s 2 queue 14 qmax 94 lagrc 0
+1796025004639 448s msgs 31660 (71/s) MB 56.0 decode_err 0 pings 37 slot 475683953 lag_s 2 queue 14 qmax 94 lagrc 0
+1796025087599 531s msgs 36395 (69/s) MB 63.9 decode_err 0 pings 42 slot 475684200 lag_s 32 queue 0 qmax 0 lagrc 0
+1796025147624 591s msgs 43065 (73/s) MB 75.7 decode_err 0 pings 48 slot 475684616 lag_s 2 queue 10 qmax 123 lagrc 0
+1796025207633 651s msgs 47319 (73/s) MB 84.0 decode_err 0 pings 54 slot 475684900 lag_s 2 queue 5 qmax 123 lagrc 0
+1796025267744 711s msgs 51432 (72/s) MB 91.5 decode_err 0 pings 60 slot 475685179 lag_s 2 queue 5 qmax 123 lagrc 0
+1796025327888 771s msgs 55154 (72/s) MB 98.5 decode_err 0 pings 64 slot 475685459 lag_s 2 queue 10 qmax 89 lagrc 0
+1796025388016 831s msgs 59164 (71/s) MB 106.3 decode_err 0 pings 70 slot 475685741 lag_s 2 queue 10 qmax 89 lagrc 0
+1796025448206 892s msgs 62955 (71/s) MB 113.1 decode_err 0 pings 76 slot 475686024 lag_s 2 queue 10 qmax 89 lagrc 0
+1796025508421 952s msgs 66816 (70/s) MB 120.6 decode_err 0 pings 82 slot 475686308 lag_s 2 queue 7 qmax 89 lagrc 0
+1796025568583 1012s msgs 71343 (71/s) MB 129.9 decode_err 0 pings 88 slot 475686590 lag_s 2 queue 7 qmax 89 lagrc 0
+1796025628647 1072s msgs 76697 (72/s) MB 146.9 decode_err 0 pings 94 slot 475686867 lag_s 2 queue 7 qmax 89 lagrc 0
+1796025689214 1133s msgs 81237 (72/s) MB 156.9 decode_err 0 pings 100 slot 475687138 lag_s 6 queue 1 qmax 89 lagrc 0
+1796025749256 1193s msgs 85857 (72/s) MB 169.1 decode_err 0 pings 105 slot 475687395 lag_s 9 queue 7 qmax 89 lagrc 0
+1796025809422 1253s msgs 92266 (74/s) MB 189.1 decode_err 0 pings 112 slot 475687713 lag_s 2 queue 6 qmax 89 lagrc 0
+1796025869657 1313s msgs 96419 (73/s) MB 198.5 decode_err 0 pings 118 slot 475687993 lag_s 2 queue 6 qmax 89 lagrc 0
+1796025951527 1395s msgs 102112 (73/s) MB 221.5 decode_err 0 pings 123 slot 475688233 lag_s 33 queue 0 qmax 0 lagrc 0
+1796026011590 1455s msgs 109550 (75/s) MB 249.9 decode_err 0 pings 127 slot 475688593 lag_s 16 queue 1 qmax 76 lagrc 0
+1796026071634 1515s msgs 118951 (79/s) MB 280.1 decode_err 0 pings 135 slot 475688936 lag_s 2 queue 8 qmax 76 lagrc 0
+1796026131789 1575s msgs 127684 (81/s) MB 307.4 decode_err 0 pings 141 slot 475689218 lag_s 2 queue 12 qmax 76 lagrc 0
+1796026191800 1635s msgs 129399 (79/s) MB 312.0 decode_err 0 pings 143 slot 475689317 lag_s 41 queue 8 qmax 88 lagrc 0
+1796026251975 1695s msgs 141459 (83/s) MB 350.9 decode_err 0 pings 149 slot 475689774 lag_s 2 queue 6 qmax 230 lagrc 0
+1796026312234 1756s msgs 144730 (82/s) MB 359.2 decode_err 0 pings 154 slot 475689990 lag_s 17 queue 5 qmax 230 lagrc 0
+1796026396611 1840s msgs 149464 (81/s) MB 371.0 decode_err 0 pings 160 slot 475690305 lag_s 32 queue 0 qmax 0 lagrc 0
+1796026456773 1900s msgs 151596 (80/s) MB 379.7 decode_err 0 pings 161 slot 475690401 lag_s 71 queue 1 qmax 25 lagrc 0
+1796026516799 1960s msgs 156228 (80/s) MB 399.6 decode_err 0 pings 163 slot 475690595 lag_s 90 queue 13 qmax 69 lagrc 0
+1796026576854 2020s msgs 158797 (79/s) MB 408.4 decode_err 0 pings 165 slot 475690709 lag_s 126 queue 1 qmax 32 lagrc 1
+1796026636934 2080s msgs 159092 (76/s) MB 409.6 decode_err 0 pings 165 slot 475690716 lag_s 184 queue 5 qmax 32 lagrc 1
+1796026727819 2171s msgs 159751 (74/s) MB 411.9 decode_err 0 pings 165 slot 475690746 lag_s 269 queue 0 qmax 0 lagrc 2
+1796026788250 2232s msgs 159752 (72/s) MB 411.9 decode_err 0 pings 165 slot 475690746 lag_s 330 queue 0 qmax 0 lagrc 2
+1796026848643 2292s msgs 159753 (70/s) MB 411.9 decode_err 0 pings 165 slot 475690746 lag_s 390 queue 0 qmax 0 lagrc 2
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 2290.5 s, result Some("provider refused 8 connects in a row, stopped: server ended stream [_ u b &=LMed@ 4 {@ %B 1 s R: * \" K U :P ) T@L B - a z d i?u 8 \\i 1h]")
+- msgs 159728 (75.9/s of source time), bytes 334864586 (0.159 MB/s), txs 150848, duplicates 12, late 0, block metas 8868, reconnects 25, pump events 7744 (undecoded 0 = 0.000%)
+- rows coin_outcome: 245 (10057/day)
+- rows family_links: 131 (5377/day)
+- rows funder_queue: 4906 (201385/day)
+- rows funding_pos_v2: 527 (21633/day)
+- rows launches: 669 (27462/day)
+- rows migrations: 0 (0/day)
+- rows program_accounts: 121546 (4989319/day)
+- rows scores: 85 (3489/day)
+- rows trades: 6435 (264149/day)
+- rows transfers: 143787 (5902286/day)
+- rows transfers_neg_v2: 154 (6322/day)
+- rows transfers_sample: 602 (24711/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 25
+- decode errors (protobuf): 0
+- sink: transfers seen 117747 | dropped by rule [("above_max", 584), ("active_recipient", 920), ("airdrop_fanout", 308), ("below_min", 97109), ("busy_recipient", 549), ("busy_sender", 1495), ("infra_split_fresh", 26), ("jito_tip", 27), ("program_flow", 405), ("return_flow", 100)] | creator fundings by verdict [("active_recipient", 20), ("below_min", 368), ("busy_sender", 7), ("keep", 131), ("program_flow", 1)] | candidates 16224 (274/min, fresh B 9341) | scored 1733 verdicts [("NEW", 1604), ("SKIP", 83), ("WATCH", 2), ("WEAK", 44)] (WATCH 2 SKIP 83) | unknown funders new 9062 (153.3/min) | creates 669 linked 131 profiled at birth 546 (own 522 family 131) | hub-cut candidates 3202 hubs from ftrace 461 | pos 527 neg 154 | coins live 131 moons 2 | rep addrs 4989 (from ftrace 4200) | jito tx 355 nonce tx 32755 | held 117747 (max 117747)
+

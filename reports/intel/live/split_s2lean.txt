@@ -1,0 +1,15 @@
+1795993124268 60s msgs 9229 (153/s) MB 13.6 decode_err 0 pings 6 slot 475534929 lag_s 2
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 120.0 s, result None
+- msgs 18993 (159.0/s of source time), bytes 25243043 (0.211 MB/s), txs 18422, duplicates 0, late 0, block metas 571, reconnects 0, pump events 13 (undecoded 0 = 0.000%)
+- rows launches: 0 (0/day)
+- rows migrations: 0 (0/day)
+- rows program_accounts: 0 (0/day)
+- rows trades: 0 (0/day)
+- rows transfers: 23313 (16859824/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 0
+- decode errors (protobuf): 0
+

@@ -1,0 +1,20 @@
+ftrace: 20 funders to trace (0 already done), index 258441 creates, 6 workers, batch 50
+1/20 1s calls 11 reqs 7 limited 5 | 1tLpMYCjPPrx34wgHPHDfwrZYtGWYKiPTZaUrVsTNY5	OK	5	5	0	0	0	0	0	0	0	0	0.000	-	NEW	11	0.6
+2/20 3s calls 45 reqs 15 limited 8 | 2kSEXgu6Yo7PvEkndwkgpejDqP6CpT7urRZ2w2Xn3ZZ4	OK	27	27	0	0	0	0	0	0	0	0	0.000	-	NEW	44	3.0
+3/20 41s calls 97 reqs 17 limited 8 | 2yYQp9e6wuVFPYLsXRD6gDD2VEttvutcXf9spAdsRp8A	OK	2	2	0	0	0	0	0	0	0	0	0.000	-	NEW	96	40.7
+4/20 47s calls 158 reqs 22 limited 8 | 2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s	BUSY	1000 sigs
+5/20 71s calls 169 reqs 25 limited 8 | 3iwZgafpVY3mRMkf3HLGQEjsuzBTGCSj3GchJvcsBvof	BUSY	1000 sigs
+6/20 98s calls 270 reqs 28 limited 8 | 2XujiKiutYGiGc83647PZHC4vYnmaF3GEoiNfWm1tfqx	PARTIAL	504	150	0	0	0	0	0	0	0	0	0.000	-	NEW	269	98.4
+7/20 121s calls 271 reqs 29 limited 8 | 33wumrDzUK5b1h7E4vwEUUNvttkhDJkUrLcBoTruVjQK	OK	8	8	1	1	1	0	0	0	0	0	0.000	-	NEW	260	119.9
+8/20 122s calls 294 reqs 32 limited 8 | 3iwZrGLBNib7NrWae1qGY1sHxq7LKkWSWcbh5KPn7vof	OK	20	20	0	0	0	0	0	0	0	0	0.000	-	NEW	136	75.5
+9/20 153s calls 362 reqs 36 limited 8 | 3iwZvBEU7U6xHTWrVxscQCHDHr2WrsP4a5VwXdTyovof	OK	16	16	0	0	0	0	0	0	0	0	0.000	-	NEW	193	81.8
+10/20 159s calls 363 reqs 37 limited 8 | 2tJA1rDrQ1onR2PLoNqeWx4CzAcDfnnFYpy8rLMJxvZu	PARTIAL	9	9	2	1	0	0	0	0	0	0	0.000	-	NEW	362	159.2
+11/20 160s calls 414 reqs 39 limited 8 | 3PktEBjxUvgqgZzazM3wwx4poTk1AEcqYa4ae8qvkHia	PARTIAL	503	150	0	0	0	0	0	0	0	0	0.000	-	NEW	369	157.5
+12/20 180s calls 417 reqs 40 limited 8 | 3msbYieercPtMC2FduvKCMRhLkLyoVosXTkjon6ZrPRb	OK	3	3	0	0	0	0	0	0	0	0	0.000	-	NEW	147	81.4
+13/20 202s calls 473 reqs 47 limited 8 | 4GDq6iUNs87XmEnwVAy1dBr9DxS8XRVZ9T4HEqGMZXgL	BUSY	1000 sigs
+14/20 259s calls 649 reqs 55 limited 8 | 4427VQh4JvHJvnAQZ2c3Dm9wf935M44e35319zLPq6MC	PARTIAL	1	1	1	1	0	0	0	0	0	0	0.000	-	NEW	378	138.2
+15/20 271s calls 699 reqs 56 limited 8 | 44HLXz4tqzJqN23XVfQ615QLmXJ7DbbN6YNHeWQSWkei	PARTIAL	506	150	0	0	0	0	0	0	0	0	0.000	-	NEW	405	148.3
+16/20 282s calls 720 reqs 57 limited 8 | 4BDGX9oJfaBsZ8Xo7tF6i1xYdXWBt9SPoGyVsmFb1bft	OK	71	71	0	0	0	0	0	0	0	0	0.000	-	NEW	306	121.1
+17/20 289s calls 725 reqs 60 limited 8 | 47MCdFsFkGGHjCQE6guTmC2Z4D8CDw9FkwnWcBCgLonq	PARTIAL	5	5	1	1	0	0	0	0	0	0	0.000	-	NEW	363	135.6
+18/20 350s calls 956 reqs 67 limited 12 | 4JtLFbJDyEkQQQWp3gdpoBSQPaesuZnCRpwtX8nq2Np9	PARTIAL	510	150	0	0	0	0	0	0	0	0	0.000	-	NEW	483	147.9
+19/20 421s calls 1052 reqs 75 limited 20 | 484cW6bGGnLmz4YiAMkcQv6Z3yqo8K8kzGYQqy4Xxwbe	PARTIAL	68	68	3	1	0	0	0	0	0	0	0.000	-	NEW	689	262.3

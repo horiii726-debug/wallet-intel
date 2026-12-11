@@ -1,0 +1,52 @@
+﻿2026-11-30 13:16:10 supervisor start (PID 3900)
+2026-11-30 13:28:14 capture not running; polite wait 10 min
+2026-11-30 13:49:33 supervisor start (PID 488)
+2026-11-30 16:16:14 capture not running; polite wait 2 min
+2026-11-30 16:18:15 drain: drain 0s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 16:18:15 drain failed (1 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 16:18:15 capture not running; polite wait 2 min
+2026-11-30 16:20:35 drain: drain 20s msgs 1356 (68/s) wire MB 8.0 (0.40 MB/s) last slot 475709228 lag_s 17 compressed 0 headers [_ u b &=LMeda z d i?u 8 \ Jb]
+2026-11-30 16:20:35 started capture PID 9876 log capture_detect24_stdout.txt (C:\Users\horii\wallet_intel\target_live23\release\live.exe)
+2026-11-30 18:54:09 capture not running; polite wait 2 min
+2026-11-30 18:56:10 drain: drain 0s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 18:56:10 drain failed (1 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 18:56:10 capture not running; polite wait 2 min
+2026-11-30 18:58:12 drain: drain 2s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 18:58:12 drain failed (2 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 18:58:12 capture not running; polite wait 2 min
+2026-11-30 19:00:13 drain: drain 0s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 19:00:13 drain failed (3 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 19:00:13 capture not running; polite wait 2 min
+2026-11-30 19:02:34 drain: drain 20s msgs 261 (13/s) wire MB 1.7 (0.08 MB/s) last slot 475754673 lag_s 21 compressed 0 headers [_ u b &=LMeda z d i?u 8 Ep T]
+2026-11-30 19:02:34 started capture PID 5428 log capture_detect25_stdout.txt (C:\Users\horii\wallet_intel\target_live23\release\live.exe)
+2026-11-30 19:10:09 capture not running; polite wait 2 min
+2026-11-30 19:12:30 drain: drain 20s msgs 148 (7/s) wire MB 0.9 (0.05 MB/s) last slot 475757464 lag_s 22 compressed 0 headers [_ u b &=LMeda z d i?u 8 Ep"]
+2026-11-30 19:12:30 started capture PID 16372 log capture_detect26_stdout.txt (C:\Users\horii\wallet_intel\target_live23\release\live.exe)
+2026-11-30 19:22:36 capture not running; polite wait 2 min
+2026-11-30 19:24:43 drain: drain 4s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 19:24:43 drain failed (1 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 19:24:44 capture not running; polite wait 2 min
+2026-11-30 19:27:09 drain: drain 21s msgs 33 (2/s) wire MB 0.3 (0.01 MB/s) last slot 0 lag_s - compressed 0 headers [_ u b &=LMeda z d i?u 8 EpN\i 1h]
+2026-11-30 19:27:09 started capture PID 2128 log capture_detect27_stdout.txt (C:\Users\horii\wallet_intel\target_live23\release\live.exe)
+2026-11-30 19:30:02 ftrace (PID 3932) stopped on owner request: RPC history tracing paused; Zerion (demo 300 calls/day) to be used for selected wallets
+2026-11-30 19:35:14 capture not running; polite wait 2 min
+2026-11-30 19:37:35 drain: drain 21s msgs 42 (2/s) wire MB 0.3 (0.01 MB/s) last slot 0 lag_s - compressed 0 headers [_ u b &=LMeda z d i?u 8 Eq n 1h]
+2026-11-30 19:37:35 started capture PID 9824 log capture_detect28_stdout.txt (C:\Users\horii\wallet_intel\target_live23\release\live.exe)
+2026-11-30 19:45:40 capture not running; polite wait 2 min
+2026-11-30 19:47:41 drain: drain 0s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 19:47:41 drain failed (1 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 19:47:41 capture not running; polite wait 2 min
+2026-11-30 19:50:02 drain: drain 20s msgs 120 (6/s) wire MB 0.8 (0.04 MB/s) last slot 475767990 lag_s 22 compressed 0 headers [_ u b &=LMeda z d i?u 8 Eq 4 1h]
+2026-11-30 19:50:03 started capture PID 6912 log capture_detect29_stdout.txt (C:\Users\horii\wallet_intel\target_live24\release\live.exe)
+2026-11-30 20:12:25 capture not running; polite wait 2 min
+2026-11-30 20:14:28 drain: drain 0s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 20:14:28 drain failed (1 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 20:14:28 capture not running; polite wait 2 min
+2026-11-30 20:16:30 drain: drain 0s msgs 0 (0/s) wire MB 0.0 (0.00 MB/s) last slot 0 lag_s - compressed 0 headers [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]
+2026-11-30 20:16:30 drain failed (2 in a row); provider refuses or plan expired - owner may need to renew gRPC
+2026-11-30 20:16:30 capture not running; polite wait 2 min
+2026-11-30 20:18:51 drain: drain 20s msgs 688 (34/s) wire MB 3.6 (0.18 MB/s) last slot 475776036 lag_s 21 compressed 0 headers [_ u b &=LMeda z d i?u 8 Y 1h]
+2026-11-30 20:18:51 started capture PID 15560 log capture_detect30_stdout.txt (C:\Users\horii\wallet_intel\target_live24\release\live.exe)
+2026-12-01 08:10:41 supervisor start (PID 5128)
+2026-12-01 08:10:42 capture not running; polite wait 2 min
+2026-12-01 12:48:32 capture not running; polite wait 2 min

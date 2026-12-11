@@ -1,0 +1,763 @@
+seeded family records from DuckDB/staging: 20347 rows
+creator outcome records for the simulation: 0
+create history: 4147 wallets
+network index: 7022 wallets with launches, 977 funders, 923 closed coins
+1796981097688 60s msgs 24318 (405/s) MB 165.8 decode_err 0 pings 5 slot 480150950 lag_s 16 (provider 16 s, queue+processing 0.0 s) queue 3 qmax 218 lagrc 0
+1796981157821 120s msgs 50462 (420/s) MB 339.5 decode_err 0 pings 11 slot 480151229 lag_s 17 (provider 17 s, queue+processing 0.2 s) queue 2 qmax 267 lagrc 0
+1796981218030 180s msgs 78788 (437/s) MB 515.9 decode_err 0 pings 16 slot 480151465 lag_s 28 (provider 27 s, queue+processing 0.3 s) queue 2 qmax 272 lagrc 0
+1796981278257 241s msgs 99769 (415/s) MB 659.0 decode_err 0 pings 19 slot 480151765 lag_s 22 (provider 21 s, queue+processing 0.7 s) queue 1 qmax 187 lagrc 1
+1796981338267 301s msgs 107816 (359/s) MB 713.0 decode_err 0 pings 21 slot 480151825 lag_s 70 (provider 68 s, queue+processing 1.5 s) queue 1 qmax 187 lagrc 1
+1796981398276 361s msgs 116127 (322/s) MB 774.3 decode_err 0 pings 23 slot 480152280 lag_s 31 (provider 30 s, queue+processing 0.8 s) queue 0 qmax 179 lagrc 2
+1796981458633 421s msgs 123157 (293/s) MB 824.9 decode_err 0 pings 25 slot 480152342 lag_s 78 (provider 77 s, queue+processing 0.9 s) queue 1 qmax 179 lagrc 2
+1796981518783 481s msgs 130404 (271/s) MB 877.9 decode_err 0 pings 26 slot 480152404 lag_s 124 (provider 124 s, queue+processing 0.7 s) queue 0 qmax 67 lagrc 3
+1796981578783 541s msgs 144973 (268/s) MB 978.3 decode_err 0 pings 26 slot 480152529 lag_s 157 (provider 157 s, queue+processing 0.0 s) queue 18 qmax 169 lagrc 3
+1796981638972 601s msgs 167739 (279/s) MB 1126.4 decode_err 0 pings 29 slot 480153496 lag_s 9 (provider 9 s, queue+processing 0.3 s) queue 3 qmax 155 lagrc 4
+1796981698975 661s msgs 199495 (302/s) MB 1310.4 decode_err 0 pings 35 slot 480153768 lag_s 11 (provider 11 s, queue+processing 0.5 s) queue 1 qmax 240 lagrc 4
+1796981759104 721s msgs 227565 (315/s) MB 1494.7 decode_err 0 pings 42 slot 480154079 lag_s 5 (provider 4 s, queue+processing 0.2 s) queue 6 qmax 240 lagrc 4
+1796981819193 782s msgs 250375 (320/s) MB 1639.1 decode_err 0 pings 48 slot 480154373 lag_s 2 (provider 1 s, queue+processing 0.6 s) queue 1 qmax 240 lagrc 4
+1796981879232 842s msgs 272381 (324/s) MB 1774.7 decode_err 0 pings 54 slot 480154654 lag_s 2 (provider 2 s, queue+processing 0.1 s) queue 6 qmax 240 lagrc 4
+1796981939430 902s msgs 292458 (324/s) MB 1911.8 decode_err 0 pings 60 slot 480154934 lag_s 2 (provider 2 s, queue+processing 0.3 s) queue 0 qmax 240 lagrc 4
+1796981999464 962s msgs 309887 (322/s) MB 2036.0 decode_err 0 pings 66 slot 480155205 lag_s 3 (provider 2 s, queue+processing 0.9 s) queue 1 qmax 240 lagrc 4
+1796982059593 1022s msgs 330876 (324/s) MB 2185.0 decode_err 0 pings 72 slot 480155499 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 0 qmax 263 lagrc 4
+1796982119744 1082s msgs 352969 (326/s) MB 2345.7 decode_err 0 pings 78 slot 480155761 lag_s 3 (provider 3 s, queue+processing 0.2 s) queue 0 qmax 263 lagrc 4
+1796982179897 1142s msgs 382483 (335/s) MB 2515.4 decode_err 0 pings 84 slot 480156041 lag_s 4 (provider 4 s, queue+processing 0.4 s) queue 1 qmax 263 lagrc 4
+1796982239953 1202s msgs 410460 (341/s) MB 2702.7 decode_err 0 pings 90 slot 480156332 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 263 lagrc 4
+1796982299954 1262s msgs 438510 (347/s) MB 2891.4 decode_err 0 pings 96 slot 480156608 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 0 qmax 263 lagrc 4
+1796982360031 1322s msgs 465020 (352/s) MB 3076.5 decode_err 0 pings 102 slot 480156892 lag_s 2 (provider 1 s, queue+processing 0.3 s) queue 0 qmax 263 lagrc 4
+1796982420281 1383s msgs 491980 (356/s) MB 3256.9 decode_err 0 pings 108 slot 480157180 lag_s 2 (provider 1 s, queue+processing 0.5 s) queue 0 qmax 263 lagrc 4
+1796982480473 1443s msgs 517931 (359/s) MB 3422.0 decode_err 0 pings 114 slot 480157458 lag_s 2 (provider 1 s, queue+processing 0.5 s) queue 0 qmax 263 lagrc 4
+1796982540710 1503s msgs 537403 (358/s) MB 3557.1 decode_err 0 pings 120 slot 480157742 lag_s 1 (provider 1 s, queue+processing 0.6 s) queue 0 qmax 263 lagrc 4
+1796982600710 1563s msgs 562315 (360/s) MB 3715.8 decode_err 0 pings 126 slot 480158017 lag_s 3 (provider 3 s, queue+processing 0.0 s) queue 4 qmax 263 lagrc 4
+1796982660846 1623s msgs 587073 (362/s) MB 3876.5 decode_err 0 pings 132 slot 480158306 lag_s 2 (provider 2 s, queue+processing 0.5 s) queue 1 qmax 263 lagrc 4
+1796982720994 1683s msgs 614238 (365/s) MB 4047.5 decode_err 0 pings 138 slot 480158591 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 263 lagrc 4
+1796982780999 1743s msgs 639910 (367/s) MB 4207.3 decode_err 0 pings 145 slot 480158875 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 0 qmax 263 lagrc 4
+1796982840999 1803s msgs 670208 (372/s) MB 4389.0 decode_err 0 pings 150 slot 480159121 lag_s 7 (provider 7 s, queue+processing 0.0 s) queue 7 qmax 263 lagrc 4
+1796982901192 1864s msgs 703016 (377/s) MB 4581.1 decode_err 0 pings 156 slot 480159431 lag_s 2 (provider 1 s, queue+processing 0.3 s) queue 0 qmax 263 lagrc 4
+1796982961417 1924s msgs 731630 (380/s) MB 4766.7 decode_err 0 pings 161 slot 480159626 lag_s 20 (provider 19 s, queue+processing 0.6 s) queue 3 qmax 263 lagrc 4
+1796983021683 1984s msgs 754662 (380/s) MB 4915.8 decode_err 0 pings 165 slot 480159966 lag_s 9 (provider 9 s, queue+processing 0.7 s) queue 3 qmax 151 lagrc 5
+1796983081737 2044s msgs 785144 (384/s) MB 5104.3 decode_err 0 pings 169 slot 480160187 lag_s 21 (provider 21 s, queue+processing 0.3 s) queue 2 qmax 189 lagrc 5
+1796983141738 2104s msgs 815162 (387/s) MB 5289.8 decode_err 0 pings 175 slot 480160454 lag_s 25 (provider 25 s, queue+processing 0.1 s) queue 0 qmax 197 lagrc 5
+1796983201797 2164s msgs 843059 (390/s) MB 5478.4 decode_err 0 pings 181 slot 480160738 lag_s 23 (provider 23 s, queue+processing 0.3 s) queue 2 qmax 197 lagrc 5
+1796983261905 2224s msgs 865534 (389/s) MB 5629.3 decode_err 0 pings 185 slot 480161061 lag_s 15 (provider 15 s, queue+processing 0.2 s) queue 4 qmax 136 lagrc 6
+1796983322044 2284s msgs 893029 (391/s) MB 5814.4 decode_err 0 pings 189 slot 480161234 lag_s 39 (provider 38 s, queue+processing 0.3 s) queue 0 qmax 136 lagrc 6
+1796983382149 2345s msgs 909535 (388/s) MB 5919.9 decode_err 0 pings 192 slot 480161349 lag_s 74 (provider 73 s, queue+processing 1.0 s) queue 2 qmax 14 lagrc 7
+1796983442188 2405s msgs 921459 (383/s) MB 5994.2 decode_err 0 pings 192 slot 480161438 lag_s 115 (provider 113 s, queue+processing 2.1 s) queue 2 qmax 113 lagrc 7
+1796983502251 2465s msgs 932533 (378/s) MB 6068.2 decode_err 0 pings 194 slot 480162217 lag_s 7 (provider 7 s, queue+processing 0.1 s) queue 0 qmax 75 lagrc 8
+1796983562252 2525s msgs 962331 (381/s) MB 6251.0 decode_err 0 pings 199 slot 480162425 lag_s 23 (provider 22 s, queue+processing 0.4 s) queue 3 qmax 208 lagrc 8
+1796983622488 2585s msgs 986243 (382/s) MB 6412.3 decode_err 0 pings 203 slot 480162773 lag_s 7 (provider 7 s, queue+processing 0.3 s) queue 1 qmax 83 lagrc 9
+1796983682531 2645s msgs 1009612 (382/s) MB 6583.2 decode_err 0 pings 209 slot 480163027 lag_s 13 (provider 13 s, queue+processing 0.1 s) queue 0 qmax 128 lagrc 9
+1796983742750 2705s msgs 1032277 (382/s) MB 6736.3 decode_err 0 pings 214 slot 480163262 lag_s 23 (provider 23 s, queue+processing 0.5 s) queue 1 qmax 203 lagrc 9
+1796983802927 2765s msgs 1057348 (382/s) MB 6862.8 decode_err 0 pings 217 slot 480163576 lag_s 16 (provider 16 s, queue+processing 0.6 s) queue 0 qmax 233 lagrc 10
+1796983863066 2825s msgs 1080217 (382/s) MB 7001.0 decode_err 0 pings 221 slot 480163749 lag_s 41 (provider 40 s, queue+processing 0.5 s) queue 0 qmax 233 lagrc 10
+1796983923096 2885s msgs 1094288 (379/s) MB 7093.9 decode_err 0 pings 224 slot 480164131 lag_s 17 (provider 16 s, queue+processing 0.2 s) queue 1 qmax 83 lagrc 11
+1796983983216 2946s msgs 1116069 (379/s) MB 7252.5 decode_err 0 pings 229 slot 480164349 lag_s 31 (provider 31 s, queue+processing 0.2 s) queue 1 qmax 127 lagrc 11
+1796984043240 3006s msgs 1129834 (376/s) MB 7351.7 decode_err 0 pings 233 slot 480164696 lag_s 17 (provider 17 s, queue+processing 0.1 s) queue 1 qmax 8 lagrc 12
+1796984103329 3066s msgs 1150942 (375/s) MB 7503.5 decode_err 0 pings 237 slot 480164883 lag_s 36 (provider 36 s, queue+processing 0.1 s) queue 1 qmax 118 lagrc 12
+1796984163329 3126s msgs 1169520 (374/s) MB 7642.8 decode_err 0 pings 241 slot 480165278 lag_s 11 (provider 11 s, queue+processing 0.0 s) queue 46 qmax 87 lagrc 13
+1796984223435 3186s msgs 1194680 (375/s) MB 7815.0 decode_err 0 pings 245 slot 480165446 lag_s 35 (provider 34 s, queue+processing 0.5 s) queue 1 qmax 130 lagrc 13
+1796984283745 3246s msgs 1221051 (376/s) MB 7986.7 decode_err 0 pings 250 slot 480165883 lag_s 1 (provider 1 s, queue+processing 0.6 s) queue 0 qmax 121 lagrc 14
+1796984343747 3306s msgs 1253268 (379/s) MB 8199.1 decode_err 0 pings 256 slot 480166167 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 0 qmax 190 lagrc 14
+1796984403830 3366s msgs 1285434 (382/s) MB 8420.6 decode_err 0 pings 262 slot 480166444 lag_s 1 (provider 1 s, queue+processing 0.6 s) queue 2 qmax 190 lagrc 14
+1796984463838 3426s msgs 1312478 (383/s) MB 8622.4 decode_err 0 pings 268 slot 480166732 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 0 qmax 282 lagrc 14
+1796984523838 3486s msgs 1334417 (383/s) MB 8780.1 decode_err 0 pings 274 slot 480167011 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 68 qmax 282 lagrc 14
+1796984583860 3546s msgs 1354870 (382/s) MB 8924.5 decode_err 0 pings 280 slot 480167277 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 2 qmax 282 lagrc 14
+1796984643912 3606s msgs 1384444 (384/s) MB 9121.1 decode_err 0 pings 286 slot 480167576 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 4 qmax 282 lagrc 14
+1796984703916 3666s msgs 1410297 (385/s) MB 9295.1 decode_err 0 pings 292 slot 480167853 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 282 lagrc 14
+1796984763924 3726s msgs 1435628 (385/s) MB 9458.6 decode_err 0 pings 298 slot 480168133 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 3 qmax 282 lagrc 14
+1796984823952 3786s msgs 1460103 (386/s) MB 9619.6 decode_err 0 pings 304 slot 480168416 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 0 qmax 282 lagrc 14
+1796984883961 3846s msgs 1483875 (386/s) MB 9784.3 decode_err 0 pings 310 slot 480168692 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 3 qmax 282 lagrc 14
+1796984944194 3907s msgs 1506376 (386/s) MB 9935.8 decode_err 0 pings 316 slot 480168973 lag_s 2 (provider 1 s, queue+processing 0.3 s) queue 1 qmax 282 lagrc 14
+1796985004226 3967s msgs 1531176 (386/s) MB 10110.6 decode_err 0 pings 322 slot 480169256 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 282 lagrc 14
+1796985064228 4027s msgs 1554124 (386/s) MB 10271.8 decode_err 0 pings 328 slot 480169532 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 282 lagrc 14
+1796985124228 4087s msgs 1576034 (386/s) MB 10430.2 decode_err 0 pings 334 slot 480169807 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 52 qmax 282 lagrc 14
+1796985184229 4147s msgs 1601927 (386/s) MB 10603.6 decode_err 0 pings 340 slot 480170088 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 282 lagrc 14
+1796985244407 4207s msgs 1621768 (386/s) MB 10741.5 decode_err 0 pings 346 slot 480170356 lag_s 5 (provider 4 s, queue+processing 0.5 s) queue 1 qmax 282 lagrc 14
+1796985304408 4267s msgs 1642294 (385/s) MB 10887.4 decode_err 0 pings 352 slot 480170652 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 282 lagrc 14
+1796985364433 4327s msgs 1663812 (385/s) MB 11038.2 decode_err 0 pings 358 slot 480170935 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 282 lagrc 14
+1796985424434 4387s msgs 1681986 (383/s) MB 11161.5 decode_err 0 pings 364 slot 480171215 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 282 lagrc 14
+1796985484468 4447s msgs 1699468 (382/s) MB 11282.0 decode_err 0 pings 370 slot 480171493 lag_s 2 (provider 2 s, queue+processing 0.3 s) queue 2 qmax 282 lagrc 14
+1796985544691 4507s msgs 1723303 (382/s) MB 11440.8 decode_err 0 pings 376 slot 480171775 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 3 qmax 282 lagrc 14
+1796985604691 4567s msgs 1743835 (382/s) MB 11579.9 decode_err 0 pings 382 slot 480172050 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 36 qmax 282 lagrc 14
+1796985664726 4627s msgs 1770907 (383/s) MB 11773.7 decode_err 0 pings 388 slot 480172322 lag_s 1 (provider 0 s, queue+processing 0.8 s) queue 1 qmax 282 lagrc 14
+1796985724916 4687s msgs 1797865 (384/s) MB 11974.8 decode_err 0 pings 394 slot 480172607 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 1 qmax 282 lagrc 14
+1796985784918 4747s msgs 1827418 (385/s) MB 12177.7 decode_err 0 pings 400 slot 480172890 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 2 qmax 282 lagrc 14
+1796985844925 4807s msgs 1859194 (387/s) MB 12378.7 decode_err 0 pings 406 slot 480173171 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 12 qmax 282 lagrc 14
+1796985905013 4867s msgs 1886310 (388/s) MB 12551.6 decode_err 0 pings 412 slot 480173454 lag_s 3 (provider 2 s, queue+processing 0.6 s) queue 2 qmax 282 lagrc 14
+1796985965014 4927s msgs 1918116 (389/s) MB 12746.3 decode_err 0 pings 418 slot 480173741 lag_s 1 (provider 0 s, queue+processing 0.1 s) queue 0 qmax 282 lagrc 14
+1796986025165 4988s msgs 1947395 (390/s) MB 12916.2 decode_err 0 pings 424 slot 480174023 lag_s 1 (provider 0 s, queue+processing 0.3 s) queue 0 qmax 282 lagrc 14
+1796986085414 5048s msgs 1976567 (392/s) MB 13096.2 decode_err 0 pings 430 slot 480174305 lag_s 1 (provider 0 s, queue+processing 0.5 s) queue 2 qmax 282 lagrc 14
+1796986145423 5108s msgs 2004214 (392/s) MB 13269.7 decode_err 0 pings 436 slot 480174587 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 282 lagrc 14
+1796986205469 5168s msgs 2030119 (393/s) MB 13432.4 decode_err 0 pings 442 slot 480174867 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 6 qmax 282 lagrc 14
+1796986265622 5228s msgs 2057144 (393/s) MB 13608.0 decode_err 0 pings 448 slot 480175146 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 282 lagrc 14
+1796986325749 5288s msgs 2084470 (394/s) MB 13790.7 decode_err 0 pings 454 slot 480175424 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 10 qmax 282 lagrc 14
+1796986385752 5348s msgs 2113532 (395/s) MB 13984.4 decode_err 0 pings 460 slot 480175705 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 105 qmax 291 lagrc 14
+1796986445771 5408s msgs 2147699 (397/s) MB 14232.6 decode_err 0 pings 466 slot 480175981 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 0 qmax 291 lagrc 14
+1796986505771 5468s msgs 2179973 (399/s) MB 14474.0 decode_err 0 pings 472 slot 480176260 lag_s 1 (provider 0 s, queue+processing 0.9 s) queue 0 qmax 291 lagrc 14
+1796986565782 5528s msgs 2211012 (400/s) MB 14695.4 decode_err 0 pings 478 slot 480176545 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 2 qmax 291 lagrc 14
+1796986625783 5588s msgs 2236155 (400/s) MB 14871.7 decode_err 0 pings 484 slot 480176826 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 4 qmax 578 lagrc 14
+1796986685783 5648s msgs 2261576 (400/s) MB 15058.9 decode_err 0 pings 490 slot 480177104 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 578 lagrc 14
+1796986745939 5708s msgs 2286436 (401/s) MB 15242.2 decode_err 0 pings 496 slot 480177389 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 2 qmax 578 lagrc 14
+1796986805943 5768s msgs 2310275 (401/s) MB 15411.1 decode_err 0 pings 502 slot 480177670 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 0 qmax 578 lagrc 14
+1796986866183 5829s msgs 2340082 (401/s) MB 15630.3 decode_err 0 pings 508 slot 480177951 lag_s 1 (provider 0 s, queue+processing 0.4 s) queue 4 qmax 578 lagrc 14
+1796986926254 5889s msgs 2365968 (402/s) MB 15819.5 decode_err 0 pings 514 slot 480178231 lag_s 1 (provider 0 s, queue+processing 0.3 s) queue 2 qmax 578 lagrc 14
+1796986986370 5949s msgs 2398434 (403/s) MB 16026.9 decode_err 0 pings 520 slot 480178510 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 578 lagrc 14
+1796987046434 6009s msgs 2434454 (405/s) MB 16256.0 decode_err 0 pings 526 slot 480178782 lag_s 2 (provider 2 s, queue+processing 0.2 s) queue 1 qmax 578 lagrc 14
+1796987106442 6069s msgs 2465138 (406/s) MB 16459.4 decode_err 0 pings 532 slot 480179049 lag_s 5 (provider 5 s, queue+processing 0.2 s) queue 0 qmax 578 lagrc 14
+1796987166563 6129s msgs 2498048 (408/s) MB 16686.7 decode_err 0 pings 538 slot 480179347 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 4 qmax 578 lagrc 14
+1796987226674 6189s msgs 2523616 (408/s) MB 16863.8 decode_err 0 pings 544 slot 480179627 lag_s 1 (provider 1 s, queue+processing 0.7 s) queue 0 qmax 578 lagrc 14
+1796987286676 6249s msgs 2547639 (408/s) MB 17031.7 decode_err 0 pings 550 slot 480179907 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 0 qmax 578 lagrc 14
+1796987346677 6309s msgs 2572321 (408/s) MB 17188.6 decode_err 0 pings 556 slot 480180183 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 2 qmax 578 lagrc 14
+1796987406704 6369s msgs 2601999 (409/s) MB 17384.9 decode_err 0 pings 562 slot 480180459 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 3 qmax 578 lagrc 14
+1796987466705 6429s msgs 2640871 (411/s) MB 17651.3 decode_err 0 pings 568 slot 480180747 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 1 qmax 578 lagrc 14
+1796987527050 6489s msgs 2678656 (413/s) MB 17906.3 decode_err 0 pings 574 slot 480181028 lag_s 1 (provider 0 s, queue+processing 0.4 s) queue 3 qmax 578 lagrc 14
+1796987587074 6549s msgs 2715312 (415/s) MB 18146.5 decode_err 0 pings 580 slot 480181300 lag_s 2 (provider 1 s, queue+processing 1.0 s) queue 2 qmax 578 lagrc 14
+1796987647142 6610s msgs 2746496 (416/s) MB 18351.7 decode_err 0 pings 586 slot 480181584 lag_s 1 (provider 0 s, queue+processing 0.1 s) queue 2 qmax 578 lagrc 14
+1796987707372 6670s msgs 2771715 (416/s) MB 18533.5 decode_err 0 pings 592 slot 480181859 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 3 qmax 578 lagrc 14
+1796987767459 6730s msgs 2797174 (416/s) MB 18706.7 decode_err 0 pings 598 slot 480182142 lag_s 2 (provider 2 s, queue+processing 0.2 s) queue 2 qmax 578 lagrc 14
+1796987827618 6790s msgs 2822183 (416/s) MB 18875.9 decode_err 0 pings 604 slot 480182424 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 2 qmax 578 lagrc 14
+1796987887730 6850s msgs 2844288 (415/s) MB 19027.0 decode_err 0 pings 610 slot 480182705 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 3 qmax 578 lagrc 14
+1796987947732 6910s msgs 2862382 (414/s) MB 19153.3 decode_err 0 pings 616 slot 480182984 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 3 qmax 578 lagrc 14
+1796988007938 6970s msgs 2884356 (414/s) MB 19295.5 decode_err 0 pings 622 slot 480183268 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 3 qmax 578 lagrc 14
+1796988068030 7030s msgs 2906849 (413/s) MB 19441.9 decode_err 0 pings 628 slot 480183553 lag_s 1 (provider 0 s, queue+processing 0.1 s) queue 0 qmax 578 lagrc 14
+1796988128170 7091s msgs 2927939 (413/s) MB 19578.5 decode_err 0 pings 634 slot 480183836 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 1 qmax 578 lagrc 14
+1796988188303 7151s msgs 2953726 (413/s) MB 19740.6 decode_err 0 pings 640 slot 480184105 lag_s 3 (provider 2 s, queue+processing 0.3 s) queue 0 qmax 578 lagrc 14
+1796988248316 7211s msgs 2978155 (413/s) MB 19898.5 decode_err 0 pings 646 slot 480184394 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 578 lagrc 14
+1796988308385 7271s msgs 3011538 (414/s) MB 20092.5 decode_err 0 pings 652 slot 480184671 lag_s 2 (provider 2 s, queue+processing 0.2 s) queue 2 qmax 578 lagrc 14
+1796988368385 7331s msgs 3041461 (415/s) MB 20284.2 decode_err 0 pings 658 slot 480184950 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 13 qmax 578 lagrc 14
+1796988428417 7391s msgs 3068671 (415/s) MB 20471.7 decode_err 0 pings 664 slot 480185223 lag_s 2 (provider 2 s, queue+processing 0.1 s) queue 2 qmax 578 lagrc 14
+1796988488501 7451s msgs 3098017 (416/s) MB 20667.3 decode_err 0 pings 670 slot 480185506 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 578 lagrc 14
+1796988548507 7511s msgs 3127803 (416/s) MB 20849.4 decode_err 0 pings 676 slot 480185780 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 578 lagrc 14
+1796988608714 7571s msgs 3150157 (416/s) MB 20995.9 decode_err 0 pings 682 slot 480186059 lag_s 1 (provider 1 s, queue+processing 0.7 s) queue 2 qmax 578 lagrc 14
+1796988668714 7631s msgs 3175112 (416/s) MB 21157.6 decode_err 0 pings 688 slot 480186341 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 4 qmax 578 lagrc 14
+1796988728714 7691s msgs 3208414 (417/s) MB 21367.5 decode_err 0 pings 694 slot 480186619 lag_s 2 (provider 2 s, queue+processing 0.3 s) queue 3 qmax 578 lagrc 14
+1796988788733 7751s msgs 3240596 (418/s) MB 21595.2 decode_err 0 pings 700 slot 480186904 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 1 qmax 578 lagrc 14
+1796988848868 7811s msgs 3269449 (419/s) MB 21791.9 decode_err 0 pings 706 slot 480187182 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 1 qmax 578 lagrc 14
+1796988908878 7871s msgs 3294266 (419/s) MB 21961.5 decode_err 0 pings 712 slot 480187466 lag_s 0 (provider 0 s, queue+processing 0.0 s) queue 11 qmax 578 lagrc 14
+1796988968920 7931s msgs 3323988 (419/s) MB 22151.7 decode_err 0 pings 718 slot 480187733 lag_s 3 (provider 3 s, queue+processing 0.6 s) queue 2 qmax 578 lagrc 14
+1796989028922 7991s msgs 3329971 (417/s) MB 22193.2 decode_err 0 pings 720 slot 480187951 lag_s 16 (provider 16 s, queue+processing 0.1 s) queue 0 qmax 20 lagrc 15
+1796989088922 8051s msgs 3342874 (415/s) MB 22281.7 decode_err 0 pings 722 slot 480188046 lag_s 56 (provider 56 s, queue+processing 0.1 s) queue 0 qmax 143 lagrc 15
+1796989148949 8111s msgs 3371016 (416/s) MB 22480.7 decode_err 0 pings 728 slot 480188572 lag_s 2 (provider 2 s, queue+processing 0.0 s) queue 0 qmax 103 lagrc 16
+1796989208991 8171s msgs 3401808 (416/s) MB 22692.6 decode_err 0 pings 734 slot 480188856 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 3 qmax 142 lagrc 16
+1796989269064 8231s msgs 3429093 (417/s) MB 22884.0 decode_err 0 pings 740 slot 480189140 lag_s 1 (provider 0 s, queue+processing 0.1 s) queue 9 qmax 183 lagrc 16
+1796989329107 8291s msgs 3455884 (417/s) MB 23074.3 decode_err 0 pings 746 slot 480189421 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 183 lagrc 16
+1796989389126 8352s msgs 3483541 (417/s) MB 23283.7 decode_err 0 pings 752 slot 480189705 lag_s 2 (provider 2 s, queue+processing 0.0 s) queue 44 qmax 183 lagrc 16
+1796989449134 8412s msgs 3509308 (417/s) MB 23487.4 decode_err 0 pings 758 slot 480189974 lag_s 5 (provider 4 s, queue+processing 0.4 s) queue 0 qmax 267 lagrc 16
+1796989509140 8472s msgs 3534692 (417/s) MB 23681.5 decode_err 0 pings 764 slot 480190268 lag_s 2 (provider 1 s, queue+processing 0.5 s) queue 0 qmax 267 lagrc 16
+1796989569239 8532s msgs 3558108 (417/s) MB 23855.4 decode_err 0 pings 770 slot 480190545 lag_s 3 (provider 2 s, queue+processing 0.4 s) queue 1 qmax 267 lagrc 16
+1796989629364 8592s msgs 3579562 (417/s) MB 24014.2 decode_err 0 pings 776 slot 480190830 lag_s 2 (provider 1 s, queue+processing 0.4 s) queue 1 qmax 267 lagrc 16
+1796989689367 8652s msgs 3599550 (416/s) MB 24155.8 decode_err 0 pings 783 slot 480191116 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 267 lagrc 16
+1796989749408 8712s msgs 3629771 (417/s) MB 24344.6 decode_err 0 pings 788 slot 480191387 lag_s 4 (provider 4 s, queue+processing 0.2 s) queue 0 qmax 267 lagrc 16
+1796989809408 8772s msgs 3653303 (416/s) MB 24488.7 decode_err 0 pings 794 slot 480191676 lag_s 2 (provider 1 s, queue+processing 0.7 s) queue 0 qmax 267 lagrc 16
+1796989869481 8832s msgs 3675482 (416/s) MB 24643.9 decode_err 0 pings 800 slot 480191935 lag_s 6 (provider 6 s, queue+processing 0.2 s) queue 0 qmax 267 lagrc 16
+1796989929510 8892s msgs 3698768 (416/s) MB 24815.8 decode_err 0 pings 806 slot 480192235 lag_s 2 (provider 2 s, queue+processing 0.2 s) queue 2 qmax 267 lagrc 16
+1796989989554 8952s msgs 3721626 (416/s) MB 24978.2 decode_err 0 pings 811 slot 480192449 lag_s 17 (provider 17 s, queue+processing 0.1 s) queue 1 qmax 267 lagrc 16
+1796990049567 9012s msgs 3725207 (413/s) MB 25004.1 decode_err 0 pings 812 slot 480192659 lag_s 32 (provider 32 s, queue+processing 0.1 s) queue 0 qmax 34 lagrc 17
+1796990109582 9072s msgs 3733374 (412/s) MB 25065.9 decode_err 0 pings 815 slot 480192771 lag_s 68 (provider 68 s, queue+processing 0.3 s) queue 0 qmax 81 lagrc 17
+1796990169592 9132s msgs 3760333 (412/s) MB 25246.4 decode_err 0 pings 821 slot 480193370 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 2 qmax 177 lagrc 18
+1796990229733 9192s msgs 3790307 (412/s) MB 25436.7 decode_err 0 pings 827 slot 480193647 lag_s 2 (provider 2 s, queue+processing 0.3 s) queue 1 qmax 233 lagrc 18
+1796990289941 9252s msgs 3819329 (413/s) MB 25611.7 decode_err 0 pings 833 slot 480193932 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 0 qmax 233 lagrc 18
+1796990350090 9312s msgs 3846349 (413/s) MB 25787.4 decode_err 0 pings 839 slot 480194216 lag_s 2 (provider 1 s, queue+processing 0.3 s) queue 6 qmax 233 lagrc 18
+1796990410286 9373s msgs 3874935 (413/s) MB 25988.4 decode_err 0 pings 845 slot 480194489 lag_s 3 (provider 3 s, queue+processing 0.3 s) queue 0 qmax 259 lagrc 18
+1796990470393 9433s msgs 3904048 (414/s) MB 26175.4 decode_err 0 pings 851 slot 480194749 lag_s 7 (provider 6 s, queue+processing 0.4 s) queue 1 qmax 263 lagrc 18
+1796990530394 9493s msgs 3931751 (414/s) MB 26356.7 decode_err 0 pings 856 slot 480194984 lag_s 15 (provider 15 s, queue+processing 0.1 s) queue 1 qmax 263 lagrc 18
+1796990590724 9553s msgs 3956727 (414/s) MB 26529.8 decode_err 0 pings 861 slot 480195200 lag_s 29 (provider 29 s, queue+processing 0.5 s) queue 0 qmax 263 lagrc 18
+1796990650823 9613s msgs 3985859 (415/s) MB 26718.5 decode_err 0 pings 867 slot 480195619 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 134 lagrc 19
+1796990710823 9673s msgs 4014261 (415/s) MB 26912.3 decode_err 0 pings 873 slot 480195897 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 0 qmax 143 lagrc 19
+1796990770823 9733s msgs 4041396 (415/s) MB 27089.7 decode_err 0 pings 879 slot 480196169 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 169 lagrc 19
+1796990830922 9793s msgs 4069485 (416/s) MB 27257.6 decode_err 0 pings 885 slot 480196447 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 2 qmax 169 lagrc 19
+1796990891058 9853s msgs 4098757 (416/s) MB 27423.0 decode_err 0 pings 891 slot 480196726 lag_s 1 (provider 0 s, queue+processing 0.5 s) queue 1 qmax 169 lagrc 19
+1796990951470 9914s msgs 4131545 (417/s) MB 27604.0 decode_err 0 pings 897 slot 480197007 lag_s 2 (provider 1 s, queue+processing 1.0 s) queue 7 qmax 248 lagrc 19
+1796991011471 9974s msgs 4159915 (417/s) MB 27779.4 decode_err 0 pings 903 slot 480197285 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 0 qmax 248 lagrc 19
+1796991071472 10034s msgs 4192419 (418/s) MB 27977.5 decode_err 0 pings 909 slot 480197563 lag_s 1 (provider 0 s, queue+processing 0.6 s) queue 1 qmax 248 lagrc 19
+1796991131474 10094s msgs 4224981 (419/s) MB 28171.9 decode_err 0 pings 915 slot 480197844 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 273 lagrc 19
+1796991191690 10154s msgs 4264037 (420/s) MB 28435.8 decode_err 0 pings 921 slot 480198123 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 5 qmax 275 lagrc 19
+1796991251737 10214s msgs 4300388 (421/s) MB 28709.2 decode_err 0 pings 927 slot 480198398 lag_s 2 (provider 2 s, queue+processing 0.1 s) queue 0 qmax 275 lagrc 19
+1796991311746 10274s msgs 4339175 (422/s) MB 28993.1 decode_err 0 pings 932 slot 480198667 lag_s 5 (provider 5 s, queue+processing 0.0 s) queue 0 qmax 275 lagrc 19
+1796991371942 10334s msgs 4369712 (423/s) MB 29208.2 decode_err 0 pings 939 slot 480198962 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 3 qmax 275 lagrc 19
+1796991431953 10394s msgs 4403459 (424/s) MB 29437.2 decode_err 0 pings 945 slot 480199241 lag_s 1 (provider 1 s, queue+processing 0.6 s) queue 0 qmax 275 lagrc 19
+1796991491953 10454s msgs 4444900 (425/s) MB 29693.6 decode_err 0 pings 951 slot 480199523 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 12 qmax 322 lagrc 19
+1796991551975 10514s msgs 4481028 (426/s) MB 29923.8 decode_err 0 pings 957 slot 480199810 lag_s 0 (provider 0 s, queue+processing 0.0 s) queue 4 qmax 322 lagrc 19
+1796991612027 10574s msgs 4515705 (427/s) MB 30158.1 decode_err 0 pings 963 slot 480200088 lag_s 1 (provider 0 s, queue+processing 0.1 s) queue 7 qmax 322 lagrc 19
+1796991672224 10635s msgs 4544925 (427/s) MB 30342.7 decode_err 0 pings 969 slot 480200364 lag_s 2 (provider 2 s, queue+processing 0.2 s) queue 0 qmax 322 lagrc 19
+1796991732241 10695s msgs 4572994 (428/s) MB 30530.4 decode_err 0 pings 975 slot 480200641 lag_s 2 (provider 2 s, queue+processing 0.1 s) queue 1 qmax 322 lagrc 19
+1796991792241 10755s msgs 4600790 (428/s) MB 30726.8 decode_err 0 pings 981 slot 480200923 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 65 qmax 322 lagrc 19
+1796991852400 10815s msgs 4628733 (428/s) MB 30907.3 decode_err 0 pings 987 slot 480201200 lag_s 1 (provider 0 s, queue+processing 0.5 s) queue 5 qmax 322 lagrc 19
+1796991912500 10875s msgs 4657359 (428/s) MB 31094.8 decode_err 0 pings 993 slot 480201486 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 2 qmax 322 lagrc 19
+1796991972500 10935s msgs 4690109 (429/s) MB 31313.7 decode_err 0 pings 999 slot 480201770 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 322 lagrc 19
+1796992032554 10995s msgs 4719771 (429/s) MB 31505.7 decode_err 0 pings 1005 slot 480202046 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 3 qmax 322 lagrc 19
+1796992092655 11055s msgs 4753030 (430/s) MB 31727.0 decode_err 0 pings 1011 slot 480202326 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 0 qmax 322 lagrc 19
+1796992152812 11115s msgs 4781137 (430/s) MB 31913.4 decode_err 0 pings 1017 slot 480202609 lag_s 1 (provider 1 s, queue+processing 0.6 s) queue 3 qmax 322 lagrc 19
+1796992212819 11175s msgs 4809134 (430/s) MB 32093.6 decode_err 0 pings 1023 slot 480202896 lag_s 0 (provider 0 s, queue+processing 0.0 s) queue 25 qmax 322 lagrc 19
+1796992272841 11235s msgs 4833283 (430/s) MB 32256.4 decode_err 0 pings 1029 slot 480203170 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 0 qmax 322 lagrc 19
+1796992332890 11295s msgs 4859821 (430/s) MB 32430.4 decode_err 0 pings 1035 slot 480203455 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 4 qmax 322 lagrc 19
+1796992392891 11355s msgs 4885209 (430/s) MB 32608.3 decode_err 0 pings 1040 slot 480203720 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 1 qmax 322 lagrc 19
+1796992453249 11416s msgs 4918340 (431/s) MB 32840.7 decode_err 0 pings 1047 slot 480204008 lag_s 2 (provider 1 s, queue+processing 0.8 s) queue 2 qmax 322 lagrc 19
+1796992513249 11476s msgs 4947354 (431/s) MB 33031.6 decode_err 0 pings 1053 slot 480204290 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 322 lagrc 19
+1796992573584 11536s msgs 4976381 (431/s) MB 33221.1 decode_err 0 pings 1059 slot 480204566 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 2 qmax 322 lagrc 19
+1796992633746 11596s msgs 5001107 (431/s) MB 33387.2 decode_err 0 pings 1065 slot 480204843 lag_s 2 (provider 2 s, queue+processing 0.3 s) queue 2 qmax 322 lagrc 19
+1796992693853 11656s msgs 5031863 (432/s) MB 33605.2 decode_err 0 pings 1071 slot 480205131 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 4 qmax 322 lagrc 19
+1796992753894 11716s msgs 5058554 (432/s) MB 33797.6 decode_err 0 pings 1077 slot 480205410 lag_s 1 (provider 1 s, queue+processing 0.4 s) queue 1 qmax 322 lagrc 19
+1796992813894 11776s msgs 5084557 (432/s) MB 33983.4 decode_err 0 pings 1083 slot 480205684 lag_s 3 (provider 3 s, queue+processing 0.3 s) queue 1 qmax 322 lagrc 19
+1796992874122 11836s msgs 5112845 (432/s) MB 34175.6 decode_err 0 pings 1089 slot 480205973 lag_s 2 (provider 1 s, queue+processing 0.3 s) queue 7 qmax 322 lagrc 19
+1796992934207 11897s msgs 5137969 (432/s) MB 34352.2 decode_err 0 pings 1095 slot 480206255 lag_s 2 (provider 1 s, queue+processing 0.6 s) queue 0 qmax 322 lagrc 19
+1796992994276 11957s msgs 5166509 (432/s) MB 34540.1 decode_err 0 pings 1100 slot 480206511 lag_s 6 (provider 5 s, queue+processing 0.3 s) queue 2 qmax 322 lagrc 19
+1796993054536 12017s msgs 5198554 (433/s) MB 34744.7 decode_err 0 pings 1105 slot 480206726 lag_s 20 (provider 20 s, queue+processing 0.3 s) queue 2 qmax 322 lagrc 19
+1796993114681 12077s msgs 5228986 (433/s) MB 34941.9 decode_err 0 pings 1111 slot 480207081 lag_s 3 (provider 3 s, queue+processing 0.3 s) queue 1 qmax 86 lagrc 20
+1796993174815 12137s msgs 5260355 (433/s) MB 35160.2 decode_err 0 pings 1116 slot 480207311 lag_s 15 (provider 15 s, queue+processing 0.5 s) queue 1 qmax 253 lagrc 20
+1796993234849 12197s msgs 5287795 (434/s) MB 35341.9 decode_err 0 pings 1121 slot 480207638 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 1 qmax 119 lagrc 21
+1796993294856 12257s msgs 5316194 (434/s) MB 35547.8 decode_err 0 pings 1126 slot 480207868 lag_s 12 (provider 12 s, queue+processing 0.0 s) queue 0 qmax 145 lagrc 21
+1796993355259 12318s msgs 5353453 (435/s) MB 35806.2 decode_err 0 pings 1133 slot 480208186 lag_s 3 (provider 2 s, queue+processing 0.5 s) queue 1 qmax 214 lagrc 21
+1796993415489 12378s msgs 5381268 (435/s) MB 35997.8 decode_err 0 pings 1138 slot 480208406 lag_s 16 (provider 15 s, queue+processing 0.7 s) queue 1 qmax 237 lagrc 21
+1796993475497 12438s msgs 5410565 (435/s) MB 36189.9 decode_err 0 pings 1144 slot 480208692 lag_s 15 (provider 15 s, queue+processing 0.0 s) queue 84 qmax 237 lagrc 21
+1796993535587 12498s msgs 5438984 (435/s) MB 36388.8 decode_err 0 pings 1149 slot 480208957 lag_s 18 (provider 18 s, queue+processing 0.4 s) queue 2 qmax 297 lagrc 21
+1796993595587 12558s msgs 5467339 (435/s) MB 36581.2 decode_err 0 pings 1155 slot 480209223 lag_s 21 (provider 20 s, queue+processing 0.8 s) queue 0 qmax 297 lagrc 21
+1796993655602 12618s msgs 5494519 (435/s) MB 36779.4 decode_err 0 pings 1160 slot 480209472 lag_s 28 (provider 28 s, queue+processing 0.1 s) queue 0 qmax 297 lagrc 21
+1796993715631 12678s msgs 5518046 (435/s) MB 36943.8 decode_err 0 pings 1165 slot 480209854 lag_s 7 (provider 7 s, queue+processing 0.4 s) queue 1 qmax 188 lagrc 22
+1796993775631 12738s msgs 5545519 (435/s) MB 37126.9 decode_err 0 pings 1170 slot 480210092 lag_s 17 (provider 17 s, queue+processing 0.5 s) queue 6 qmax 222 lagrc 22
+1796993835633 12798s msgs 5569099 (435/s) MB 37292.6 decode_err 0 pings 1175 slot 480210330 lag_s 26 (provider 26 s, queue+processing 0.0 s) queue 33 qmax 222 lagrc 22
+1796993895672 12858s msgs 5591593 (435/s) MB 37452.8 decode_err 0 pings 1181 slot 480210719 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 3 qmax 65 lagrc 23
+1796993955711 12918s msgs 5616413 (435/s) MB 37628.1 decode_err 0 pings 1186 slot 480210987 lag_s 5 (provider 5 s, queue+processing 0.4 s) queue 1 qmax 162 lagrc 23
+1796994016174 12979s msgs 5642074 (435/s) MB 37801.8 decode_err 0 pings 1192 slot 480211251 lag_s 9 (provider 8 s, queue+processing 0.6 s) queue 1 qmax 175 lagrc 23
+1796994076174 13039s msgs 5666883 (435/s) MB 37973.6 decode_err 0 pings 1198 slot 480211514 lag_s 12 (provider 12 s, queue+processing 0.0 s) queue 8 qmax 225 lagrc 23
+1796994136201 13099s msgs 5687194 (434/s) MB 38120.7 decode_err 0 pings 1202 slot 480211797 lag_s 11 (provider 11 s, queue+processing 0.2 s) queue 2 qmax 115 lagrc 24
+1796994196217 13159s msgs 5712445 (434/s) MB 38293.2 decode_err 0 pings 1205 slot 480211969 lag_s 34 (provider 34 s, queue+processing 0.1 s) queue 3 qmax 161 lagrc 24
+1796994256217 13219s msgs 5732885 (434/s) MB 38425.1 decode_err 0 pings 1209 slot 480212119 lag_s 62 (provider 61 s, queue+processing 0.5 s) queue 2 qmax 119 lagrc 25
+1796994316217 13279s msgs 5761395 (434/s) MB 38616.2 decode_err 0 pings 1209 slot 480212318 lag_s 79 (provider 79 s, queue+processing 0.1 s) queue 5 qmax 226 lagrc 25
+1796994376265 13339s msgs 5787702 (434/s) MB 38799.6 decode_err 0 pings 1213 slot 480212522 lag_s 96 (provider 95 s, queue+processing 0.6 s) queue 2 qmax 129 lagrc 26
+1796994436294 13399s msgs 5811095 (434/s) MB 38964.0 decode_err 0 pings 1213 slot 480212732 lag_s 111 (provider 111 s, queue+processing 0.1 s) queue 2 qmax 159 lagrc 26
+1796994496431 13459s msgs 5831439 (433/s) MB 39104.7 decode_err 0 pings 1214 slot 480213512 lag_s 3 (provider 3 s, queue+processing 0.3 s) queue 1 qmax 48 lagrc 27
+1796994556483 13519s msgs 5853994 (433/s) MB 39263.7 decode_err 0 pings 1219 slot 480213766 lag_s 10 (provider 10 s, queue+processing 0.4 s) queue 0 qmax 147 lagrc 27
+1796994616592 13579s msgs 5875909 (433/s) MB 39421.5 decode_err 0 pings 1224 slot 480214001 lag_s 19 (provider 19 s, queue+processing 0.3 s) queue 0 qmax 166 lagrc 27
+1796994676741 13639s msgs 5897979 (432/s) MB 39568.5 decode_err 0 pings 1229 slot 480214357 lag_s 2 (provider 2 s, queue+processing 0.3 s) queue 2 qmax 124 lagrc 28
+1796994736772 13699s msgs 5922405 (432/s) MB 39740.4 decode_err 0 pings 1235 slot 480214634 lag_s 3 (provider 3 s, queue+processing 0.2 s) queue 2 qmax 185 lagrc 28
+1796994796902 13759s msgs 5947622 (432/s) MB 39915.7 decode_err 0 pings 1241 slot 480214923 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 1 qmax 270 lagrc 28
+1796994856993 13819s msgs 5972814 (432/s) MB 40085.4 decode_err 0 pings 1247 slot 480215204 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 270 lagrc 28
+1796994917135 13880s msgs 6000738 (432/s) MB 40276.9 decode_err 0 pings 1253 slot 480215471 lag_s 3 (provider 2 s, queue+processing 0.6 s) queue 1 qmax 270 lagrc 28
+1796994977143 13940s msgs 6029822 (433/s) MB 40476.4 decode_err 0 pings 1258 slot 480215736 lag_s 6 (provider 6 s, queue+processing 0.0 s) queue 5 qmax 270 lagrc 28
+1796995037300 14000s msgs 6058763 (433/s) MB 40683.7 decode_err 0 pings 1265 slot 480216025 lag_s 3 (provider 3 s, queue+processing 0.3 s) queue 1 qmax 270 lagrc 28
+1796995097407 14060s msgs 6085303 (433/s) MB 40877.4 decode_err 0 pings 1271 slot 480216311 lag_s 2 (provider 1 s, queue+processing 0.5 s) queue 2 qmax 270 lagrc 28
+1796995157447 14120s msgs 6112726 (433/s) MB 41071.3 decode_err 0 pings 1277 slot 480216576 lag_s 5 (provider 5 s, queue+processing 0.4 s) queue 0 qmax 270 lagrc 28
+1796995217447 14180s msgs 6140733 (433/s) MB 41270.5 decode_err 0 pings 1283 slot 480216862 lag_s 3 (provider 3 s, queue+processing 0.0 s) queue 27 qmax 270 lagrc 28
+1796995277447 14240s msgs 6167943 (433/s) MB 41467.2 decode_err 0 pings 1289 slot 480217147 lag_s 2 (provider 1 s, queue+processing 0.5 s) queue 6 qmax 278 lagrc 28
+1796995337652 14300s msgs 6196965 (433/s) MB 41672.8 decode_err 0 pings 1295 slot 480217431 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 1 qmax 321 lagrc 28
+1796995397655 14360s msgs 6221292 (433/s) MB 41844.6 decode_err 0 pings 1301 slot 480217704 lag_s 2 (provider 2 s, queue+processing 0.3 s) queue 2 qmax 353 lagrc 28
+1796995457811 14420s msgs 6248935 (433/s) MB 42033.8 decode_err 0 pings 1307 slot 480217984 lag_s 3 (provider 3 s, queue+processing 0.2 s) queue 0 qmax 353 lagrc 28
+1796995517811 14480s msgs 6274741 (433/s) MB 42203.1 decode_err 0 pings 1313 slot 480218268 lag_s 2 (provider 2 s, queue+processing 0.1 s) queue 75 qmax 353 lagrc 28
+1796995577814 14540s msgs 6301492 (433/s) MB 42364.1 decode_err 0 pings 1319 slot 480218545 lag_s 3 (provider 3 s, queue+processing 0.0 s) queue 36 qmax 353 lagrc 28
+1796995637870 14600s msgs 6330153 (434/s) MB 42532.1 decode_err 0 pings 1324 slot 480218784 lag_s 13 (provider 13 s, queue+processing 0.6 s) queue 0 qmax 353 lagrc 28
+1796995697870 14660s msgs 6359644 (434/s) MB 42720.0 decode_err 0 pings 1329 slot 480219009 lag_s 24 (provider 24 s, queue+processing 0.0 s) queue 19 qmax 353 lagrc 28
+1796995758038 14720s msgs 6387484 (434/s) MB 42887.2 decode_err 0 pings 1334 slot 480219226 lag_s 38 (provider 37 s, queue+processing 0.7 s) queue 1 qmax 164 lagrc 29
+1796995818052 14780s msgs 6415245 (434/s) MB 43058.6 decode_err 0 pings 1337 slot 480219489 lag_s 41 (provider 40 s, queue+processing 0.1 s) queue 0 qmax 221 lagrc 29
+1796995878052 14840s msgs 6441996 (434/s) MB 43216.9 decode_err 0 pings 1342 slot 480219938 lag_s 3 (provider 2 s, queue+processing 0.1 s) queue 1 qmax 258 lagrc 30
+1796995938061 14900s msgs 6474958 (435/s) MB 43406.9 decode_err 0 pings 1348 slot 480220194 lag_s 7 (provider 6 s, queue+processing 0.1 s) queue 1 qmax 258 lagrc 30
+1796995998077 14960s msgs 6510293 (435/s) MB 43601.5 decode_err 0 pings 1354 slot 480220464 lag_s 9 (provider 8 s, queue+processing 0.3 s) queue 0 qmax 356 lagrc 30
+1796996058160 15021s msgs 6538788 (435/s) MB 43791.7 decode_err 0 pings 1360 slot 480220778 lag_s 2 (provider 1 s, queue+processing 0.3 s) queue 1 qmax 356 lagrc 30
+1796996118256 15081s msgs 6561885 (435/s) MB 43946.1 decode_err 0 pings 1366 slot 480221060 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 356 lagrc 30
+1796996178466 15141s msgs 6587716 (435/s) MB 44113.1 decode_err 0 pings 1372 slot 480221323 lag_s 6 (provider 6 s, queue+processing 0.4 s) queue 2 qmax 356 lagrc 30
+1796996238468 15201s msgs 6617477 (435/s) MB 44309.7 decode_err 0 pings 1378 slot 480221594 lag_s 7 (provider 7 s, queue+processing 0.0 s) queue 0 qmax 356 lagrc 30
+1796996298555 15261s msgs 6645577 (435/s) MB 44503.4 decode_err 0 pings 1384 slot 480221882 lag_s 5 (provider 5 s, queue+processing 0.4 s) queue 1 qmax 356 lagrc 30
+1796996358701 15321s msgs 6671269 (435/s) MB 44679.2 decode_err 0 pings 1390 slot 480222157 lag_s 7 (provider 7 s, queue+processing 0.3 s) queue 3 qmax 356 lagrc 30
+1796996418763 15381s msgs 6690113 (435/s) MB 44811.4 decode_err 0 pings 1395 slot 480222395 lag_s 16 (provider 15 s, queue+processing 0.9 s) queue 1 qmax 356 lagrc 30
+1796996478790 15441s msgs 6692005 (433/s) MB 44825.0 decode_err 0 pings 1396 slot 480222418 lag_s 71 (provider 70 s, queue+processing 1.1 s) queue 1 qmax 18 lagrc 31
+1796996538962 15501s msgs 6700701 (432/s) MB 44885.2 decode_err 0 pings 1396 slot 480222516 lag_s 110 (provider 109 s, queue+processing 1.0 s) queue 1 qmax 109 lagrc 31
+1796996599052 15561s msgs 6716543 (432/s) MB 44996.4 decode_err 0 pings 1397 slot 480222695 lag_s 133 (provider 131 s, queue+processing 1.7 s) queue 11 qmax 134 lagrc 32
+1796996659258 15622s msgs 6724253 (430/s) MB 45048.8 decode_err 0 pings 1397 slot 480222774 lag_s 176 (provider 175 s, queue+processing 0.5 s) queue 5 qmax 134 lagrc 32
+1796996719440 15682s msgs 6743505 (430/s) MB 45186.4 decode_err 0 pings 1400 slot 480223843 lag_s 4 (provider 4 s, queue+processing 0.3 s) queue 3 qmax 120 lagrc 33
+1796996779476 15742s msgs 6768448 (430/s) MB 45359.6 decode_err 0 pings 1405 slot 480224089 lag_s 11 (provider 11 s, queue+processing 0.2 s) queue 1 qmax 284 lagrc 33
+1796996839476 15802s msgs 6793849 (430/s) MB 45532.0 decode_err 0 pings 1411 slot 480224350 lag_s 16 (provider 16 s, queue+processing 0.3 s) queue 0 qmax 284 lagrc 33
+1796996899523 15862s msgs 6821817 (430/s) MB 45712.4 decode_err 0 pings 1416 slot 480224598 lag_s 22 (provider 22 s, queue+processing 0.3 s) queue 1 qmax 284 lagrc 33
+1796996959533 15922s msgs 6844219 (430/s) MB 45851.0 decode_err 0 pings 1421 slot 480224936 lag_s 10 (provider 10 s, queue+processing 0.4 s) queue 1 qmax 24 lagrc 34
+1796997019533 15982s msgs 6866973 (430/s) MB 45988.0 decode_err 0 pings 1426 slot 480225173 lag_s 19 (provider 19 s, queue+processing 0.0 s) queue 13 qmax 595 lagrc 34
+1796997079539 16042s msgs 6890333 (430/s) MB 46128.9 decode_err 0 pings 1431 slot 480225415 lag_s 26 (provider 26 s, queue+processing 0.0 s) queue 63 qmax 595 lagrc 34
+1796997139599 16102s msgs 6909475 (429/s) MB 46255.0 decode_err 0 pings 1436 slot 480225757 lag_s 11 (provider 11 s, queue+processing 0.5 s) queue 1 qmax 45 lagrc 35
+1796997199716 16162s msgs 6929894 (429/s) MB 46392.5 decode_err 0 pings 1440 slot 480225938 lag_s 32 (provider 32 s, queue+processing 0.3 s) queue 6 qmax 151 lagrc 35
+1796997259935 16222s msgs 6946279 (428/s) MB 46500.2 decode_err 0 pings 1444 slot 480226335 lag_s 7 (provider 7 s, queue+processing 0.7 s) queue 0 qmax 9 lagrc 36
+1796997320037 16282s msgs 6965191 (428/s) MB 46618.3 decode_err 0 pings 1447 slot 480226508 lag_s 31 (provider 30 s, queue+processing 0.6 s) queue 2 qmax 184 lagrc 36
+1796997380062 16342s msgs 6991165 (428/s) MB 46760.4 decode_err 0 pings 1452 slot 480226903 lag_s 57 (provider 49 s, queue+processing 7.6 s) queue 2 qmax 15 lagrc 37
+1796997440062 16402s msgs 7011963 (427/s) MB 46882.4 decode_err 0 pings 1454 slot 480227018 lag_s 41 (provider 40 s, queue+processing 0.5 s) queue 29 qmax 269 lagrc 37
+1796997500066 16462s msgs 7039914 (428/s) MB 47040.2 decode_err 0 pings 1458 slot 480227171 lag_s 69 (provider 68 s, queue+processing 0.2 s) queue 4 qmax 39 lagrc 38
+1796997560092 16522s msgs 7073081 (428/s) MB 47233.8 decode_err 0 pings 1458 slot 480227400 lag_s 79 (provider 79 s, queue+processing 0.1 s) queue 0 qmax 268 lagrc 38
+1796997624911 16587s msgs 7102770 (428/s) MB 47403.4 decode_err 0 pings 1462 slot 480228056 lag_s 97 (provider 89 s, queue+processing 8.2 s) queue 8 qmax 9 lagrc 39
+1796997684933 16647s msgs 7127293 (428/s) MB 47551.6 decode_err 0 pings 1466 slot 480228269 lag_s 14 (provider 14 s, queue+processing 0.3 s) queue 0 qmax 229 lagrc 39
+1796997744935 16707s msgs 7155887 (428/s) MB 47725.0 decode_err 0 pings 1471 slot 480228511 lag_s 22 (provider 22 s, queue+processing 0.1 s) queue 1 qmax 241 lagrc 39
+1796997804939 16767s msgs 7178482 (428/s) MB 47876.4 decode_err 0 pings 1475 slot 480228847 lag_s 10 (provider 10 s, queue+processing 0.1 s) queue 0 qmax 148 lagrc 40
+1796997865150 16828s msgs 7202071 (428/s) MB 48020.7 decode_err 0 pings 1480 slot 480229033 lag_s 30 (provider 29 s, queue+processing 0.4 s) queue 2 qmax 333 lagrc 40
+1796997925171 16888s msgs 7219219 (427/s) MB 48137.0 decode_err 0 pings 1483 slot 480229183 lag_s 57 (provider 56 s, queue+processing 0.2 s) queue 4 qmax 54 lagrc 41
+1796997985236 16948s msgs 7241123 (427/s) MB 48287.4 decode_err 0 pings 1483 slot 480229373 lag_s 76 (provider 76 s, queue+processing 0.2 s) queue 0 qmax 170 lagrc 41
+1796998045447 17008s msgs 7262578 (427/s) MB 48432.3 decode_err 0 pings 1487 slot 480229569 lag_s 94 (provider 94 s, queue+processing 0.2 s) queue 1 qmax 202 lagrc 42
+1796998105481 17068s msgs 7284326 (427/s) MB 48581.4 decode_err 0 pings 1487 slot 480229762 lag_s 112 (provider 112 s, queue+processing 0.2 s) queue 2 qmax 202 lagrc 42
+1796998165516 17128s msgs 7304171 (426/s) MB 48707.8 decode_err 0 pings 1488 slot 480230547 lag_s 4 (provider 4 s, queue+processing 0.2 s) queue 2 qmax 67 lagrc 43
+1796998225593 17188s msgs 7327000 (426/s) MB 48875.3 decode_err 0 pings 1492 slot 480230738 lag_s 23 (provider 23 s, queue+processing 0.3 s) queue 1 qmax 188 lagrc 43
+1796998285593 17248s msgs 7348295 (426/s) MB 49026.5 decode_err 0 pings 1497 slot 480231117 lag_s 2 (provider 2 s, queue+processing 0.6 s) queue 0 qmax 106 lagrc 44
+1796998345612 17308s msgs 7372328 (426/s) MB 49190.0 decode_err 0 pings 1502 slot 480231369 lag_s 7 (provider 7 s, queue+processing 0.0 s) queue 0 qmax 137 lagrc 44
+1796998405673 17368s msgs 7395528 (426/s) MB 49340.0 decode_err 0 pings 1507 slot 480231606 lag_s 17 (provider 16 s, queue+processing 0.8 s) queue 3 qmax 243 lagrc 44
+1796998465776 17428s msgs 7416964 (426/s) MB 49484.3 decode_err 0 pings 1513 slot 480231868 lag_s 22 (provider 22 s, queue+processing 0.2 s) queue 0 qmax 243 lagrc 44
+1796998525803 17488s msgs 7437563 (425/s) MB 49620.0 decode_err 0 pings 1518 slot 480232239 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 0 qmax 25 lagrc 45
+1796998585967 17548s msgs 7456109 (425/s) MB 49750.0 decode_err 0 pings 1522 slot 480232438 lag_s 20 (provider 20 s, queue+processing 0.5 s) queue 3 qmax 150 lagrc 45
+1796998649770 17612s msgs 7474128 (424/s) MB 49870.0 decode_err 0 pings 1527 slot 480232821 lag_s 50 (provider 42 s, queue+processing 8.5 s) queue 1 qmax 2 lagrc 46
+1796998709791 17672s msgs 7494195 (424/s) MB 50011.7 decode_err 0 pings 1531 slot 480233026 lag_s 16 (provider 16 s, queue+processing 0.2 s) queue 1 qmax 131 lagrc 46
+1796998769853 17732s msgs 7516878 (424/s) MB 50167.0 decode_err 0 pings 1536 slot 480233270 lag_s 24 (provider 24 s, queue+processing 0.2 s) queue 2 qmax 180 lagrc 46
+1796998829890 17792s msgs 7535810 (424/s) MB 50294.3 decode_err 0 pings 1541 slot 480233634 lag_s 7 (provider 7 s, queue+processing 0.2 s) queue 0 qmax 295 lagrc 47
+1796998889951 17852s msgs 7557485 (423/s) MB 50443.6 decode_err 0 pings 1546 slot 480233893 lag_s 12 (provider 12 s, queue+processing 0.2 s) queue 1 qmax 295 lagrc 47
+1796998950238 17913s msgs 7580279 (423/s) MB 50608.6 decode_err 0 pings 1553 slot 480234196 lag_s 8 (provider 7 s, queue+processing 0.7 s) queue 0 qmax 295 lagrc 47
+1796999010360 17973s msgs 7600652 (423/s) MB 50758.0 decode_err 0 pings 1558 slot 480234420 lag_s 20 (provider 20 s, queue+processing 0.2 s) queue 2 qmax 295 lagrc 47
+1796999070365 18033s msgs 7615623 (422/s) MB 50866.3 decode_err 0 pings 1561 slot 480234730 lag_s 13 (provider 13 s, queue+processing 0.0 s) queue 65 qmax 73 lagrc 48
+1796999130464 18093s msgs 7639850 (422/s) MB 51007.6 decode_err 0 pings 1565 slot 480234911 lag_s 35 (provider 35 s, queue+processing 0.2 s) queue 2 qmax 222 lagrc 48
+1796999190464 18153s msgs 7663054 (422/s) MB 51140.0 decode_err 0 pings 1569 slot 480235318 lag_s 9 (provider 8 s, queue+processing 0.5 s) queue 1 qmax 142 lagrc 49
+1796999250492 18213s msgs 7690206 (422/s) MB 51305.0 decode_err 0 pings 1573 slot 480235516 lag_s 26 (provider 26 s, queue+processing 0.3 s) queue 1 qmax 254 lagrc 49
+1796999310492 18273s msgs 7711599 (422/s) MB 51451.9 decode_err 0 pings 1577 slot 480235718 lag_s 42 (provider 42 s, queue+processing 0.4 s) queue 4 qmax 149 lagrc 50
+1796999370615 18333s msgs 7733496 (422/s) MB 51591.4 decode_err 0 pings 1578 slot 480235924 lag_s 58 (provider 57 s, queue+processing 0.8 s) queue 0 qmax 240 lagrc 50
+1796999430766 18393s msgs 7754643 (422/s) MB 51726.1 decode_err 0 pings 1583 slot 480236444 lag_s 5 (provider 5 s, queue+processing 0.4 s) queue 1 qmax 116 lagrc 51
+1796999490787 18453s msgs 7780409 (422/s) MB 51881.5 decode_err 0 pings 1588 slot 480236653 lag_s 20 (provider 20 s, queue+processing 0.3 s) queue 2 qmax 215 lagrc 51
+1796999550991 18513s msgs 7801666 (421/s) MB 52013.0 decode_err 0 pings 1593 slot 480236992 lag_s 7 (provider 7 s, queue+processing 0.3 s) queue 2 qmax 99 lagrc 52
+1796999611002 18573s msgs 7824291 (421/s) MB 52174.9 decode_err 0 pings 1597 slot 480237158 lag_s 32 (provider 31 s, queue+processing 0.0 s) queue 127 qmax 184 lagrc 52
+1796999671092 18633s msgs 7844314 (421/s) MB 52308.5 decode_err 0 pings 1602 slot 480237567 lag_s 4 (provider 3 s, queue+processing 0.2 s) queue 1 qmax 86 lagrc 53
+1796999731094 18693s msgs 7867125 (421/s) MB 52464.3 decode_err 0 pings 1606 slot 480237765 lag_s 22 (provider 22 s, queue+processing 0.0 s) queue 24 qmax 218 lagrc 53
+1796999791604 18754s msgs 7890413 (421/s) MB 52620.2 decode_err 0 pings 1611 slot 480238130 lag_s 36 (provider 31 s, queue+processing 4.7 s) queue 2 qmax 6 lagrc 54
+1796999851656 18814s msgs 7910738 (420/s) MB 52745.1 decode_err 0 pings 1615 slot 480238315 lag_s 22 (provider 22 s, queue+processing 0.2 s) queue 3 qmax 181 lagrc 54
+1796999912511 18875s msgs 7930188 (420/s) MB 52865.0 decode_err 0 pings 1619 slot 480238488 lag_s 46 (provider 43 s, queue+processing 3.4 s) queue 1 qmax 2 lagrc 55
+1796999972837 18935s msgs 7955196 (420/s) MB 53019.9 decode_err 0 pings 1619 slot 480238727 lag_s 54 (provider 54 s, queue+processing 0.5 s) queue 0 qmax 210 lagrc 55
+1797000034358 18997s msgs 7975545 (420/s) MB 53161.8 decode_err 0 pings 1624 slot 480239262 lag_s 73 (provider 70 s, queue+processing 3.1 s) queue 4 qmax 5 lagrc 56
+1797000094750 19057s msgs 7997343 (420/s) MB 53291.4 decode_err 0 pings 1627 slot 480239413 lag_s 29 (provider 29 s, queue+processing 0.5 s) queue 2 qmax 231 lagrc 56
+1797000158600 19121s msgs 8020622 (419/s) MB 53432.3 decode_err 0 pings 1631 slot 480239837 lag_s 57 (provider 53 s, queue+processing 4.4 s) queue 1 qmax 2 lagrc 57
+1797000218763 19181s msgs 8041538 (419/s) MB 53564.3 decode_err 0 pings 1634 slot 480240011 lag_s 23 (provider 23 s, queue+processing 0.2 s) queue 1 qmax 151 lagrc 57
+1797000279742 19242s msgs 8063328 (419/s) MB 53697.8 decode_err 0 pings 1638 slot 480240190 lag_s 46 (provider 43 s, queue+processing 3.1 s) queue 0 qmax 0 lagrc 58
+Fri Dec 11 14:44:48 UTC 2026 capture restart
+seeded family records from DuckDB/staging: 33756 rows
+creator outcome records for the simulation: 0
+create history: 5378 wallets
+network index: 9300 wallets with launches, 1710 funders, 2200 closed coins
+1797000353231 60s msgs 22214 (370/s) MB 137.8 decode_err 0 pings 5 slot 480240681 lag_s 14 (provider 14 s, queue+processing 0.2 s) queue 2 qmax 277 lagrc 0
+Fri Dec 11 14:46:24 UTC 2026 capture restart
+seeded family records from DuckDB/staging: 33801 rows
+creator outcome records for the simulation: 0
+create history: 5378 wallets
+network index: 9315 wallets with launches, 1711 funders, 2200 closed coins
+1797000449415 60s msgs 21058 (350/s) MB 125.6 decode_err 0 pings 4 slot 480241093 lag_s 22 (provider 21 s, queue+processing 0.7 s) queue 5 qmax 147 lagrc 0
+1797000509866 121s msgs 43792 (363/s) MB 262.4 decode_err 0 pings 8 slot 480241273 lag_s 43 (provider 43 s, queue+processing 0.7 s) queue 4 qmax 179 lagrc 0
+1797000569972 181s msgs 60580 (335/s) MB 372.7 decode_err 0 pings 12 slot 480241618 lag_s 28 (provider 28 s, queue+processing 0.5 s) queue 0 qmax 150 lagrc 1
+1797000630021 241s msgs 81366 (338/s) MB 516.0 decode_err 0 pings 15 slot 480241764 lag_s 58 (provider 57 s, queue+processing 0.2 s) queue 1 qmax 150 lagrc 1
+1797000690021 301s msgs 99449 (331/s) MB 645.6 decode_err 0 pings 18 slot 480242210 lag_s 22 (provider 21 s, queue+processing 0.1 s) queue 3 qmax 134 lagrc 2
+1797000750224 361s msgs 122701 (340/s) MB 797.1 decode_err 0 pings 22 slot 480242379 lag_s 46 (provider 45 s, queue+processing 0.5 s) queue 2 qmax 173 lagrc 2
+1797000810224 421s msgs 142465 (338/s) MB 927.7 decode_err 0 pings 25 slot 480242732 lag_s 30 (provider 30 s, queue+processing 0.0 s) queue 56 qmax 199 lagrc 3
+1797000870684 481s msgs 164523 (342/s) MB 1072.2 decode_err 0 pings 28 slot 480242835 lag_s 68 (provider 67 s, queue+processing 1.1 s) queue 1 qmax 202 lagrc 3
+1797000930775 542s msgs 177218 (327/s) MB 1156.4 decode_err 0 pings 30 slot 480243308 lag_s 26 (provider 26 s, queue+processing 0.3 s) queue 1 qmax 98 lagrc 4
+1797000990976 602s msgs 200159 (333/s) MB 1299.5 decode_err 0 pings 33 slot 480243462 lag_s 53 (provider 53 s, queue+processing 0.7 s) queue 1 qmax 219 lagrc 4
+1797001050980 662s msgs 212289 (321/s) MB 1373.7 decode_err 0 pings 35 slot 480243852 lag_s 28 (provider 28 s, queue+processing 0.0 s) queue 21 qmax 112 lagrc 5
+1797001111021 722s msgs 233451 (323/s) MB 1512.4 decode_err 0 pings 39 slot 480244014 lag_s 55 (provider 54 s, queue+processing 0.3 s) queue 0 qmax 126 lagrc 5
+1797001171310 782s msgs 252122 (322/s) MB 1645.3 decode_err 0 pings 41 slot 480244148 lag_s 86 (provider 85 s, queue+processing 0.4 s) queue 1 qmax 127 lagrc 6
+1797001231335 842s msgs 274448 (326/s) MB 1792.0 decode_err 0 pings 41 slot 480244327 lag_s 106 (provider 106 s, queue+processing 0.1 s) queue 0 qmax 138 lagrc 6
+1797001291353 902s msgs 295124 (327/s) MB 1913.3 decode_err 0 pings 43 slot 480245030 lag_s 17 (provider 17 s, queue+processing 0.1 s) queue 0 qmax 204 lagrc 7
+1797001351361 962s msgs 317409 (330/s) MB 2048.2 decode_err 0 pings 46 slot 480245165 lag_s 47 (provider 47 s, queue+processing 0.2 s) queue 2 qmax 204 lagrc 7
+1797001411361 1022s msgs 336856 (330/s) MB 2175.9 decode_err 0 pings 49 slot 480245594 lag_s 15 (provider 14 s, queue+processing 0.5 s) queue 1 qmax 113 lagrc 8
+1797001471454 1082s msgs 360090 (333/s) MB 2321.9 decode_err 0 pings 52 slot 480245749 lag_s 42 (provider 41 s, queue+processing 0.6 s) queue 2 qmax 190 lagrc 8
+1797001531514 1142s msgs 380818 (333/s) MB 2444.0 decode_err 0 pings 56 slot 480246186 lag_s 9 (provider 8 s, queue+processing 0.6 s) queue 3 qmax 130 lagrc 9
+Fri Dec 11 15:05:34 UTC 2026 capture restart
+seeded family records from DuckDB/staging: 34509 rows
+creator outcome records for the simulation: 0
+create history: 5645 wallets
+network index: 9420 wallets with launches, 1726 funders, 2200 closed coins
+1797001599911 60s msgs 19542 (325/s) MB 125.0 decode_err 0 pings 4 slot 480246443 lag_s 22 (provider 22 s, queue+processing 0.2 s) queue 2 qmax 174 lagrc 0
+1797001659919 120s msgs 41697 (347/s) MB 275.8 decode_err 0 pings 8 slot 480246610 lag_s 45 (provider 45 s, queue+processing 0.1 s) queue 4 qmax 174 lagrc 0
+1797001719931 180s msgs 60656 (337/s) MB 398.4 decode_err 0 pings 12 slot 480247004 lag_s 20 (provider 20 s, queue+processing 0.2 s) queue 0 qmax 164 lagrc 1
+1797001779951 240s msgs 81584 (340/s) MB 533.4 decode_err 0 pings 16 slot 480247192 lag_s 39 (provider 39 s, queue+processing 0.1 s) queue 1 qmax 164 lagrc 1
+1797001840039 300s msgs 100119 (333/s) MB 648.3 decode_err 0 pings 19 slot 480247555 lag_s 23 (provider 22 s, queue+processing 0.2 s) queue 0 qmax 146 lagrc 2
+1797001900159 360s msgs 122183 (339/s) MB 782.5 decode_err 0 pings 22 slot 480247708 lag_s 51 (provider 50 s, queue+processing 0.3 s) queue 0 qmax 237 lagrc 2
+1797001960190 420s msgs 134192 (319/s) MB 859.6 decode_err 0 pings 24 slot 480248040 lag_s 38 (provider 38 s, queue+processing 0.1 s) queue 2 qmax 126 lagrc 3
+1797002020238 481s msgs 157018 (327/s) MB 1001.6 decode_err 0 pings 27 slot 480248169 lag_s 70 (provider 70 s, queue+processing 0.2 s) queue 1 qmax 164 lagrc 3
+1797002080361 541s msgs 173754 (321/s) MB 1109.6 decode_err 0 pings 29 slot 480248267 lag_s 109 (provider 109 s, queue+processing 0.2 s) queue 0 qmax 189 lagrc 4
+1797002140361 601s msgs 198161 (330/s) MB 1258.5 decode_err 0 pings 29 slot 480248398 lag_s 140 (provider 140 s, queue+processing 0.0 s) queue 45 qmax 215 lagrc 4
+1797002200573 661s msgs 214809 (325/s) MB 1368.2 decode_err 0 pings 31 slot 480249243 lag_s 16 (provider 16 s, queue+processing 0.4 s) queue 0 qmax 158 lagrc 5
+1797002260632 721s msgs 237581 (330/s) MB 1512.4 decode_err 0 pings 35 slot 480249420 lag_s 38 (provider 38 s, queue+processing 0.5 s) queue 1 qmax 158 lagrc 5
+1797002320868 781s msgs 258156 (330/s) MB 1633.8 decode_err 0 pings 39 slot 480249783 lag_s 19 (provider 19 s, queue+processing 0.6 s) queue 0 qmax 172 lagrc 6
+1797002380880 841s msgs 279915 (333/s) MB 1774.0 decode_err 0 pings 43 slot 480249963 lag_s 40 (provider 40 s, queue+processing 0.4 s) queue 6 qmax 172 lagrc 6
+1797002441036 901s msgs 298961 (332/s) MB 1900.8 decode_err 0 pings 45 slot 480250130 lag_s 65 (provider 64 s, queue+processing 0.3 s) queue 1 qmax 141 lagrc 7
+1797002501606 962s msgs 319893 (333/s) MB 2038.3 decode_err 0 pings 46 slot 480250333 lag_s 80 (provider 79 s, queue+processing 1.3 s) queue 1 qmax 172 lagrc 7
+1797002561646 1022s msgs 335110 (328/s) MB 2144.2 decode_err 0 pings 49 slot 480250916 lag_s 15 (provider 15 s, queue+processing 0.2 s) queue 0 qmax 83 lagrc 8
+1797002621651 1082s msgs 358999 (332/s) MB 2279.0 decode_err 0 pings 53 slot 480251126 lag_s 30 (provider 30 s, queue+processing 0.0 s) queue 4 qmax 240 lagrc 8
+1797002681731 1142s msgs 370835 (325/s) MB 2352.2 decode_err 0 pings 57 slot 480251248 lag_s 65 (provider 65 s, queue+processing 0.5 s) queue 2 qmax 27 lagrc 9
+1797002741836 1202s msgs 386574 (322/s) MB 2445.1 decode_err 0 pings 57 slot 480251385 lag_s 95 (provider 95 s, queue+processing 0.4 s) queue 2 qmax 329 lagrc 9
+1797002801837 1262s msgs 402034 (319/s) MB 2524.2 decode_err 0 pings 59 slot 480252039 lag_s 15 (provider 14 s, queue+processing 1.4 s) queue 2 qmax 27 lagrc 10
+1797002862065 1322s msgs 417197 (315/s) MB 2624.5 decode_err 0 pings 62 slot 480252183 lag_s 45 (provider 44 s, queue+processing 0.6 s) queue 2 qmax 124 lagrc 10
+1797002922115 1382s msgs 435065 (315/s) MB 2744.1 decode_err 0 pings 66 slot 480252344 lag_s 71 (provider 70 s, queue+processing 0.3 s) queue 0 qmax 66 lagrc 11
+1797002982296 1443s msgs 453229 (314/s) MB 2863.6 decode_err 0 pings 66 slot 480252507 lag_s 95 (provider 94 s, queue+processing 0.3 s) queue 0 qmax 222 lagrc 11
+1797003042415 1503s msgs 468074 (311/s) MB 2960.6 decode_err 0 pings 67 slot 480253205 lag_s 6 (provider 5 s, queue+processing 0.5 s) queue 1 qmax 24 lagrc 12
+1797003102426 1563s msgs 486069 (311/s) MB 3077.8 decode_err 0 pings 71 slot 480253401 lag_s 24 (provider 24 s, queue+processing 0.0 s) queue 48 qmax 153 lagrc 12
+1797003162559 1623s msgs 504245 (311/s) MB 3201.5 decode_err 0 pings 76 slot 480253774 lag_s 4 (provider 4 s, queue+processing 0.3 s) queue 0 qmax 48 lagrc 13
+1797003222659 1683s msgs 525888 (312/s) MB 3348.3 decode_err 0 pings 80 slot 480253991 lag_s 17 (provider 16 s, queue+processing 0.7 s) queue 3 qmax 177 lagrc 13
+1797003282774 1743s msgs 549976 (316/s) MB 3492.8 decode_err 0 pings 86 slot 480254235 lag_s 26 (provider 26 s, queue+processing 0.3 s) queue 0 qmax 227 lagrc 13
+1797003343190 1803s msgs 569510 (316/s) MB 3618.6 decode_err 0 pings 89 slot 480254437 lag_s 44 (provider 43 s, queue+processing 0.5 s) queue 0 qmax 281 lagrc 14
+1797003403286 1864s msgs 591744 (318/s) MB 3766.2 decode_err 0 pings 91 slot 480254652 lag_s 57 (provider 56 s, queue+processing 0.5 s) queue 0 qmax 281 lagrc 14
+1797003463387 1924s msgs 611723 (318/s) MB 3901.3 decode_err 0 pings 96 slot 480255165 lag_s 7 (provider 7 s, queue+processing 0.4 s) queue 0 qmax 113 lagrc 15
+1797003523449 1984s msgs 630148 (318/s) MB 4022.1 decode_err 0 pings 100 slot 480255361 lag_s 25 (provider 24 s, queue+processing 0.6 s) queue 2 qmax 165 lagrc 15
+1797003583612 2044s msgs 650376 (318/s) MB 4148.4 decode_err 0 pings 104 slot 480255529 lag_s 49 (provider 49 s, queue+processing 0.3 s) queue 3 qmax 186 lagrc 16
+1797003643621 2104s msgs 671376 (319/s) MB 4284.4 decode_err 0 pings 104 slot 480255705 lag_s 71 (provider 71 s, queue+processing 0.1 s) queue 0 qmax 186 lagrc 16
+1797003703811 2164s msgs 687901 (318/s) MB 4394.6 decode_err 0 pings 108 slot 480255861 lag_s 98 (provider 98 s, queue+processing 0.6 s) queue 0 qmax 162 lagrc 17
+1797003763845 2224s msgs 707546 (318/s) MB 4531.4 decode_err 0 pings 108 slot 480256029 lag_s 122 (provider 122 s, queue+processing 0.4 s) queue 1 qmax 162 lagrc 17
+1797003823928 2284s msgs 723104 (317/s) MB 4642.5 decode_err 0 pings 109 slot 480256160 lag_s 154 (provider 152 s, queue+processing 2.9 s) queue 2 qmax 16 lagrc 18
+1797003883928 2344s msgs 739639 (316/s) MB 4758.3 decode_err 0 pings 109 slot 480256306 lag_s 183 (provider 183 s, queue+processing 0.0 s) queue 13 qmax 200 lagrc 18
+1797003944136 2404s msgs 759081 (316/s) MB 4893.4 decode_err 0 pings 110 slot 480257419 lag_s 4 (provider 3 s, queue+processing 0.7 s) queue 0 qmax 102 lagrc 19
+1797004004314 2465s msgs 783701 (318/s) MB 5055.9 decode_err 0 pings 115 slot 480257651 lag_s 13 (provider 13 s, queue+processing 0.3 s) queue 1 qmax 180 lagrc 19
+1797004064327 2525s msgs 807080 (320/s) MB 5202.5 decode_err 0 pings 119 slot 480257980 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 0 qmax 125 lagrc 20
+1797004124718 2585s msgs 832359 (322/s) MB 5367.6 decode_err 0 pings 123 slot 480258188 lag_s 19 (provider 19 s, queue+processing 0.4 s) queue 0 qmax 209 lagrc 20
+1797004184818 2645s msgs 858948 (325/s) MB 5540.3 decode_err 0 pings 129 slot 480258441 lag_s 25 (provider 25 s, queue+processing 0.3 s) queue 1 qmax 209 lagrc 20
+1797004244822 2705s msgs 881613 (326/s) MB 5698.8 decode_err 0 pings 134 slot 480258813 lag_s 6 (provider 6 s, queue+processing 0.0 s) queue 9 qmax 130 lagrc 21
+1797004304961 2765s msgs 907410 (328/s) MB 5859.8 decode_err 0 pings 138 slot 480259022 lag_s 21 (provider 21 s, queue+processing 0.4 s) queue 3 qmax 213 lagrc 21
+1797004365086 2825s msgs 935603 (331/s) MB 6031.8 decode_err 0 pings 144 slot 480259269 lag_s 29 (provider 28 s, queue+processing 0.7 s) queue 0 qmax 213 lagrc 21
+Fri Dec 11 15:53:24 UTC 2026 capture restart
+seeded family records from DuckDB/staging: 36710 rows
+creator outcome records for the simulation: 0
+create history: 5645 wallets
+network index: 9865 wallets with launches, 1819 funders, 2809 closed coins
+1797004469447 60s msgs 21638 (360/s) MB 136.2 decode_err 0 pings 6 slot 480259874 lag_s 4 (provider 4 s, queue+processing 0.1 s) queue 5 qmax 176 lagrc 0
+1797004529616 120s msgs 44683 (372/s) MB 288.1 decode_err 0 pings 12 slot 480260144 lag_s 6 (provider 5 s, queue+processing 1.1 s) queue 10 qmax 314 lagrc 0
+1797004589625 180s msgs 68950 (383/s) MB 442.1 decode_err 0 pings 17 slot 480260399 lag_s 11 (provider 11 s, queue+processing 0.2 s) queue 0 qmax 314 lagrc 0
+1797004649813 240s msgs 90279 (376/s) MB 593.9 decode_err 0 pings 23 slot 480260683 lag_s 10 (provider 10 s, queue+processing 0.4 s) queue 4 qmax 314 lagrc 0
+1797004709827 300s msgs 113333 (377/s) MB 742.3 decode_err 0 pings 29 slot 480260943 lag_s 15 (provider 15 s, queue+processing 0.2 s) queue 4 qmax 314 lagrc 0
+1797004769836 360s msgs 134264 (373/s) MB 879.2 decode_err 0 pings 34 slot 480261161 lag_s 28 (provider 28 s, queue+processing 0.1 s) queue 1 qmax 314 lagrc 0
+1797004829921 421s msgs 145999 (347/s) MB 957.8 decode_err 0 pings 36 slot 480261289 lag_s 60 (provider 60 s, queue+processing 0.6 s) queue 3 qmax 134 lagrc 1
+1797004890122 481s msgs 170188 (354/s) MB 1116.7 decode_err 0 pings 39 slot 480261538 lag_s 68 (provider 67 s, queue+processing 0.4 s) queue 4 qmax 207 lagrc 1
+1797004950254 541s msgs 195901 (362/s) MB 1268.8 decode_err 0 pings 45 slot 480262076 lag_s 13 (provider 12 s, queue+processing 0.3 s) queue 3 qmax 184 lagrc 2
+1797005010555 601s msgs 221704 (369/s) MB 1422.8 decode_err 0 pings 49 slot 480262268 lag_s 32 (provider 32 s, queue+processing 0.5 s) queue 2 qmax 225 lagrc 2
+1797005070576 661s msgs 244610 (370/s) MB 1568.3 decode_err 0 pings 51 slot 480262432 lag_s 57 (provider 57 s, queue+processing 0.1 s) queue 2 qmax 217 lagrc 3
+1797005130576 721s msgs 269708 (374/s) MB 1731.9 decode_err 0 pings 53 slot 480262619 lag_s 76 (provider 76 s, queue+processing 0.1 s) queue 2 qmax 217 lagrc 3
+1797005190576 781s msgs 285850 (366/s) MB 1833.6 decode_err 0 pings 57 slot 480263136 lag_s 26 (provider 26 s, queue+processing 0.1 s) queue 0 qmax 190 lagrc 4
+1797005250650 841s msgs 312773 (372/s) MB 2006.6 decode_err 0 pings 61 slot 480263338 lag_s 42 (provider 42 s, queue+processing 0.3 s) queue 0 qmax 219 lagrc 4
+1797005310650 901s msgs 331115 (367/s) MB 2127.1 decode_err 0 pings 65 slot 480263764 lag_s 11 (provider 11 s, queue+processing 0.0 s) queue 40 qmax 159 lagrc 5
+1797005370650 961s msgs 354352 (369/s) MB 2284.0 decode_err 0 pings 70 slot 480264002 lag_s 19 (provider 19 s, queue+processing 0.0 s) queue 41 qmax 203 lagrc 5
+1797005430844 1021s msgs 381139 (373/s) MB 2453.3 decode_err 0 pings 75 slot 480264226 lag_s 30 (provider 29 s, queue+processing 0.9 s) queue 1 qmax 216 lagrc 5
+1797005490855 1081s msgs 404716 (374/s) MB 2597.7 decode_err 0 pings 76 slot 480264421 lag_s 49 (provider 49 s, queue+processing 0.1 s) queue 4 qmax 203 lagrc 6
+1797005551127 1142s msgs 430323 (377/s) MB 2752.3 decode_err 0 pings 81 slot 480264624 lag_s 67 (provider 66 s, queue+processing 0.5 s) queue 4 qmax 228 lagrc 6
+1797005611127 1202s msgs 452646 (377/s) MB 2907.5 decode_err 0 pings 82 slot 480264832 lag_s 81 (provider 81 s, queue+processing 0.1 s) queue 2 qmax 211 lagrc 7
+1797005671135 1262s msgs 475241 (377/s) MB 3073.4 decode_err 0 pings 83 slot 480265045 lag_s 96 (provider 96 s, queue+processing 0.1 s) queue 1 qmax 211 lagrc 7
+1797005731139 1322s msgs 493330 (373/s) MB 3196.1 decode_err 0 pings 87 slot 480265685 lag_s 19 (provider 18 s, queue+processing 0.2 s) queue 1 qmax 188 lagrc 8
+1797005791152 1382s msgs 514531 (372/s) MB 3339.9 decode_err 0 pings 91 slot 480265869 lag_s 39 (provider 38 s, queue+processing 0.4 s) queue 2 qmax 188 lagrc 8
+1797005851201 1442s msgs 533777 (370/s) MB 3470.1 decode_err 0 pings 93 slot 480266004 lag_s 70 (provider 69 s, queue+processing 0.3 s) queue 3 qmax 160 lagrc 9
+1797005911398 1502s msgs 557235 (371/s) MB 3631.3 decode_err 0 pings 93 slot 480266164 lag_s 96 (provider 96 s, queue+processing 0.3 s) queue 1 qmax 183 lagrc 9
+1797005971554 1562s msgs 573236 (367/s) MB 3742.4 decode_err 0 pings 95 slot 480266803 lag_s 20 (provider 20 s, queue+processing 0.2 s) queue 1 qmax 185 lagrc 10
+1797006031747 1622s msgs 595851 (367/s) MB 3898.3 decode_err 0 pings 100 slot 480267023 lag_s 32 (provider 32 s, queue+processing 0.7 s) queue 1 qmax 185 lagrc 10
+1797006091840 1682s msgs 611278 (363/s) MB 4000.8 decode_err 0 pings 104 slot 480267344 lag_s 24 (provider 23 s, queue+processing 1.0 s) queue 1 qmax 90 lagrc 11
+1797006152027 1743s msgs 634292 (364/s) MB 4151.0 decode_err 0 pings 107 slot 480267520 lag_s 48 (provider 47 s, queue+processing 0.5 s) queue 0 qmax 202 lagrc 11
+1797006212141 1803s msgs 655980 (364/s) MB 4291.9 decode_err 0 pings 110 slot 480267679 lag_s 74 (provider 73 s, queue+processing 0.2 s) queue 2 qmax 187 lagrc 12
+1797006272153 1863s msgs 680998 (366/s) MB 4452.8 decode_err 0 pings 110 slot 480267868 lag_s 94 (provider 94 s, queue+processing 0.1 s) queue 0 qmax 197 lagrc 12
+1797006332300 1923s msgs 702447 (365/s) MB 4587.6 decode_err 0 pings 113 slot 480268538 lag_s 11 (provider 10 s, queue+processing 0.5 s) queue 1 qmax 136 lagrc 13
+1797006392411 1983s msgs 725166 (366/s) MB 4750.5 decode_err 0 pings 117 slot 480268733 lag_s 29 (provider 28 s, queue+processing 0.6 s) queue 0 qmax 154 lagrc 13
+1797006452461 2043s msgs 743379 (364/s) MB 4884.5 decode_err 0 pings 121 slot 480269095 lag_s 10 (provider 9 s, queue+processing 0.8 s) queue 0 qmax 86 lagrc 14
+1797006512464 2103s msgs 765244 (364/s) MB 5049.6 decode_err 0 pings 125 slot 480269318 lag_s 23 (provider 23 s, queue+processing 0.1 s) queue 2 qmax 179 lagrc 14
+1797006572466 2163s msgs 788759 (365/s) MB 5199.0 decode_err 0 pings 129 slot 480269494 lag_s 45 (provider 45 s, queue+processing 0.1 s) queue 3 qmax 226 lagrc 15
+Fri Dec 11 16:30:20 UTC 2026 capture restart
+seeded family records from DuckDB/staging: 38796 rows
+creator outcome records for the simulation: 0
+create history: 5956 wallets
+network index: 10165 wallets with launches, 1878 funders, 3161 closed coins
+1797006685869 60s msgs 21928 (365/s) MB 137.3 decode_err 0 pings 4 slot 480270133 lag_s 21 (provider 21 s, queue+processing 0.4 s) queue 2 qmax 139 lagrc 0
+1797006745913 120s msgs 45718 (381/s) MB 289.3 decode_err 0 pings 7 slot 480270276 lag_s 50 (provider 49 s, queue+processing 1.2 s) queue 3 qmax 205 lagrc 0
+1797006805941 180s msgs 66148 (367/s) MB 424.1 decode_err 0 pings 10 slot 480270674 lag_s 24 (provider 24 s, queue+processing 0.6 s) queue 0 qmax 207 lagrc 1
+1797006865955 240s msgs 90920 (379/s) MB 583.6 decode_err 0 pings 14 slot 480270853 lag_s 46 (provider 46 s, queue+processing 0.0 s) queue 24 qmax 207 lagrc 1
+Fri Dec 11 16:34:48 UTC 2026 capture restart
+seeded family records from DuckDB/staging: 38930 rows
+creator outcome records for the simulation: 0
+create history: 5956 wallets
+network index: 10183 wallets with launches, 1880 funders, 3161 closed coins
+1797006953164 60s msgs 23654 (394/s) MB 141.6 decode_err 0 pings 4 slot 480271362 lag_s 23 (provider 23 s, queue+processing 0.1 s) queue 3 qmax 173 lagrc 0
+1797007013547 120s msgs 49970 (415/s) MB 305.2 decode_err 0 pings 9 slot 480271577 lag_s 38 (provider 38 s, queue+processing 0.4 s) queue 2 qmax 203 lagrc 0
+1797007073597 180s msgs 74086 (411/s) MB 463.4 decode_err 0 pings 12 slot 480271869 lag_s 35 (provider 35 s, queue+processing 0.5 s) queue 0 qmax 196 lagrc 1
+1797007133599 240s msgs 101157 (421/s) MB 641.5 decode_err 0 pings 15 slot 480272021 lag_s 63 (provider 63 s, queue+processing 0.2 s) queue 1 qmax 220 lagrc 1
+1797007193659 301s msgs 124582 (415/s) MB 794.8 decode_err 0 pings 19 slot 480272517 lag_s 16 (provider 16 s, queue+processing 0.4 s) queue 0 qmax 176 lagrc 2
+1797007254030 361s msgs 148385 (411/s) MB 973.2 decode_err 0 pings 23 slot 480272701 lag_s 38 (provider 36 s, queue+processing 1.0 s) queue 7 qmax 176 lagrc 2
+1797007314040 421s msgs 169826 (403/s) MB 1134.8 decode_err 0 pings 29 slot 480273059 lag_s 21 (provider 20 s, queue+processing 0.2 s) queue 2 qmax 130 lagrc 3
+1797007374040 481s msgs 192223 (400/s) MB 1299.1 decode_err 0 pings 33 slot 480273248 lag_s 41 (provider 40 s, queue+processing 0.1 s) queue 2 qmax 183 lagrc 3
+1797007434047 541s msgs 207145 (383/s) MB 1409.5 decode_err 0 pings 37 slot 480273628 lag_s 20 (provider 19 s, queue+processing 0.1 s) queue 2 qmax 196 lagrc 4
+1797007494047 601s msgs 231773 (386/s) MB 1579.4 decode_err 0 pings 41 slot 480273837 lag_s 35 (provider 34 s, queue+processing 0.2 s) queue 1 qmax 196 lagrc 4
+1797007554339 661s msgs 253937 (384/s) MB 1730.9 decode_err 0 pings 44 slot 480274020 lag_s 55 (provider 54 s, queue+processing 0.6 s) queue 1 qmax 239 lagrc 5
+1797007614475 721s msgs 282514 (392/s) MB 1932.9 decode_err 0 pings 47 slot 480274250 lag_s 66 (provider 66 s, queue+processing 0.2 s) queue 4 qmax 239 lagrc 5
+1797007674475 781s msgs 308571 (395/s) MB 2120.3 decode_err 0 pings 50 slot 480274508 lag_s 71 (provider 70 s, queue+processing 0.6 s) queue 1 qmax 212 lagrc 6
+1797007734491 841s msgs 332333 (395/s) MB 2295.3 decode_err 0 pings 51 slot 480274722 lag_s 83 (provider 82 s, queue+processing 0.5 s) queue 1 qmax 212 lagrc 6
+1797007794491 901s msgs 352769 (391/s) MB 2439.6 decode_err 0 pings 55 slot 480275346 lag_s 8 (provider 8 s, queue+processing 0.3 s) queue 1 qmax 134 lagrc 7
+1797007854751 962s msgs 379706 (395/s) MB 2625.2 decode_err 0 pings 60 slot 480275583 lag_s 17 (provider 16 s, queue+processing 0.8 s) queue 1 qmax 273 lagrc 7
+1797007914758 1022s msgs 409485 (401/s) MB 2817.6 decode_err 0 pings 66 slot 480275838 lag_s 22 (provider 22 s, queue+processing 0.1 s) queue 1 qmax 311 lagrc 7
+1797007974863 1082s msgs 443151 (410/s) MB 3032.6 decode_err 0 pings 72 slot 480276104 lag_s 25 (provider 25 s, queue+processing 0.3 s) queue 2 qmax 404 lagrc 7
+Fri Dec 11 16:53:38 UTC 2026 capture restart
+
+thread 'main' (493087) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:53:43 UTC 2026 capture restart
+
+thread 'main' (493092) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:53:48 UTC 2026 capture restart
+
+thread 'main' (493111) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:53:53 UTC 2026 capture restart
+
+thread 'main' (493118) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:53:58 UTC 2026 capture restart
+
+thread 'main' (493143) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:03 UTC 2026 capture restart
+
+thread 'main' (493146) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:08 UTC 2026 capture restart
+
+thread 'main' (493151) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:13 UTC 2026 capture restart
+
+thread 'main' (493156) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:18 UTC 2026 capture restart
+
+thread 'main' (493166) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:23 UTC 2026 capture restart
+
+thread 'main' (493188) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:28 UTC 2026 capture restart
+
+thread 'main' (493195) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:33 UTC 2026 capture restart
+
+thread 'main' (493214) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing date"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:38 UTC 2026 capture restart
+
+thread 'main' (493236) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:43 UTC 2026 capture restart
+
+thread 'main' (493239) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:48 UTC 2026 capture restart
+
+thread 'main' (493242) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:53 UTC 2026 capture restart
+
+thread 'main' (493252) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:54:58 UTC 2026 capture restart
+
+thread 'main' (493270) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:01 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493275) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:03 UTC 2026 capture restart
+
+thread 'main' (493289) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:06 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493292) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:08 UTC 2026 capture restart
+
+thread 'main' (493296) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:11 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493299) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:13 UTC 2026 capture restart
+
+thread 'main' (493305) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:16 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493308) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:18 UTC 2026 capture restart
+
+thread 'main' (493314) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:21 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493317) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:23 UTC 2026 capture restart
+
+thread 'main' (493327) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:26 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493330) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:28 UTC 2026 capture restart
+
+thread 'main' (493344) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:31 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493350) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:33 UTC 2026 capture restart
+
+thread 'main' (493356) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:36 UTC 2026 capture restart (penjaga)
+
+thread 'main' (493365) panicked at src/bin/live.rs:101:132:
+config parse: "param live_drop_noise: missing command"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Fri Dec 11 16:55:38 UTC 2026 capture restart
+seeded family records from DuckDB/staging: 40271 rows
+creator outcome records for the simulation: 0
+create history: 5956 wallets
+network index: 10366 wallets with launches, 1923 funders, 3161 closed coins
+seeded family records from DuckDB/staging: 40271 rows
+creator outcome records for the simulation: 0
+create history: 5956 wallets
+network index: 10366 wallets with launches, 1923 funders, 3161 closed coins
+1797008213206 69s msgs 6 (0/s) MB 0.0 decode_err 0 pings 1 slot 480277320 lag_s - queue 4 qmax 5 lagrc 0
+1797008273340 130s msgs 24229 (187/s) MB 181.5 decode_err 0 pings 6 slot 480277558 lag_s 10 (provider 10 s, queue+processing 0.2 s) queue 0 qmax 183 lagrc 0
+1797008333342 190s msgs 54581 (288/s) MB 358.6 decode_err 0 pings 10 slot 480277766 lag_s 25 (provider 25 s, queue+processing 0.3 s) queue 1 qmax 323 lagrc 0
+1797008393414 250s msgs 82912 (332/s) MB 568.0 decode_err 0 pings 17 slot 480278070 lag_s 21 (provider 21 s, queue+processing 0.2 s) queue 2 qmax 323 lagrc 0
+1797008453425 310s msgs 111889 (361/s) MB 772.0 decode_err 0 pings 23 slot 480278372 lag_s 17 (provider 17 s, queue+processing 0.0 s) queue 5 qmax 323 lagrc 0
+1797008513598 370s msgs 142229 (385/s) MB 964.8 decode_err 0 pings 29 slot 480278658 lag_s 16 (provider 16 s, queue+processing 0.5 s) queue 1 qmax 323 lagrc 0
+1797008573787 430s msgs 172909 (402/s) MB 1156.8 decode_err 0 pings 35 slot 480278917 lag_s 20 (provider 20 s, queue+processing 0.3 s) queue 0 qmax 323 lagrc 0
+1797008633799 490s msgs 203803 (416/s) MB 1376.7 decode_err 0 pings 40 slot 480279188 lag_s 23 (provider 23 s, queue+processing 0.0 s) queue 0 qmax 323 lagrc 0
+1797008693800 550s msgs 240580 (437/s) MB 1620.1 decode_err 0 pings 47 slot 480279489 lag_s 17 (provider 17 s, queue+processing 0.0 s) queue 45 qmax 360 lagrc 0
+1797008753962 610s msgs 283422 (464/s) MB 1907.1 decode_err 0 pings 55 slot 480279846 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 0 qmax 360 lagrc 0
+1797008814029 670s msgs 316123 (472/s) MB 2117.9 decode_err 0 pings 61 slot 480280129 lag_s 2 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 360 lagrc 0
+1797008874066 730s msgs 355855 (487/s) MB 2353.5 decode_err 0 pings 66 slot 480280386 lag_s 6 (provider 5 s, queue+processing 0.5 s) queue 2 qmax 360 lagrc 0
+1797008934120 790s msgs 389015 (492/s) MB 2589.4 decode_err 0 pings 73 slot 480280675 lag_s 2 (provider 1 s, queue+processing 0.6 s) queue 0 qmax 360 lagrc 0
+1797008994153 850s msgs 421752 (496/s) MB 2807.4 decode_err 0 pings 78 slot 480280942 lag_s 5 (provider 5 s, queue+processing 0.0 s) queue 201 qmax 360 lagrc 0
+1797009054153 910s msgs 458729 (504/s) MB 3053.1 decode_err 0 pings 84 slot 480281222 lag_s 5 (provider 5 s, queue+processing 0.0 s) queue 0 qmax 360 lagrc 0
+1797009114153 970s msgs 500567 (516/s) MB 3324.5 decode_err 0 pings 91 slot 480281513 lag_s 2 (provider 1 s, queue+processing 0.6 s) queue 5 qmax 360 lagrc 0
+1797009174153 1030s msgs 541403 (525/s) MB 3581.1 decode_err 0 pings 96 slot 480281787 lag_s 4 (provider 4 s, queue+processing 0.0 s) queue 99 qmax 360 lagrc 0
+1797009234245 1090s msgs 588541 (540/s) MB 3855.8 decode_err 0 pings 102 slot 480282057 lag_s 6 (provider 5 s, queue+processing 1.1 s) queue 2 qmax 396 lagrc 0
+1797009294364 1151s msgs 626680 (545/s) MB 4104.9 decode_err 0 pings 108 slot 480282326 lag_s 8 (provider 7 s, queue+processing 0.6 s) queue 2 qmax 396 lagrc 0
+1797009354365 1211s msgs 675413 (558/s) MB 4418.2 decode_err 0 pings 115 slot 480282639 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 0 qmax 396 lagrc 0
+1797009414365 1271s msgs 713337 (561/s) MB 4676.8 decode_err 0 pings 121 slot 480282923 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 6 qmax 396 lagrc 0
+1797009474391 1331s msgs 751427 (565/s) MB 4933.8 decode_err 0 pings 127 slot 480283205 lag_s 2 (provider 2 s, queue+processing 0.1 s) queue 1 qmax 396 lagrc 0
+1797009534391 1391s msgs 791730 (569/s) MB 5217.8 decode_err 0 pings 133 slot 480283486 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 396 lagrc 0
+1797009594576 1451s msgs 820512 (566/s) MB 5426.5 decode_err 0 pings 139 slot 480283767 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 4 qmax 396 lagrc 0
+1797009654636 1511s msgs 851476 (564/s) MB 5643.1 decode_err 0 pings 145 slot 480284043 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 396 lagrc 0
+1797009714671 1571s msgs 880906 (561/s) MB 5845.5 decode_err 0 pings 151 slot 480284326 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 2 qmax 396 lagrc 0
+1797009774739 1631s msgs 908822 (557/s) MB 6035.4 decode_err 0 pings 157 slot 480284605 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 3 qmax 396 lagrc 0
+1797009834740 1691s msgs 933732 (552/s) MB 6216.6 decode_err 0 pings 163 slot 480284883 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 396 lagrc 0
+1797009894743 1751s msgs 964691 (551/s) MB 6427.7 decode_err 0 pings 169 slot 480285165 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 396 lagrc 0
+1797009954803 1811s msgs 997001 (551/s) MB 6633.7 decode_err 0 pings 175 slot 480285443 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 5 qmax 396 lagrc 0
+1797010014859 1871s msgs 1027876 (549/s) MB 6840.3 decode_err 0 pings 181 slot 480285725 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 396 lagrc 0
+1797010074903 1931s msgs 1057390 (548/s) MB 7042.3 decode_err 0 pings 187 slot 480286006 lag_s 1 (provider 1 s, queue+processing 0.5 s) queue 2 qmax 396 lagrc 0
+1797010134903 1991s msgs 1086438 (546/s) MB 7235.3 decode_err 0 pings 193 slot 480286291 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 419 lagrc 0
+1797010194903 2051s msgs 1122229 (547/s) MB 7459.8 decode_err 0 pings 199 slot 480286571 lag_s 1 (provider 1 s, queue+processing 0.7 s) queue 0 qmax 419 lagrc 0
+1797010254903 2111s msgs 1166664 (553/s) MB 7731.6 decode_err 0 pings 205 slot 480286849 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 3 qmax 419 lagrc 0
+1797010315100 2171s msgs 1208444 (557/s) MB 7989.9 decode_err 0 pings 211 slot 480287128 lag_s 2 (provider 1 s, queue+processing 0.4 s) queue 2 qmax 419 lagrc 0
+1797010375215 2231s msgs 1248119 (559/s) MB 8225.5 decode_err 0 pings 216 slot 480287375 lag_s 9 (provider 8 s, queue+processing 0.5 s) queue 1 qmax 419 lagrc 0
+1797010435215 2291s msgs 1292099 (564/s) MB 8491.8 decode_err 0 pings 223 slot 480287689 lag_s 2 (provider 2 s, queue+processing 0.1 s) queue 2 qmax 419 lagrc 0
+1797010495216 2351s msgs 1332085 (566/s) MB 8715.8 decode_err 0 pings 229 slot 480287978 lag_s 1 (provider 0 s, queue+processing 0.3 s) queue 1 qmax 2040 lagrc 0
+1797010555216 2411s msgs 1362791 (565/s) MB 8876.9 decode_err 0 pings 233 slot 480288162 lag_s 22 (provider 22 s, queue+processing 0.0 s) queue 78 qmax 2040 lagrc 0
+1797010615216 2471s msgs 1407601 (570/s) MB 9155.9 decode_err 0 pings 240 slot 480288498 lag_s 8 (provider 8 s, queue+processing 0.0 s) queue 2 qmax 2040 lagrc 0
+1797010675234 2531s msgs 1449414 (573/s) MB 9409.2 decode_err 0 pings 246 slot 480288788 lag_s 6 (provider 4 s, queue+processing 1.4 s) queue 0 qmax 2040 lagrc 0
+1797010735234 2591s msgs 1494464 (577/s) MB 9646.1 decode_err 0 pings 253 slot 480289083 lag_s 3 (provider 3 s, queue+processing 0.1 s) queue 2 qmax 2040 lagrc 0
+1797010795236 2651s msgs 1524084 (575/s) MB 9837.0 decode_err 0 pings 258 slot 480289360 lag_s 4 (provider 4 s, queue+processing 0.1 s) queue 3 qmax 2040 lagrc 0
+1797010855237 2711s msgs 1557427 (574/s) MB 10042.2 decode_err 0 pings 265 slot 480289650 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 2040 lagrc 0
+1797010915356 2772s msgs 1592093 (574/s) MB 10260.7 decode_err 0 pings 271 slot 480289926 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 2 qmax 2040 lagrc 0
+1797010975358 2832s msgs 1633295 (577/s) MB 10504.6 decode_err 0 pings 277 slot 480290197 lag_s 3 (provider 2 s, queue+processing 0.4 s) queue 2 qmax 2040 lagrc 0
+1797011035420 2892s msgs 1666133 (576/s) MB 10696.6 decode_err 0 pings 281 slot 480290403 lag_s 19 (provider 18 s, queue+processing 0.8 s) queue 1 qmax 2040 lagrc 0
+1797011095468 2952s msgs 1673742 (567/s) MB 10740.9 decode_err 0 pings 282 slot 480290635 lag_s 30 (provider 28 s, queue+processing 1.7 s) queue 0 qmax 75 lagrc 1
+1797011155474 3012s msgs 1684810 (559/s) MB 10799.3 decode_err 0 pings 284 slot 480290700 lag_s 75 (provider 74 s, queue+processing 0.7 s) queue 0 qmax 95 lagrc 1
+1797011215508 3072s msgs 1715501 (558/s) MB 10995.3 decode_err 0 pings 288 slot 480291326 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 6 qmax 237 lagrc 2
+1797011275511 3132s msgs 1751378 (559/s) MB 11236.2 decode_err 0 pings 294 slot 480291606 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 237 lagrc 2
+1797011335518 3192s msgs 1783930 (559/s) MB 11445.1 decode_err 0 pings 300 slot 480291889 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 252 lagrc 2
+1797011395608 3252s msgs 1818232 (559/s) MB 11695.2 decode_err 0 pings 306 slot 480292166 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 252 lagrc 2
+1797011455611 3312s msgs 1852347 (559/s) MB 11940.4 decode_err 0 pings 312 slot 480292446 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 252 lagrc 2
+1797011515611 3372s msgs 1885353 (559/s) MB 12162.7 decode_err 0 pings 318 slot 480292728 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 0 qmax 252 lagrc 2
+1797011575680 3432s msgs 1914876 (558/s) MB 12358.3 decode_err 0 pings 324 slot 480293010 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 6 qmax 252 lagrc 2
+1797011635871 3492s msgs 1940018 (556/s) MB 12546.3 decode_err 0 pings 330 slot 480293291 lag_s 0 (provider 0 s, queue+processing 0.4 s) queue 2 qmax 252 lagrc 2
+1797011695970 3552s msgs 1964979 (553/s) MB 12729.8 decode_err 0 pings 336 slot 480293575 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 5 qmax 252 lagrc 2
+1797011756109 3612s msgs 1994524 (552/s) MB 12960.7 decode_err 0 pings 342 slot 480293850 lag_s 1 (provider 0 s, queue+processing 0.1 s) queue 2 qmax 252 lagrc 2
+1797011816109 3672s msgs 2024606 (551/s) MB 13180.2 decode_err 0 pings 348 slot 480294129 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 252 lagrc 2
+1797011876135 3732s msgs 2052312 (550/s) MB 13389.3 decode_err 0 pings 354 slot 480294403 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 2 qmax 252 lagrc 2
+1797011936213 3792s msgs 2078165 (548/s) MB 13573.6 decode_err 0 pings 360 slot 480294680 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 252 lagrc 2
+1797011996488 3853s msgs 2106120 (547/s) MB 13784.3 decode_err 0 pings 366 slot 480294955 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 1 qmax 252 lagrc 2
+1797012056488 3913s msgs 2131359 (545/s) MB 13965.1 decode_err 0 pings 372 slot 480295231 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 252 lagrc 2
+1797012116539 3973s msgs 2159145 (543/s) MB 14164.7 decode_err 0 pings 378 slot 480295518 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 3 qmax 252 lagrc 2
+1797012176539 4033s msgs 2188390 (543/s) MB 14356.8 decode_err 0 pings 384 slot 480295796 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 341 lagrc 2
+1797012236539 4093s msgs 2210944 (540/s) MB 14517.2 decode_err 0 pings 390 slot 480296072 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 341 lagrc 2
+1797012296690 4153s msgs 2237036 (539/s) MB 14688.4 decode_err 0 pings 396 slot 480296352 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 2 qmax 922 lagrc 2
+1797012356911 4213s msgs 2262452 (537/s) MB 14863.3 decode_err 0 pings 403 slot 480296630 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 3 qmax 922 lagrc 2
+1797012416911 4273s msgs 2294223 (537/s) MB 15058.0 decode_err 0 pings 409 slot 480296905 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 0 qmax 922 lagrc 2
+1797012477004 4333s msgs 2325236 (537/s) MB 15249.0 decode_err 0 pings 415 slot 480297185 lag_s 1 (provider 0 s, queue+processing 0.1 s) queue 2 qmax 922 lagrc 2
+1797012537077 4393s msgs 2356316 (536/s) MB 15439.9 decode_err 0 pings 421 slot 480297467 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797012597149 4453s msgs 2386771 (536/s) MB 15646.6 decode_err 0 pings 427 slot 480297740 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 6 qmax 922 lagrc 2
+1797012657149 4513s msgs 2421495 (537/s) MB 15872.8 decode_err 0 pings 432 slot 480298015 lag_s 2 (provider 1 s, queue+processing 0.2 s) queue 2 qmax 922 lagrc 2
+1797012717150 4573s msgs 2461237 (538/s) MB 16118.3 decode_err 0 pings 439 slot 480298303 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 2 qmax 922 lagrc 2
+1797012777167 4633s msgs 2492532 (538/s) MB 16325.7 decode_err 0 pings 445 slot 480298581 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 4 qmax 922 lagrc 2
+1797012837216 4693s msgs 2528524 (539/s) MB 16541.9 decode_err 0 pings 451 slot 480298861 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 17 qmax 922 lagrc 2
+1797012897330 4754s msgs 2564567 (540/s) MB 16775.1 decode_err 0 pings 457 slot 480299140 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 3 qmax 922 lagrc 2
+1797012957574 4814s msgs 2598868 (540/s) MB 17015.0 decode_err 0 pings 463 slot 480299425 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 0 qmax 922 lagrc 2
+1797013017687 4874s msgs 2637167 (541/s) MB 17244.4 decode_err 0 pings 469 slot 480299701 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 922 lagrc 2
+1797013077737 4934s msgs 2675775 (542/s) MB 17477.3 decode_err 0 pings 475 slot 480299979 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 3 qmax 922 lagrc 2
+1797013137796 4994s msgs 2715472 (544/s) MB 17711.3 decode_err 0 pings 481 slot 480300251 lag_s 0 (provider 0 s, queue+processing 0.3 s) queue 0 qmax 922 lagrc 2
+1797013197796 5054s msgs 2749753 (544/s) MB 17933.2 decode_err 0 pings 487 slot 480300530 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 6 qmax 922 lagrc 2
+1797013257797 5114s msgs 2791005 (546/s) MB 18157.0 decode_err 0 pings 493 slot 480300809 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 13 qmax 922 lagrc 2
+1797013318017 5174s msgs 2826021 (546/s) MB 18374.7 decode_err 0 pings 499 slot 480301088 lag_s 1 (provider 0 s, queue+processing 0.4 s) queue 2 qmax 922 lagrc 2
+1797013378063 5234s msgs 2858805 (546/s) MB 18594.3 decode_err 0 pings 505 slot 480301370 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797013438213 5294s msgs 2886271 (545/s) MB 18783.2 decode_err 0 pings 511 slot 480301651 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 8 qmax 922 lagrc 2
+1797013498213 5354s msgs 2914792 (544/s) MB 18970.6 decode_err 0 pings 517 slot 480301929 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 6 qmax 922 lagrc 2
+1797013558232 5414s msgs 2954445 (546/s) MB 19212.1 decode_err 0 pings 523 slot 480302214 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 146 qmax 922 lagrc 2
+1797013618232 5474s msgs 2993386 (547/s) MB 19447.2 decode_err 0 pings 529 slot 480302494 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 4 qmax 922 lagrc 2
+1797013678313 5535s msgs 3031834 (548/s) MB 19685.1 decode_err 0 pings 535 slot 480302774 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 12 qmax 922 lagrc 2
+1797013738315 5595s msgs 3067448 (548/s) MB 19928.2 decode_err 0 pings 541 slot 480303046 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 17 qmax 922 lagrc 2
+1797013798362 5655s msgs 3103063 (549/s) MB 20144.3 decode_err 0 pings 547 slot 480303327 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 922 lagrc 2
+1797013858515 5715s msgs 3141552 (550/s) MB 20367.7 decode_err 0 pings 553 slot 480303613 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 123 qmax 922 lagrc 2
+1797013918551 5775s msgs 3174917 (550/s) MB 20571.3 decode_err 0 pings 559 slot 480303892 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 94 qmax 922 lagrc 2
+1797013978615 5835s msgs 3206273 (550/s) MB 20778.4 decode_err 0 pings 565 slot 480304173 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 4 qmax 922 lagrc 2
+1797014038631 5895s msgs 3239651 (550/s) MB 20999.3 decode_err 0 pings 571 slot 480304453 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 4 qmax 922 lagrc 2
+1797014098716 5955s msgs 3268857 (549/s) MB 21194.1 decode_err 0 pings 577 slot 480304733 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 73 qmax 922 lagrc 2
+1797014158751 6015s msgs 3302787 (549/s) MB 21414.6 decode_err 0 pings 583 slot 480305011 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 6 qmax 922 lagrc 2
+1797014218813 6075s msgs 3328545 (548/s) MB 21595.5 decode_err 0 pings 589 slot 480305292 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 7 qmax 922 lagrc 2
+1797014278915 6135s msgs 3357846 (547/s) MB 21770.5 decode_err 0 pings 595 slot 480305567 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 56 qmax 922 lagrc 2
+1797014338915 6195s msgs 3389100 (547/s) MB 21963.3 decode_err 0 pings 601 slot 480305847 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 15 qmax 922 lagrc 2
+1797014398915 6255s msgs 3423830 (547/s) MB 22154.2 decode_err 0 pings 607 slot 480306127 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 55 qmax 922 lagrc 2
+1797014458933 6315s msgs 3451263 (547/s) MB 22327.2 decode_err 0 pings 613 slot 480306407 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 6 qmax 922 lagrc 2
+1797014518941 6375s msgs 3476301 (545/s) MB 22498.3 decode_err 0 pings 619 slot 480306686 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797014579014 6435s msgs 3504605 (545/s) MB 22675.5 decode_err 0 pings 625 slot 480306971 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 6 qmax 922 lagrc 2
+1797014639136 6495s msgs 3529662 (543/s) MB 22845.1 decode_err 0 pings 631 slot 480307254 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797014699136 6555s msgs 3558020 (543/s) MB 23026.1 decode_err 0 pings 637 slot 480307533 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 19 qmax 922 lagrc 2
+1797014759279 6616s msgs 3583922 (542/s) MB 23215.2 decode_err 0 pings 643 slot 480307818 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 922 lagrc 2
+1797014819281 6676s msgs 3609244 (541/s) MB 23387.8 decode_err 0 pings 649 slot 480308093 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 2 qmax 922 lagrc 2
+1797014879341 6736s msgs 3638482 (540/s) MB 23598.9 decode_err 0 pings 655 slot 480308376 lag_s 1 (provider 1 s, queue+processing 0.3 s) queue 1 qmax 922 lagrc 2
+1797014939472 6796s msgs 3664601 (539/s) MB 23782.1 decode_err 0 pings 661 slot 480308658 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 2 qmax 922 lagrc 2
+1797014999514 6856s msgs 3687797 (538/s) MB 23952.7 decode_err 0 pings 667 slot 480308941 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 89 qmax 922 lagrc 2
+1797015059518 6916s msgs 3715212 (537/s) MB 24139.2 decode_err 0 pings 673 slot 480309225 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 3 qmax 922 lagrc 2

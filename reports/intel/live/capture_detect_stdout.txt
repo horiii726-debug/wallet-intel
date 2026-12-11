@@ -1,0 +1,10 @@
+1795993582934 60s msgs 7555 (126/s) MB 12.4 decode_err 0 pings 6 slot 475537082 lag_s 1
+1795993642973 120s msgs 16065 (134/s) MB 25.3 decode_err 0 pings 12 slot 475537362 lag_s 2
+1795993702985 180s msgs 26561 (148/s) MB 40.8 decode_err 0 pings 18 slot 475537645 lag_s 1
+1795993763007 240s msgs 36446 (152/s) MB 55.3 decode_err 0 pings 24 slot 475537930 lag_s 2
+1795993823125 300s msgs 45077 (150/s) MB 68.4 decode_err 0 pings 30 slot 475538211 lag_s 2
+1795993883291 360s msgs 53208 (148/s) MB 81.3 decode_err 0 pings 36 slot 475538491 lag_s 2
+1795993943411 420s msgs 61216 (146/s) MB 94.1 decode_err 0 pings 42 slot 475538769 lag_s 2
+1795994003543 481s msgs 70104 (146/s) MB 107.1 decode_err 0 pings 48 slot 475539049 lag_s 2
+1795994063655 541s msgs 78495 (145/s) MB 119.9 decode_err 0 pings 54 slot 475539332 lag_s 2
+1795994123709 601s msgs 86356 (144/s) MB 132.5 decode_err 0 pings 60 slot 475539608 lag_s 2

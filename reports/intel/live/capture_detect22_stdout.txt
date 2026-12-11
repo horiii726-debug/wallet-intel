@@ -1,0 +1,31 @@
+seeded family records from DuckDB/staging: 12866 rows
+creator outcome records for the simulation: 108
+1796026862086 60s msgs 4578 (76/s) MB 6.9 decode_err 0 pings 5 slot 475692604 lag_s 9 queue 14 qmax 39 lagrc 0
+1796026922175 120s msgs 9123 (76/s) MB 14.1 decode_err 0 pings 11 slot 475692852 lag_s 16 queue 4 qmax 39 lagrc 0
+1796026982261 180s msgs 12652 (70/s) MB 20.2 decode_err 0 pings 15 slot 475693060 lag_s 31 queue 17 qmax 93 lagrc 1
+1796027042282 240s msgs 21190 (88/s) MB 32.8 decode_err 0 pings 21 slot 475693459 lag_s 5 queue 10 qmax 93 lagrc 1
+1796027102344 300s msgs 25225 (84/s) MB 40.5 decode_err 0 pings 27 slot 475693755 lag_s 2 queue 6 qmax 93 lagrc 1
+1796027162473 360s msgs 28929 (80/s) MB 47.6 decode_err 0 pings 33 slot 475694036 lag_s 2 queue 4 qmax 93 lagrc 1
+1796027222498 420s msgs 29621 (70/s) MB 49.3 decode_err 0 pings 34 slot 475694090 lag_s 51 queue 0 qmax 24 lagrc 1
+1796027282545 481s msgs 32789 (68/s) MB 54.9 decode_err 0 pings 36 slot 475694311 lag_s 64 queue 6 qmax 48 lagrc 1
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 488.4 s, result None
+- msgs 33505 (69.0/s of source time), bytes 54405657 (0.112 MB/s), txs 31526, duplicates 0, late 0, block metas 1979, reconnects 4, pump events 266 (undecoded 0 = 0.000%)
+- rows funder_queue: 3500 (623188/day)
+- rows funding_pos_v2: 9 (1602/day)
+- rows launches: 97 (17271/day)
+- rows migrations: 0 (0/day)
+- rows ml_scores: 5029 (895432/day)
+- rows program_accounts: 2834 (504604/day)
+- rows scores: 29 (5164/day)
+- rows trades: 111 (19764/day)
+- rows transfers: 27866 (4961643/day)
+- rows transfers_neg_v2: 68 (12108/day)
+- rows transfers_sample: 145 (25818/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 4
+- decode errors (protobuf): 0
+- sink: transfers seen 26158 | dropped by rule [("above_max", 215), ("active_recipient", 121), ("airdrop_fanout", 22), ("below_min", 20452), ("busy_recipient", 128), ("busy_sender", 10), ("infra_split_fresh", 8), ("jito_tip", 4), ("program_flow", 119), ("return_flow", 50)] | creator fundings by verdict [("below_min", 7), ("infra_split_fresh", 2)] | candidates 5029 (381/min, fresh B 3652) | scored 262 verdicts [("NEW", 223), ("SKIP", 22), ("WATCH", 7), ("WEAK", 10)] (WATCH 7 SKIP 22) | unknown funders new 3500 (265.3/min) | creates 97 linked 0 profiled at birth 71 (own 71 family 0) | hub-cut candidates 565 hubs from ftrace 470 | pos 9 neg 68 | coins live 0 moons 0 | rep addrs 5135 (from ftrace 4358) | jito tx 4 nonce tx 7360 | held 26158 (max 26158)
+

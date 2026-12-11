@@ -1,0 +1,6 @@
+xfer_index: 267095 senders; p_create rows after its start: 2193 of 5066
+data: 24187 creates, 9530 funding edges, 5066 p_create rows
+task A done
+task C done
+task B done
+featlab exit 0 226s

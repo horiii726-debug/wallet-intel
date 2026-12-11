@@ -1,0 +1,28 @@
+1796020293947 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796020893950 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796021493954 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796022095469 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796022096864 pass: files loaded+deleted 8 (1.6 MB tsv), failed 1, duckdb 54.0 MB
+1796022697274 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796022697276 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796023297480 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796023297482 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796023901770 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796023901773 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796024502667 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796024502670 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB

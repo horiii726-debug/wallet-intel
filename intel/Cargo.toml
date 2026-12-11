@@ -1,0 +1,12 @@
+[package]
+name = "intel"
+version = "0.1.0"
+edition = "2021"
+description = "Wallet-intel track: algorithms (std only). gRPC capture and DuckDB come later (D1, D2)."
+
+[dependencies]
+# none: every algorithm here uses the Rust standard library only
+
+[profile.release]
+opt-level = 3
+debug = false

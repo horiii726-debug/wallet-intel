@@ -1,0 +1,9 @@
+1796024557526 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): IO Error: Cannot open file "C:\Users\horii\wallet_intel\data\intel\live\intel.duckdb": The process cannot access the file because it is being used by another process.
+
+File is already open in 
+DuckDB shell (PID 7164)
+
+1796024557531 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796025157851 pass: files loaded+deleted 1 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796025761497 pass: files loaded+deleted 10 (3.4 MB tsv), failed 0, duckdb 54.0 MB
+1796026361503 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB

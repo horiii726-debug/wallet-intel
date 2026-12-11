@@ -1,0 +1,34 @@
+mlrise: 262 labelled coins -> 132 unique fundings (duplicates removed 130)
+data: 132 unique fundings, one per funding transfer (38 rose = base rate 28.8 %), 121 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.831 (min 0.748, max 0.861); top-20 % precision 71.9 % (CI 53.0-85.2 %, per shuffle n 27) vs base 28.8 %
+(b) time split (train oldest 70 %, test newest 40 coins, 18 rose): AUC 0.790; top-20 % precision 7/8; l2 0.1
+(c) label-shuffle control: AUC 0.515 (must be ~0.5)
+verdict: signal on never-seen creators (still small data: re-check on new days)
+data: 132 unique fundings, one per funding transfer (21 rose = base rate 15.9 %), 121 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.940 (min 0.858, max 0.967); top-20 % precision 63.3 % (CI 44.6-78.8 %, per shuffle n 27) vs base 15.9 %
+(b) time split (train oldest 70 %, test newest 40 coins, 12 rose): AUC 0.881; top-20 % precision 7/8; l2 1
+(c) label-shuffle control: AUC 0.532 (must be ~0.5)
+verdict: TOO FEW positives (< 30): no accuracy claim
+data: 132 unique fundings, one per funding transfer (11 rose = base rate 8.3 %), 121 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.795 (min 0.665, max 0.875); top-20 % precision 25.2 % (CI 12.6-43.9 %, per shuffle n 27) vs base 8.3 %
+(b) time split (train oldest 70 %, test newest 40 coins, 7 rose): AUC 0.775; top-20 % precision 4/8; l2 0.01
+(c) label-shuffle control: AUC 0.389 (must be ~0.5)
+verdict: TOO FEW positives (< 30): no accuracy claim
+data: 132 unique fundings, one per funding transfer (1 rose = base rate 0.8 %), 121 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.389 (min 0.321, max 0.435); top-20 % precision 0.0 % (CI 0.0-12.5 %, per shuffle n 27) vs base 0.8 %
+(b) time split (train oldest 70 %, test newest 40 coins, 0 rose): AUC NaN; top-20 % precision 0/8; l2 0.01
+(c) label-shuffle control: AUC 0.519 (must be ~0.5)
+verdict: TOO FEW positives (< 30): no accuracy claim
+| 1 gRPC | capture process running (exactly 1) | FAIL | 0 capture process(es) |
+| 1 gRPC | stream lag now <= 30 s | FAIL | lag 414 s |
+| 1 gRPC | unrecovered slot gaps (meta/gaps.tsv) | FAIL | 1 gap rows |
+| 1 DuckDB | duckload LOAD FAILED in 24 h | WARN | 24 (files are kept, never lost) |
+| 1 DuckDB | rule-dropped fundings without time (rows before the 30 Nov 15:15 fix) | WARN | 4010 |
+| 1->2 hand-over | queued funders (24 h) traced by ftrace | WARN | 5737/63365 = 0.09; median wait 1384 s (G4 target: completion >= arrival) |
+| 2 ftrace | OPEN coins overdue for recheck (> 1 h past the 2 h point) | WARN | 5 overdue of 9 open, 118 coins |
+| 2->3 ML | positive training rows unique per funding transfer | PASS | 1571 stored rows (one per coin) -> 640 training rows, 640 unique |
+| 2->3 ML | negatives that are really creators / also a positive (mltrain excludes both) | PASS | 12 created within the label horizon, 7 also stored as a positive, of 2218 negatives |
+| 3 ML | latest model gate | FAIL | verdict: not run |
+FAIL 4 / WARN 4 (WARN = measured, needs attention, not a data error)
+
+[exited with code 0]

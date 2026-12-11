@@ -1,0 +1,35 @@
+1795999204191 60s msgs 6290 (105/s) MB 10.3 decode_err 0 pings 6 slot 475563363 lag_s 2
+1795999264461 120s msgs 15983 (133/s) MB 23.6 decode_err 0 pings 12 slot 475563636 lag_s 4
+1795999324917 181s msgs 28451 (157/s) MB 40.4 decode_err 0 pings 18 slot 475563927 lag_s 2
+1795999384960 241s msgs 34115 (142/s) MB 54.0 decode_err 0 pings 23 slot 475564131 lag_s 19
+1795999445009 301s msgs 43706 (145/s) MB 72.1 decode_err 0 pings 30 slot 475564492 lag_s 2
+1795999505184 361s msgs 50258 (139/s) MB 12.0 decode_err 0 pings 33 slot 475564774 lag_s 2
+1795999565201 421s msgs 58373 (139/s) MB 25.3 decode_err 0 pings 39 slot 475565054 lag_s 2
+1795999625351 481s msgs 66115 (137/s) MB 40.0 decode_err 0 pings 45 slot 475565331 lag_s 2
+1795999685456 541s msgs 73726 (136/s) MB 54.7 decode_err 0 pings 51 slot 475565609 lag_s 3
+1795999745599 601s msgs 84631 (141/s) MB 95.8 decode_err 0 pings 57 slot 475565899 lag_s 2
+1795999805638 661s msgs 92334 (140/s) MB 115.8 decode_err 0 pings 63 slot 475566177 lag_s 2
+1795999865749 722s msgs 100028 (139/s) MB 133.3 decode_err 0 pings 69 slot 475566451 lag_s 1
+1795999925752 782s msgs 107816 (138/s) MB 157.4 decode_err 0 pings 75 slot 475566731 lag_s 2
+1795999985999 842s msgs 116001 (138/s) MB 180.1 decode_err 0 pings 81 slot 475567023 lag_s 1
+1796000046045 902s msgs 123379 (137/s) MB 198.9 decode_err 0 pings 87 slot 475567305 lag_s 2
+1796000106189 962s msgs 131651 (137/s) MB 226.4 decode_err 0 pings 93 slot 475567572 lag_s 5
+1796000166471 1022s msgs 138169 (135/s) MB 252.6 decode_err 0 pings 97 slot 475567760 lag_s 26
+1796000226472 1082s msgs 146847 (136/s) MB 275.2 decode_err 0 pings 104 slot 475568098 lag_s 13
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 1118.9 s, result None
+- msgs 151782 (136.0/s of source time), bytes 297946478 (0.267 MB/s), txs 146558, duplicates 0, late 0, block metas 5224, reconnects 4, pump events 11429 (undecoded 0 = 0.000%)
+- rows funding_pos: 324 (25082/day)
+- rows launches: 483 (37391/day)
+- rows migrations: 6 (464/day)
+- rows program_accounts: 176353 (13652194/day)
+- rows trades: 10201 (789700/day)
+- rows transfers: 146943 (11375447/day)
+- rows transfers_neg: 1149 (88949/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 4
+- decode errors (protobuf): 0
+- sink: transfers seen 118276 held_max 118276 dropped(after window) 0 | creates 483 linked 197 | funding_pos rows 324 transfers_neg rows 1149 | watch 197 (full-skipped 0)
+

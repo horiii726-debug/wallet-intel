@@ -1,0 +1,53 @@
+1796000334096 60s msgs 7372 (123/s) MB 12.1 decode_err 0 pings 6 slot 475568655 lag_s 2
+1796000394172 120s msgs 13657 (114/s) MB 22.8 decode_err 0 pings 12 slot 475568932 lag_s 2
+1796000454233 180s msgs 24630 (137/s) MB 40.3 decode_err 0 pings 18 slot 475569211 lag_s 2
+1796000514254 240s msgs 32852 (137/s) MB 60.4 decode_err 0 pings 24 slot 475569483 lag_s 3
+1796000574398 300s msgs 41506 (138/s) MB 77.2 decode_err 0 pings 30 slot 475569769 lag_s 2
+1796000634480 360s msgs 53473 (148/s) MB 102.4 decode_err 0 pings 37 slot 475570049 lag_s 2
+1796000694483 420s msgs 63423 (151/s) MB 122.7 decode_err 0 pings 43 slot 475570332 lag_s 2
+1796000754505 480s msgs 75349 (157/s) MB 157.6 decode_err 0 pings 48 slot 475570603 lag_s 4
+1796000814505 540s msgs 86370 (160/s) MB 183.0 decode_err 0 pings 54 slot 475570872 lag_s 7
+1796000874603 601s msgs 100083 (167/s) MB 220.1 decode_err 0 pings 61 slot 475571176 lag_s 2
+1796000934603 661s msgs 107324 (162/s) MB 235.5 decode_err 0 pings 67 slot 475571454 lag_s 1
+1796000994612 721s msgs 114818 (159/s) MB 251.3 decode_err 0 pings 72 slot 475571733 lag_s 2
+1796001054688 781s msgs 122599 (157/s) MB 268.7 decode_err 0 pings 79 slot 475572018 lag_s 1
+1796001114717 841s msgs 129894 (155/s) MB 288.9 decode_err 0 pings 84 slot 475572298 lag_s 2
+1796001174731 901s msgs 137708 (153/s) MB 319.0 decode_err 0 pings 90 slot 475572550 lag_s 8
+1796001234734 961s msgs 148505 (155/s) MB 354.0 decode_err 0 pings 96 slot 475572858 lag_s 2
+1796001294756 1021s msgs 160906 (158/s) MB 388.2 decode_err 0 pings 102 slot 475573110 lag_s 6
+1796001354791 1081s msgs 172293 (159/s) MB 426.0 decode_err 0 pings 108 slot 475573404 lag_s 4
+1796001414809 1141s msgs 183236 (161/s) MB 470.0 decode_err 0 pings 114 slot 475573645 lag_s 11
+1796001474884 1201s msgs 193967 (162/s) MB 511.5 decode_err 0 pings 118 slot 475573864 lag_s 24
+1796001534913 1261s msgs 204615 (162/s) MB 556.9 decode_err 0 pings 122 slot 475574030 lag_s 48
+1796001594938 1321s msgs 216768 (164/s) MB 603.9 decode_err 0 pings 127 slot 475574266 lag_s 57
+1796001654975 1381s msgs 228389 (165/s) MB 649.8 decode_err 0 pings 132 slot 475574509 lag_s 65
+1796001714975 1441s msgs 246061 (171/s) MB 696.9 decode_err 0 pings 143 slot 475575032 lag_s 13
+1796001774990 1501s msgs 259776 (173/s) MB 739.0 decode_err 0 pings 150 slot 475575366 lag_s 2
+1796001835037 1561s msgs 271901 (174/s) MB 781.7 decode_err 0 pings 155 slot 475575598 lag_s 14
+1796001895078 1621s msgs 282734 (174/s) MB 827.3 decode_err 0 pings 160 slot 475575810 lag_s 29
+1796001955108 1681s msgs 287155 (171/s) MB 15.2 decode_err 0 pings 161 slot 475575886 lag_s 72
+1796002015124 1741s msgs 304540 (175/s) MB 62.0 decode_err 0 pings 164 slot 475576279 lag_s 47
+1796002075136 1801s msgs 315903 (175/s) MB 108.9 decode_err 0 pings 171 slot 475576573 lag_s 44
+1796002135171 1861s msgs 328862 (177/s) MB 155.8 decode_err 0 pings 178 slot 475576920 lag_s 30
+1796002195179 1921s msgs 343240 (179/s) MB 200.9 decode_err 0 pings 186 slot 475577273 lag_s 14
+1796002255209 1981s msgs 356518 (180/s) MB 233.9 decode_err 0 pings 193 slot 475577598 lag_s 6
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 1986.9 s, result None
+- msgs 357616 (180.0/s of source time), bytes 776502083 (0.391 MB/s), txs 348372, duplicates 2, late 0, block metas 9242, reconnects 2, pump events 22687 (undecoded 0 = 0.000%)
+- rows coin_outcome: 37 (1609/day)
+- rows family_links: 275 (11961/day)
+- rows funding_pos: 475 (20660/day)
+- rows launches: 881 (38320/day)
+- rows migrations: 14 (609/day)
+- rows program_accounts: 341339 (14846751/day)
+- rows trades: 20269 (881613/day)
+- rows transfers: 311918 (13567066/day)
+- rows transfers_neg: 2615 (113741/day)
+- rows watch_hits: 44 (1914/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 2
+- decode errors (protobuf): 0
+- sink: transfers seen 251201 held_max 245243 dropped(after window) 5958 | creates 881 linked 275 | funding_pos rows 475 transfers_neg rows 2615 | watch 275 (full-skipped 0) | coins live 275 moons 37 | rep addrs 198 (with moon 21) | WATCH hits 44
+

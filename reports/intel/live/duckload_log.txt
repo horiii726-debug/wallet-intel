@@ -1,0 +1,315 @@
+1795995255898 pass: files loaded+deleted 5 (13.7 MB tsv), failed 0, duckdb 9.7 MB
+1795996580959 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 9.7 MB
+1795997182330 pass: files loaded+deleted 5 (0.4 MB tsv), failed 0, duckdb 9.7 MB
+1795997782332 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 9.7 MB
+1795998382335 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 9.7 MB
+1795998982338 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 9.7 MB
+1795999582342 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 9.7 MB
+1796000182345 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 9.7 MB
+1796000274326 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 9.7 MB
+1796000877694 pass: files loaded+deleted 6 (5.8 MB tsv), failed 0, duckdb 13.4 MB
+1796001477697 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 13.4 MB
+1796002077703 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 13.4 MB
+1796002274041 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 13.4 MB
+1796002874052 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 13.4 MB
+1796003474088 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 13.4 MB
+1796004079330 pass: files loaded+deleted 10 (11.4 MB tsv), failed 0, duckdb 28.8 MB
+1796004679334 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796005279340 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796005879343 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796006479348 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796006565509 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796007165513 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796007767657 pass: files loaded+deleted 8 (4.9 MB tsv), failed 0, duckdb 28.8 MB
+1796008367660 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796008967662 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796009567666 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796010167668 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796010767670 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796011370541 pass: files loaded+deleted 8 (8.3 MB tsv), failed 0, duckdb 28.8 MB
+1796011970544 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796012570547 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796013170549 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796013770557 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796014370569 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 28.8 MB
+1796014975605 pass: files loaded+deleted 9 (7.7 MB tsv), failed 0, duckdb 48.8 MB
+1796015575611 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 48.8 MB
+1796016175613 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 48.8 MB
+1796016775617 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 48.8 MB
+1796017375621 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 48.8 MB
+1796017975626 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 48.8 MB
+1796018578703 pass: files loaded+deleted 9 (4.2 MB tsv), failed 0, duckdb 48.8 MB
+1796019178708 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 48.8 MB
+1796019778712 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 48.8 MB
+1796020280189 dedupe launches: rows 8510 -> 8510 (ok true) key ("sig", "mint")
+1796020281275 dedupe funding_pos: rows 1425 -> 1425 (ok true) key ("create_sig", "sig", "tx_index", "from", "to", "lamports")
+1796020282496 dedupe transfers_neg: rows 6774 -> 6773 (ok true) key ("sig", "from", "to", "lamports")
+1796020285832 dedupe trades: rows 148151 -> 129438 (ok true) key ("sig", "top", "inner")
+1796020286806 dedupe family_links: rows 1222 -> 1222 (ok true) key ("create_sig", "wallet")
+1796020287936 dedupe coin_outcome: rows 401 -> 401 (ok true) key ("event", "mint")
+1796020288934 dedupe watch_hits: rows 44 -> 44 (ok true) key ("sig", "from", "to", "lamports")
+1796020290277 dedupe funding_pos_v2: rows 4341 -> 4102 (ok true) key ("create_sig", "sig", "tx_index", "from", "to", "lamports")
+1796020291356 dedupe transfers_neg_v2: rows 981 -> 981 (ok true) key ("sig", "from", "to", "lamports")
+1796020292540 dedupe scores: rows 211 -> 211 (ok true) key ("sig", "from", "to", "lamports")
+1796020293800 dedupe funder_queue: rows 20066 -> 20059 (ok true) key ("funder", "recipient", "lamports")
+1796020293947 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796020893950 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796021493954 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796022095469 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796022096864 pass: files loaded+deleted 8 (1.6 MB tsv), failed 1, duckdb 54.0 MB
+1796022697274 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796022697276 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796023297480 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796023297482 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796023901770 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796023901773 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796024502667 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): Binder Error: Table "coin_outcome" does not have a column with name "column12"
+
+Did you mean: "mint"
+
+1796024502670 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796024557526 LOAD FAILED coin_outcome data/intel/live/staging\coin_outcome\0000498894.tsv (file kept): IO Error: Cannot open file "C:\Users\horii\wallet_intel\data\intel\live\intel.duckdb": The process cannot access the file because it is being used by another process.
+
+File is already open in 
+DuckDB shell (PID 7164)
+
+1796024557531 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796025157851 pass: files loaded+deleted 1 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796025761497 pass: files loaded+deleted 10 (3.4 MB tsv), failed 0, duckdb 54.0 MB
+1796026361503 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796026776608 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796027293045 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796027893049 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796028493055 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796029093063 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796029696280 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796029696899 pass: files loaded+deleted 10 (5.5 MB tsv), failed 1, duckdb 54.0 MB
+1796030297191 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796030297192 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796030897383 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796030897384 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796031497607 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796031497608 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796032097859 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796032097861 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796032698115 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796032698117 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796033302008 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796033302694 pass: files loaded+deleted 11 (6.3 MB tsv), failed 1, duckdb 54.0 MB
+1796033902916 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796033902919 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796034503128 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796034503129 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796035103479 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796035103481 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796035703726 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796035703728 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796036303936 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796036303937 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796036908046 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796036908887 pass: files loaded+deleted 12 (9.1 MB tsv), failed 1, duckdb 54.5 MB
+1796037509088 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796037509089 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796038109298 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796038109300 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796038709493 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796038709495 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796039309739 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796039309741 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796039909942 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796039909944 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796040517714 pass: files loaded+deleted 13 (8.5 MB tsv), failed 0, duckdb 57.4 MB
+1796041117719 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 57.4 MB
+1796041717735 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 57.4 MB
+1796042317741 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 57.4 MB
+1796042659952 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 57.4 MB
+1796043259981 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 57.4 MB
+1796043923810 pass: files loaded+deleted 11 (1.0 MB tsv), failed 0; rows in 4933 = loaded 4826 + duplicates 107 + quarantined 0 (PASS); duckdb 58.7 MB
+1796044523825 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 58.7 MB
+1796045123908 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 58.7 MB
+1796087444516 LOAD FAILED launches data/intel/live/staging\launches\0000498901.tsv (file moved to data/intel/quarantine/c6_load/files): IO Error: Cannot open file "C:\Users\horii\wallet_intel\data\intel\live\intel.duckdb": The process cannot access the file because it is being used by another process.
+
+File is already open in 
+C:\Users\horii\wallet_intel\tools\duckdb\duckdb.exe (PID 10972)
+C:\Users\horii\wallet_intel\tools\duck
+1796087445245 LOAD FAILED trades data/intel/live/staging\trades\0000498901.tsv (file moved to data/intel/quarantine/c6_load/files): IO Error: Cannot open file "C:\Users\horii\wallet_intel\data\intel\live\intel.duckdb": The process cannot access the file because it is being used by another process.
+
+File is already open in 
+DuckDB shell (PID 15076)
+
+1796087445784 LOAD FAILED migrations data/intel/live/staging\migrations\0000498901.tsv (file moved to data/intel/quarantine/c6_load/files): IO Error: Cannot open file "C:\Users\horii\wallet_intel\data\intel\live\intel.duckdb": The process cannot access the file because it is being used by another process.
+
+File is already open in 
+DuckDB shell (PID 5616)
+
+1796087446210 LOAD FAILED family_links data/intel/live/staging\family_links\0000498901.tsv (file moved to data/intel/quarantine/c6_load/files): IO Error: Cannot open file "C:\Users\horii\wallet_intel\data\intel\live\intel.duckdb": The process cannot access the file because it is being used by another process.
+
+File is already open in 
+C:\Users\horii\wallet_intel\tools\duckdb\duckdb.exe (PID 2192)
+
+1796087451964 LOAD FAILED scores data/intel/live/staging\scores\0000498901.tsv (file moved to data/intel/quarantine/c6_load/files): count after load failed
+1796087453792 pass: files loaded+deleted 6 (0.8 MB tsv), failed 5; rows in 7136 = loaded 84304 + duplicates 0 + quarantined 2047 (FAIL); duckdb 61.4 MB
+1796088053799 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 61.4 MB
+1796088653808 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 61.4 MB
+1796089253903 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796089854010 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796090454039 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796091054044 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796091654050 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796092254055 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796092854059 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796093454067 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796094054504 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796094130449 pass: files loaded+deleted 5 (0.7 MB tsv), failed 0; rows in 2047 = loaded 1965 + duplicates 82 + quarantined 0 (PASS); duckdb 62.1 MB
+1796094730457 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796095330463 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796095930468 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796096530473 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796097130484 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796097730491 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796098330494 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796098930513 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796099530623 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796100130628 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796100730632 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796101330637 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796101930641 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796102530646 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796103130650 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796103730657 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796104330663 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796104930668 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 62.1 MB
+1796105530671 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 63.7 MB
+1796106130674 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 63.7 MB
+1796106730678 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 63.7 MB
+1796107330681 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 64.0 MB
+1796107930684 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 64.0 MB
+1796108530689 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 64.0 MB
+1796109130693 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 63.7 MB
+1796109730703 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 63.7 MB
+1796110330732 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 63.7 MB
+1796110930821 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 64.5 MB
+1796111530825 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 64.5 MB
+1796981037617 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 65.3 MB
+1796981637618 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 66.6 MB
+1796982237619 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 66.6 MB
+1796982837620 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 66.6 MB
+1796983446695 pass: files loaded+deleted 14 (138.4 MB tsv), failed 0; rows in 453697 = loaded 408582 + duplicates 45115 + quarantined 0 (PASS); duckdb 195.3 MB
+1796984046696 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 195.3 MB
+1796984646696 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 195.3 MB
+1796985246697 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 195.3 MB
+1796985846698 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 195.3 MB
+1796986446699 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 195.3 MB
+1796987059671 pass: files loaded+deleted 13 (218.2 MB tsv), failed 0; rows in 728314 = loaded 657964 + duplicates 70350 + quarantined 0 (PASS); duckdb 318.5 MB
+1796987659672 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 318.5 MB
+1796988259673 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 318.5 MB
+1796988859673 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 318.5 MB
+1796989459674 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 318.5 MB
+1796990059675 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 318.5 MB
+1796990672894 pass: files loaded+deleted 14 (242.6 MB tsv), failed 0; rows in 789536 = loaded 717443 + duplicates 72093 + quarantined 0 (PASS); duckdb 436.0 MB
+1796991272896 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 436.0 MB
+1796991872897 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 436.0 MB
+1796992472897 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 436.0 MB
+1796993072898 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 436.0 MB
+1796993672899 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 436.0 MB
+1796994284473 pass: files loaded+deleted 14 (257.8 MB tsv), failed 0; rows in 868775 = loaded 803978 + duplicates 64797 + quarantined 0 (PASS); duckdb 630.7 MB
+1796994884474 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 630.7 MB
+1796995484474 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 630.7 MB
+1796996084475 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 630.7 MB
+1796996684476 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 630.7 MB
+1796997284477 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 630.7 MB
+1796997898987 pass: files loaded+deleted 15 (242.5 MB tsv), failed 0; rows in 809084 = loaded 747372 + duplicates 61712 + quarantined 0 (PASS); duckdb 667.2 MB
+1796998498988 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 667.2 MB
+1796999098988 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 667.2 MB
+1796999698989 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 667.2 MB
+1797000298990 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 667.2 MB
+1797000898991 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 667.2 MB
+1797001513289 pass: files loaded+deleted 15 (228.3 MB tsv), failed 0; rows in 777231 = loaded 724149 + duplicates 53082 + quarantined 0 (PASS); duckdb 803.5 MB
+1797002113289 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 803.5 MB
+1797002713290 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 803.5 MB
+1797003313291 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 803.5 MB
+1797003913292 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 803.5 MB
+1797004513313 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 803.5 MB
+1797005126989 pass: files loaded+deleted 14 (218.9 MB tsv), failed 0; rows in 732978 = loaded 670298 + duplicates 62680 + quarantined 0 (PASS); duckdb 906.5 MB
+1797005726990 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 906.5 MB
+1797006326991 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 906.5 MB
+1797006926992 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 906.5 MB
+1797007526992 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 906.5 MB
+1797008126993 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 906.5 MB
+1797008741038 pass: files loaded+deleted 14 (244.7 MB tsv), failed 0; rows in 824588 = loaded 769246 + duplicates 55342 + quarantined 0 (PASS); duckdb 1089.7 MB
+1797009341039 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1089.7 MB
+1797009941040 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1089.7 MB
+1797010541040 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1089.7 MB
+1797011141041 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1089.7 MB
+1797011741042 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1089.7 MB
+1797012356630 pass: files loaded+deleted 14 (394.4 MB tsv), failed 0; rows in 1340370 = loaded 1248874 + duplicates 91496 + quarantined 0 (PASS); duckdb 1294.5 MB
+1797012956630 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB
+1797013556632 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB
+1797014156632 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB
+1797014756633 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB

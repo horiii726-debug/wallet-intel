@@ -1,0 +1,12 @@
+warning: variable does not need to be mutable
+   --> src\bin\live.rs:869:9
+    |
+869 |     let mut label = |h: &mut Rpc, b: &str, s: u64| -> Option<u64> {
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `intel` (bin "live") generated 1 warning (run `cargo fix --bin "live" -p intel` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.04s

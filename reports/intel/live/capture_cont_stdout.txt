@@ -1,0 +1,5 @@
+1795992683649 60s msgs 1655 (28/s) MB 9.4 decode_err 0 pings 1 slot 475532591 lag_s 58
+1795992743657 120s msgs 8193 (68/s) MB 45.8 decode_err 0 pings 2 slot 475532650 lag_s 106
+1795992803665 180s msgs 16841 (94/s) MB 96.0 decode_err 0 pings 4 slot 475532731 lag_s 148
+1795992863724 240s msgs 24304 (101/s) MB 140.2 decode_err 0 pings 5 slot 475532804 lag_s 192
+1795992923756 300s msgs 32670 (109/s) MB 188.6 decode_err 0 pings 7 slot 475532885 lag_s 235

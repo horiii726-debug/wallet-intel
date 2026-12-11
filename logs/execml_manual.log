@@ -1,0 +1,19 @@
+# Execution ML — is OUR trade profitable? (execml)
+
+Followed coins 1304, traded (have a plan + entry) 648, profitable 213 (32.9 %), mean net -0.008. Rows weighted per dev. Features: dev_trades_known_log, dev_win_post, dev_mean_net, family_trades_known_log, family_win_post, last_dev_win, last_dev_loss, plan_s_log, plan_from_wallet, plan_from_family, launches_before_log, launches_24h_log, min_since_prev_log, dev_buy_sol_log.
+
+| model | fold (train → test) | AUC | test trades | mean net ALL | top-30 % trades | top-30 % mean net | top-30 % profitable | profitable trades MISSED (below threshold) |
+|---|---|--:|--:|--:|--:|--:|--:|--:|
+| RULE | 1: 0–259 → 259–388 | 0.414 | 129 | -0.103 | 4 | -0.308 | 0.0 % | 100.0 % |
+| RULE | 2: 0–388 → 388–518 | 0.510 | 130 | -0.037 | 14 | -0.162 | 14.3 % | 94.6 % |
+| RULE | 3: 0–518 → 518–648 | 0.582 | 130 | -0.011 | 31 | +0.029 | 51.6 % | 67.3 % |
+| LOGIT | 1: 0–259 → 259–388 | 0.395 | 129 | -0.103 | 51 | -0.233 | 25.5 % | 66.7 % |
+| LOGIT | 2: 0–388 → 388–518 | 0.529 | 130 | -0.037 | 7 | +0.353 | 42.9 % | 91.9 % |
+| LOGIT | 3: 0–518 → 518–648 | 0.492 | 130 | -0.011 | 27 | -0.034 | 37.0 % | 79.6 % |
+| GBDT | 1: 0–259 → 259–388 | 0.381 | 129 | -0.103 | 50 | -0.158 | 20.0 % | 74.4 % |
+| GBDT | 2: 0–388 → 388–518 | 0.567 | 130 | -0.037 | 47 | +0.009 | 31.9 % | 59.5 % |
+| GBDT | 3: 0–518 → 518–648 | 0.467 | 130 | -0.011 | 67 | -0.021 | 32.8 % | 55.1 % |
+
+Chosen on folds 1–2 (top-30 % mean net minus all): **LOGIT**. Last fold: top-30 % mean net -0.034 vs all -0.011, 27 trades. Shuffled-label GBDT AUC 0.464. Gate → **FAIL: not installed (the system does not execute)**
+
+Limits: ~1 day of followed coins (walk-forward folds are hours, not days); block-1 entry (block 0 needs the slot-0 capture); dev = create fee payer.

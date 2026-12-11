@@ -1,0 +1,23 @@
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 58.8 s, result None
+- msgs 27562 (479.0/s of source time), bytes 113445294 (1.972 MB/s), txs 27338, duplicates 0, late 0, block metas 224, reconnects 0, pump events 10733 (undecoded 0 = 0.000%)
+- rows early_trades: 47 (70576/day)
+- rows family_links: 1 (1502/day)
+- rows funder_queue: 291 (436970/day)
+- rows funding_pos_v2: 1 (1502/day)
+- rows launches: 21 (31534/day)
+- rows migrations: 1 (1502/day)
+- rows ml_scores: 18 (27029/day)
+- rows program_accounts: 182673 (274304759/day)
+- rows scores: 9 (13515/day)
+- rows trades: 10396 (15610803/day)
+- rows transfers: 25348 (38062971/day)
+- rows transfers_neg_v2: 7 (10511/day)
+- rows transfers_sample: 11 (16518/day)
+- rows xfer_index: 1022 (1534652/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 0
+- decode errors (protobuf): 0
+- sink: transfers seen 3263 | dropped by rule [("above_max", 18), ("airdrop_fanout", 6), ("below_min", 2663), ("busy_sender", 10), ("program_flow", 19), ("return_flow", 2)] | creator fundings by verdict [("keep", 1)] | candidates 545 (682/min, fresh B 217) | scored 42 verdicts [("NEW", 32), ("SKIP", 8), ("WATCH", 1), ("WEAK", 1)] (WATCH 1 SKIP 8) | unknown funders new 291 (364.2/min) | creates 21 linked 1 profiled at birth 3 (own 3 family 1) | hub-cut candidates 160 hubs from ftrace 0 | pos 1 neg 7 | coins live 3 moons 0 | rep addrs 1 (from ftrace 0) | jito tx 1301 nonce tx 3578 | held 3263 (max 3263)

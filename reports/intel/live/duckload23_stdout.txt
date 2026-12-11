@@ -1,0 +1,98 @@
+1796027293045 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796027893049 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796028493055 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796029093063 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 54.0 MB
+1796029696280 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796029696899 pass: files loaded+deleted 10 (5.5 MB tsv), failed 1, duckdb 54.0 MB
+1796030297191 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796030297192 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796030897383 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796030897384 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796031497607 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796031497608 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796032097859 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796032097861 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796032698115 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796032698117 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796033302008 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796033302694 pass: files loaded+deleted 11 (6.3 MB tsv), failed 1, duckdb 54.0 MB
+1796033902916 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796033902919 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796034503128 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796034503129 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796035103479 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796035103481 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796035703726 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796035703728 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796036303936 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796036303937 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.0 MB
+1796036908046 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796036908887 pass: files loaded+deleted 12 (9.1 MB tsv), failed 1, duckdb 54.5 MB
+1796037509088 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796037509089 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796038109298 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796038109300 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796038709493 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796038709495 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796039309739 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796039309741 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796039909942 LOAD FAILED funder_queue data/intel/live/staging\funder_queue\0000498896.tsv (file kept): Binder Error: Table "funder_queue" does not have a column with name "column4"
+
+Did you mean: "funder"
+
+1796039909944 pass: files loaded+deleted 0 (0.0 MB tsv), failed 1, duckdb 54.5 MB
+1796040517714 pass: files loaded+deleted 13 (8.5 MB tsv), failed 0, duckdb 57.4 MB
+1796041117719 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 57.4 MB
+1796041717735 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 57.4 MB
+1796042317741 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0, duckdb 57.4 MB

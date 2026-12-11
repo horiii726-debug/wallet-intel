@@ -1,0 +1,2 @@
+env names present: ["GRPC_ADDR", "SHRED_GRPC_ADDR", "SHRED_UDP_PORT", "RPCFAST_API_KEY", "RPCFAST_RPC_URL", "SHRED_API_KEY", "GOLDRUSH_API_KEY", "ALCHEMY_RPC_URL"]
+live: first slot None, msgs 0, err Some("server ended stream [_ u b &=LMed@ 4 {@ %B 1 s R: * \" K U :P ) T@L B - a m_J 4 PL yLZ7]"), 0.17s

@@ -1,0 +1,32 @@
+seeded family records from DuckDB/staging: 19437 rows
+creator outcome records for the simulation: 108
+1796040810996 60s msgs 960 (16/s) MB 1.9 decode_err 0 pings 2 slot 475757657 lag_s 42 queue 6 qmax 28 lagrc 0
+1796040871467 121s msgs 1974 (16/s) MB 3.8 decode_err 0 pings 3 slot 475757727 lag_s 87 queue 5 qmax 28 lagrc 0
+1796040931468 181s msgs 3183 (18/s) MB 6.0 decode_err 0 pings 5 slot 475757812 lag_s 129 queue 0 qmax 59 lagrc 1
+1796040991779 241s msgs 4006 (17/s) MB 7.5 decode_err 0 pings 5 slot 475757871 lag_s 176 queue 11 qmax 59 lagrc 1
+1796041051785 301s msgs 4601 (15/s) MB 8.6 decode_err 0 pings 6 slot 475757910 lag_s 228 queue 7 qmax 24 lagrc 2
+1796041112247 362s msgs 5040 (14/s) MB 9.5 decode_err 0 pings 6 slot 475757940 lag_s 282 queue 4 qmax 24 lagrc 2
+1796041173349 423s msgs 5297 (13/s) MB 9.9 decode_err 0 pings 6 slot 475757960 lag_s 338 queue 0 qmax 0 lagrc 3
+1796041266528 516s msgs 5299 (10/s) MB 9.9 decode_err 0 pings 6 slot 475757960 lag_s 431 queue 0 qmax 0 lagrc 3
+1796041328601 578s msgs 5300 (9/s) MB 9.9 decode_err 0 pings 6 slot 475757960 lag_s 493 queue 0 qmax 0 lagrc 3
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 576.1 s, result Some("provider refused 8 connects in a row, stopped: server ended stream [@ 4 g@ %B 1 f * $ IU %5 - 4 = %Q Jj [ H E !P aFI ' U E Y?]")
+- msgs 5287 (13.9/s of source time), bytes 9613485 (0.025 MB/s), txs 4922, duplicates 0, late 0, block metas 365, reconnects 13, pump events 81 (undecoded 0 = 0.000%)
+- rows funder_queue: 386 (87502/day)
+- rows funding_pos_v2: 1 (227/day)
+- rows launches: 32 (7254/day)
+- rows migrations: 1 (227/day)
+- rows ml_scores: 71 (16095/day)
+- rows program_accounts: 884 (200394/day)
+- rows scores: 32 (7254/day)
+- rows trades: 34 (7707/day)
+- rows transfers: 4057 (919682/day)
+- rows transfers_neg_v2: 5 (1133/day)
+- rows transfers_sample: 22 (4987/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 13
+- decode errors (protobuf): 0
+- sink: transfers seen 3689 | dropped by rule [("above_max", 56), ("airdrop_fanout", 11), ("below_min", 3005), ("jito_tip", 1), ("program_flow", 21), ("return_flow", 7)] | creator fundings by verdict [("above_max", 1)] | candidates 588 (242/min, fresh B 151) | scored 130 verdicts [("NEW", 95), ("SKIP", 30), ("WATCH", 2), ("WEAK", 3)] (WATCH 2 SKIP 30) | unknown funders new 386 (159.1/min) | creates 32 linked 0 profiled at birth 20 (own 20 family 0) | hub-cut candidates 0 hubs from ftrace 0 | pos 1 neg 5 | coins live 0 moons 0 | rep addrs 959 (from ftrace 0) | jito tx 1 nonce tx 1439 | held 3689 (max 3689)
+

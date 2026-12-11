@@ -1,0 +1,59 @@
+1795996640445 60s msgs 6380 (106/s) MB 10.5 decode_err 0 pings 6 slot 475551386 lag_s 3
+1795996700458 120s msgs 13586 (113/s) MB 22.0 decode_err 0 pings 12 slot 475551666 lag_s 3
+1795996760495 180s msgs 19278 (107/s) MB 31.6 decode_err 0 pings 18 slot 475551951 lag_s 3
+1795996820532 240s msgs 26935 (112/s) MB 43.7 decode_err 0 pings 24 slot 475552240 lag_s 2
+1795996880543 300s msgs 33650 (112/s) MB 55.8 decode_err 0 pings 30 slot 475552517 lag_s 2
+1795996940585 360s msgs 40409 (112/s) MB 67.2 decode_err 0 pings 36 slot 475552786 lag_s 4
+1795997000682 420s msgs 47211 (112/s) MB 77.9 decode_err 0 pings 41 slot 475553040 lag_s 10
+1795997060759 480s msgs 55291 (115/s) MB 89.4 decode_err 0 pings 47 slot 475553289 lag_s 16
+1795997121222 541s msgs 64577 (119/s) MB 102.9 decode_err 0 pings 53 slot 475553566 lag_s 19
+1795997181223 601s msgs 70522 (117/s) MB 111.3 decode_err 0 pings 57 slot 475553747 lag_s 40
+1795997241337 661s msgs 79920 (121/s) MB 127.0 decode_err 0 pings 65 slot 475554153 lag_s 13
+1795997301430 721s msgs 88860 (123/s) MB 140.2 decode_err 0 pings 72 slot 475554478 lag_s 4
+1795997361709 781s msgs 95717 (123/s) MB 151.8 decode_err 0 pings 78 slot 475554772 lag_s 3
+1795997421748 841s msgs 104924 (125/s) MB 164.5 decode_err 0 pings 84 slot 475555049 lag_s 4
+1795997482761 902s msgs 113843 (126/s) MB 177.6 decode_err 0 pings 90 slot 475555335 lag_s 2
+1795997542877 962s msgs 121287 (126/s) MB 189.4 decode_err 0 pings 96 slot 475555616 lag_s 2
+1795997602956 1023s msgs 128004 (125/s) MB 200.1 decode_err 0 pings 103 slot 475555898 lag_s 2
+1795997663006 1083s msgs 136765 (126/s) MB 212.9 decode_err 0 pings 108 slot 475556178 lag_s 3
+1795997723317 1143s msgs 144135 (126/s) MB 224.0 decode_err 0 pings 114 slot 475556455 lag_s 3
+1795997783370 1203s msgs 151116 (126/s) MB 234.8 decode_err 0 pings 120 slot 475556719 lag_s 6
+1795997843617 1263s msgs 159173 (126/s) MB 247.6 decode_err 0 pings 126 slot 475557013 lag_s 3
+1795997903862 1323s msgs 165239 (125/s) MB 258.1 decode_err 0 pings 132 slot 475557290 lag_s 3
+1795997963937 1384s msgs 173249 (125/s) MB 270.0 decode_err 0 pings 138 slot 475557565 lag_s 4
+1795998023941 1444s msgs 180933 (125/s) MB 281.9 decode_err 0 pings 144 slot 475557840 lag_s 6
+1795998083976 1504s msgs 188491 (125/s) MB 293.2 decode_err 0 pings 150 slot 475558124 lag_s 5
+1795998144052 1564s msgs 196063 (125/s) MB 305.0 decode_err 0 pings 156 slot 475558412 lag_s 4
+1795998204056 1624s msgs 204761 (126/s) MB 318.2 decode_err 0 pings 162 slot 475558660 lag_s 10
+1795998264153 1684s msgs 214776 (128/s) MB 333.2 decode_err 0 pings 169 slot 475558985 lag_s 2
+1795998324267 1744s msgs 220366 (126/s) MB 342.5 decode_err 0 pings 174 slot 475559255 lag_s 4
+1795998384343 1804s msgs 227047 (126/s) MB 353.6 decode_err 0 pings 181 slot 475559545 lag_s 2
+1795998444348 1864s msgs 233672 (125/s) MB 364.6 decode_err 0 pings 187 slot 475559822 lag_s 2
+1795998504466 1924s msgs 241502 (126/s) MB 376.6 decode_err 0 pings 193 slot 475560109 lag_s 2
+1795998564474 1984s msgs 250465 (126/s) MB 389.1 decode_err 0 pings 198 slot 475560372 lag_s 5
+1795998624636 2044s msgs 257546 (126/s) MB 400.3 decode_err 0 pings 205 slot 475560666 lag_s 2
+1795998684756 2104s msgs 266183 (126/s) MB 412.9 decode_err 0 pings 211 slot 475560946 lag_s 1
+1795998744960 2165s msgs 273599 (126/s) MB 424.2 decode_err 0 pings 217 slot 475561223 lag_s 1
+1795998805005 2225s msgs 279694 (126/s) MB 434.5 decode_err 0 pings 223 slot 475561501 lag_s 3
+1795998865015 2285s msgs 288696 (126/s) MB 447.4 decode_err 0 pings 229 slot 475561785 lag_s 2
+1795998925039 2345s msgs 295177 (126/s) MB 457.7 decode_err 0 pings 234 slot 475562034 lag_s 9
+1795998985173 2405s msgs 301671 (125/s) MB 468.9 decode_err 0 pings 240 slot 475562332 lag_s 5
+1795999045230 2465s msgs 308317 (125/s) MB 480.2 decode_err 0 pings 247 slot 475562620 lag_s 3
+1795999124941 2545s msgs 313633 (123/s) MB 488.8 decode_err 0 pings 252 slot 475562845 lag_s 32
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 2546.9 s, result None
+- msgs 313995 (123.4/s of source time), bytes 473044079 (0.186 MB/s), txs 302266, duplicates 0, late 0, block metas 11729, reconnects 2, pump events 2546 (undecoded 0 = 0.000%)
+- rows funding_pos: 626 (21255/day)
+- rows launches: 1055 (35821/day)
+- rows migrations: 8 (272/day)
+- rows program_accounts: 31118 (1056571/day)
+- rows trades: 1162 (39454/day)
+- rows transfers: 314342 (10673068/day)
+- rows transfers_neg: 3010 (102201/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 2
+- decode errors (protobuf): 0
+- sink: transfers seen 298614 held_max 239923 dropped(after window) 71638 | creates 1055 linked 375 | funding_pos rows 626 transfers_neg rows 3010
+

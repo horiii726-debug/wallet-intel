@@ -1,0 +1,73 @@
+168s processed 100, verified fresh 10, calls 418, verdicts {"None": 10}
+290s processed 160, verified fresh 15, calls 716, verdicts {"None": 15}
+478s processed 210, verified fresh 26, calls 1174, verdicts {"None": 24}
+553s processed 230, verified fresh 30, calls 1352, verdicts {"None": 28}
+865s processed 420, verified fresh 51, calls 2260, verdicts {"None": 48}
+878s processed 440, verified fresh 55, calls 2300, verdicts {"None": 51}
+886s processed 460, verified fresh 58, calls 2329, verdicts {"None": 54}
+1348s processed 700, verified fresh 91, calls 3473, verdicts {"None": 82}
+1398s processed 720, verified fresh 96, calls 3631, verdicts {"None": 86}
+1587s processed 820, verified fresh 110, calls 4088, verdicts {"None": 97}
+1649s processed 880, verified fresh 115, calls 4252, verdicts {"None": 101}
+1676s processed 910, verified fresh 118, calls 4336, verdicts {"None": 104}
+1810s processed 1030, verified fresh 136, calls 4686, verdicts {"None": 117}
+1855s processed 1070, verified fresh 141, calls 4816, verdicts {"None": 122}
+1974s processed 1130, verified fresh 152, calls 5083, verdicts {"None": 130}
+2431s processed 1340, verified fresh 186, calls 6254, verdicts {"None": 159}
+2496s processed 1350, verified fresh 188, calls 6403, verdicts {"None": 161}
+2621s processed 1440, verified fresh 198, calls 6724, verdicts {"None": 169}
+2671s processed 1480, verified fresh 208, calls 6857, verdicts {"None": 175}
+2719s processed 1510, verified fresh 213, calls 6983, verdicts {"None": 178}
+3019s processed 1670, verified fresh 242, calls 7772, verdicts {"None": 200}
+3388s processed 1840, verified fresh 267, calls 8645, verdicts {"None": 220}
+3456s processed 1900, verified fresh 273, calls 8819, verdicts {"None": 225}
+3512s processed 1930, verified fresh 278, calls 8950, verdicts {"None": 229}
+# 06 step 3 — F0→F1→F2 on REAL triggers (captured Yellowstone S2 transfers) + Alchemy Solana RPC
+
+Run 60.0 min (budget 60 min). RPC = public mainnet endpoint (no credits; calls counted). Caps for public RPC (06 defaults in brackets): max_tx 60 [1000], max_recipients 12 [50], recipient scan 8 txs. min_fund 0.05 SOL, min_creators 2, relay window 10 min, ≤ 2 hops up.
+
+## Funnel
+
+| stage | count |
+|---|---|
+| captured SOL transfers (triggers) | 33579 |
+| DROP not material (< 0.05 SOL) | 29454 |
+| DROP A = B | 0 |
+| DROP A is infra (program account or > 50 recipients in window) | 251 |
+| DROP B already seen earlier in the capture | 1465 |
+| candidates after free filters | 2409 |
+| processed within budget (seeded random order) | 1961 |
+| DROP B not fresh (pre-balance ≠ 0, checked on the funding tx) | 1676 |
+| verified first fundings | 285 |
+| F1 cache hits / misses | 52 / 233 |
+| F2 verdict None | 233 |
+| F2 verdict Weak | 0 |
+| F2 verdict Infra | 0 |
+| F2 verdict CreatorFunder | 0 |
+
+## Cost and speed
+
+- RPC calls 9132 (errors/retries 40); per quick check p50/p95 = 15 / 78 calls; NONE checks p50 15 calls.
+- Quick-check time p50 / p95 = 5.6 / 35.6 s (public RPC, ~110 ms pacing per call).
+
+Golden fixtures saved from real txs: first funding true, create by a funded wallet false.
+
+
+# 06 step 4 — F3 deep analysis of CREATOR_FUNDER funders (REAL)
+
+0 CREATOR_FUNDER funders.
+
+| funder | via relay | first-funded seen | creators | conversion | dev first sell after CREATE (s) | money back to funder | upstream of funder | verdict |
+|---|---|---|---|---|---|---|---|---|
+
+# 06 step 5 — §7 evaluation on REAL data (label: B creates within 1 h after the funding)
+
+| group | n checked | created within 1 h | lead p10 / p50 (s) |
+|---|---|---|---|
+| B of CREATOR_FUNDER funders | 0 | 0/0 = 0.000 [0.000, 1.000] | n/a / n/a |
+| B of WEAK funders | 0 | 0/0 = 0.000 [0.000, 1.000] | n/a / n/a |
+| B of NONE funders (skip-miss check) | 30 | 0/30 = 0.000 [0.000, 0.114] | n/a / n/a |
+| all verified fresh B (base rate) | 30 | 0/30 = 0.000 [0.000, 0.114] | n/a / n/a |
+
+Total RPC calls 9376 (step 3: 9132). Groups are sampled (≤ 30, seeded) to bound calls; < 30 events = too few (04 §0.5).
+

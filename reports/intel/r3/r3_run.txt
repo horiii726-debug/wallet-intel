@@ -1,0 +1,127 @@
+## mlrise
+mlrise: mature labelled coins 215 (open / not mature: 376 censored, left out at every threshold, K20) -> 106 fundings (first create) -> 105 funding episodes (EP1: same recipient, consecutive transfers <= 600 s apart)
+mature labelled coins 215 (open / not mature: 376 censored, left out at every threshold, K20) -> 106 fundings (first create) -> 105 funding episodes (EP1: same recipient, consecutive transfers <= 600 s apart)
+data: 105 funding episodes, one example each (7 rose = base rate 6.7 %), 102 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.481 (min 0.319, max 0.665); top-20 % precision 7.4 % (CI 1.8-26.2 %, per shuffle n 21) vs base 6.7 %
+(b) time split (train oldest 70 %, test newest 32 coins, 2 rose): AUC 0.633; top-20 % precision 0/7; l2 0.1
+(c) label-shuffle control: AUC 0.395 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 1.00x, max 2.0x, >= 2x 0/21; rest -> median 1.00x, >= 2x 7/84
+verdict: TOO FEW positives (< 30): no accuracy claim
+data: 105 funding episodes, one example each (2 rose = base rate 1.9 %), 102 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.155 (min 0.092, max 0.558); top-20 % precision 0.0 % (CI 0.0-15.5 %, per shuffle n 21) vs base 1.9 %
+(b) time split (train oldest 70 %, test newest 32 coins, 1 rose): AUC 0.194; top-20 % precision 0/7; l2 0.01
+(c) label-shuffle control: AUC 0.655 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 1.05x, max 2.9x, >= 3x 0/21; rest -> median 1.00x, >= 3x 2/84
+verdict: TOO FEW positives (< 30): no accuracy claim
+data: 105 funding episodes, one example each (1 rose = base rate 1.0 %), 102 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.567 (min 0.442, max 0.606); top-20 % precision 0.0 % (CI 0.0-15.5 %, per shuffle n 21) vs base 1.0 %
+(b) time split (train oldest 70 %, test newest 32 coins, 0 rose): AUC NaN; top-20 % precision 0/7; l2 0.01
+(c) label-shuffle control: AUC 0.577 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 1.03x, max 2.9x, >= 5x 0/21; rest -> median 1.00x, >= 5x 1/84
+verdict: TOO FEW positives (< 30): no accuracy claim
+data: 105 funding episodes, one example each (1 rose = base rate 1.0 %), 102 creators; features = creator's last clean funding (27)
+(a) grouped 5-fold by creator x 20 shuffles (never-seen creators): AUC median 0.567 (min 0.442, max 0.606); top-20 % precision 0.0 % (CI 0.0-15.5 %, per shuffle n 21) vs base 1.0 %
+(b) time split (train oldest 70 %, test newest 32 coins, 0 rose): AUC NaN; top-20 % precision 0/7; l2 0.01
+(c) label-shuffle control: AUC 0.577 (must be ~0.5)
+(d) never-seen creators: top 20 % by score -> median liquid peak 1.03x, max 2.9x, >= 10x 0/21; rest -> median 1.00x, >= 10x 1/84
+verdict: TOO FEW positives (< 30): no accuracy claim
+## predeval
+# Live prediction check (A precision, B lead time, C generalization) — run at 1796045084939
+K28 rules: only scores BEFORE the recipient's create; lead time from the FIRST score >= tau; created = within horizon H after that score; recipients whose H has not closed are censored (left out). 7347 scored recipients.
+## Horizon H = 1 h
+base rate (all scored recipients with a closed horizon, sampling-weighted): 0.29 % of 6923 recipients
+### A. Did the predicted wallets create a coin within H?
+| p_create >= | recipients (closed H) | created | precision [95 % CI] | lift |
+|---|---|---|---|---|
+| 0.05 | 1353 | 41 | 3.0 % [2.2-4.1 %] | 10.3x |
+| 0.1 | 497 | 27 | 5.4 % [3.8-7.8 %] (too few: < 30 created) | 18.5x |
+| 0.3 | 39 | 6 | 15.4 % [7.2-29.7 %] (too few: < 30 created) | 52.5x |
+| 0.5 | 18 | 3 | 16.7 % [5.8-39.2 %] (too few: < 30 created) | 56.8x |
+| 0.7 | 10 | 3 | 30.0 % [10.8-60.3 %] (too few: < 30 created) | 102.3x |
+### B. Lead time (create - first score >= tau)
+| p_create >= | creators | median | p10 | p90 | >= 3 s before |
+|---|---|---|---|---|---|
+| 0.05 | 41 | 227 s | 17 s | 1081 s | 41 |
+| 0.1 | 27 | 192 s | 35 s | 958 s | 27 |
+| 0.3 | 6 | 580 s | 17 s | 2183 s | 6 |
+| 0.5 | 3 | 1228 s | 580 s | 2183 s | 3 |
+| 0.7 | 3 | 1228 s | 580 s | 2183 s | 3 |
+### C. Later half, funders never seen in the earlier half
+| p_create >= | recipients | created | precision [95 % CI] |
+|---|---|---|---|
+| 0.1 | 93 | 5 | 5.4 % [2.3-12.0 %] (too few) |
+| 0.3 | 4 | 2 | 50.0 % [15.0-85.0 %] (too few) |
+| 0.5 | 2 | 1 | 50.0 % [9.5-90.5 %] (too few) |
+## Horizon H = 24 h
+base rate (all scored recipients with a closed horizon, sampling-weighted): 100.00 % of 52 recipients
+### A. Did the predicted wallets create a coin within H?
+| p_create >= | recipients (closed H) | created | precision [95 % CI] | lift |
+|---|---|---|---|---|
+| 0.05 | 42 | 42 | 100.0 % [91.6-100.0 %] | 1.0x |
+| 0.1 | 28 | 28 | 100.0 % [87.9-100.0 %] (too few: < 30 created) | 1.0x |
+| 0.3 | 7 | 7 | 100.0 % [64.6-100.0 %] (too few: < 30 created) | 1.0x |
+| 0.5 | 3 | 3 | 100.0 % [43.9-100.0 %] (too few: < 30 created) | 1.0x |
+| 0.7 | 3 | 3 | 100.0 % [43.9-100.0 %] (too few: < 30 created) | 1.0x |
+### B. Lead time (create - first score >= tau)
+| p_create >= | creators | median | p10 | p90 | >= 3 s before |
+|---|---|---|---|---|---|
+| 0.05 | 42 | 242 s | 17 s | 1228 s | 42 |
+| 0.1 | 28 | 227 s | 35 s | 1081 s | 28 |
+| 0.3 | 7 | 580 s | 17 s | 2183 s | 7 |
+| 0.5 | 3 | 1228 s | 580 s | 2183 s | 3 |
+| 0.7 | 3 | 1228 s | 580 s | 2183 s | 3 |
+### C. Later half, funders never seen in the earlier half
+| p_create >= | recipients | created | precision [95 % CI] |
+|---|---|---|---|
+| 0.1 | 6 | 6 | 100.0 % [61.0-100.0 %] (too few) |
+| 0.3 | 3 | 3 | 100.0 % [43.9-100.0 %] (too few) |
+| 0.5 | 1 | 1 | 100.0 % [20.7-100.0 %] (too few) |
+## Horizon H = 72 h (owner horizon)
+base rate (all scored recipients with a closed horizon, sampling-weighted): 100.00 % of 52 recipients
+### A. Did the predicted wallets create a coin within H?
+| p_create >= | recipients (closed H) | created | precision [95 % CI] | lift |
+|---|---|---|---|---|
+| 0.05 | 42 | 42 | 100.0 % [91.6-100.0 %] | 1.0x |
+| 0.1 | 28 | 28 | 100.0 % [87.9-100.0 %] (too few: < 30 created) | 1.0x |
+| 0.3 | 7 | 7 | 100.0 % [64.6-100.0 %] (too few: < 30 created) | 1.0x |
+| 0.5 | 3 | 3 | 100.0 % [43.9-100.0 %] (too few: < 30 created) | 1.0x |
+| 0.7 | 3 | 3 | 100.0 % [43.9-100.0 %] (too few: < 30 created) | 1.0x |
+### B. Lead time (create - first score >= tau)
+| p_create >= | creators | median | p10 | p90 | >= 3 s before |
+|---|---|---|---|---|---|
+| 0.05 | 42 | 242 s | 17 s | 1228 s | 42 |
+| 0.1 | 28 | 227 s | 35 s | 1081 s | 28 |
+| 0.3 | 7 | 580 s | 17 s | 2183 s | 7 |
+| 0.5 | 3 | 1228 s | 580 s | 2183 s | 3 |
+| 0.7 | 3 | 1228 s | 580 s | 2183 s | 3 |
+### C. Later half, funders never seen in the earlier half
+| p_create >= | recipients | created | precision [95 % CI] |
+|---|---|---|---|
+| 0.1 | 6 | 6 | 100.0 % [61.0-100.0 %] (too few) |
+| 0.3 | 3 | 3 | 100.0 % [43.9-100.0 %] (too few) |
+| 0.5 | 1 | 1 | 100.0 % [20.7-100.0 %] (too few) |
+## simbt
+simbt: 1070 coins, simulated 870, without p (no keep funding row) 46, without stored trades 154; model data/intel/models/p_create_1796018253.txt (in-sample = created before 1796018253)
+# Sim-vs-live decision parity (K25)
+
+Same coins: decision of the live simulation (sim_trades) vs the backtest (intel::sim::decide in both).
+
+coins in both: 51; same decision 51; different 0
+
+| coin | live | backtest |
+|---|---|---|
+
+
+## simreport bt
+# Paper-trading simulation (BACKTEST out-of-sample (coins created AFTER the model was trained)) — 613 closed coins
+| BUY | 24 | 20 | 6/20 = 30.0 % [CI 14.5-51.9 %] (TOO FEW, no claim) | -31.3 % | -6.26 | 0.40 | {"quiet": 8, "rug": 16} | {"DEV_SOLD": 5, "DRAINED": 2, "NO_ENTRY": 4, "SL": 6, "TIME": 3, "TP": 4} |
+| LOW_P | 566 | 478 | 69/478 = 14.4 % [CI 11.6-17.9 %] | -52.8 % | -252.36 | 0.12 | {"down": 1, "flat": 10, "moonshot/up": 9, "quiet": 118, "rug": 428} | {"DEV_SOLD": 182, "DRAINED": 77, "NO_ENTRY": 88, "SL": 140, "TIME": 46, "TP": 33} |
+| SKIP_BAD | 22 | 21 | 4/21 = 19.0 % [CI 7.7-40.0 %] (TOO FEW, no claim) | -43.8 % | -9.20 | 0.10 | {"quiet": 2, "rug": 20} | {"CREATOR_EARLY": 16, "DEV_SOLD": 1, "NO_ENTRY": 1, "SL": 3, "TIME": 1} |
+| SKIP_FAST | 1 | 1 | 0/1 = 0.0 % [CI 0.0-79.3 %] (TOO FEW, no claim) | -10.6 % | -0.11 | 0.00 | {"quiet": 1} | {"CREATOR_EARLY": 1} |
+trades 20, final equity $83.74 (-16.3 %), max drawdown 19.0 % - TOO FEW trades (< 30): no claim
+# Paper-trading simulation (BACKTEST all stored coins (includes coins the model was trained on = optimistic)) — 870 closed coins
+| BUY | 66 | 32 | 12/32 = 37.5 % [CI 22.9-54.7 %] | -19.0 % | -6.07 | 0.61 | {"quiet": 38, "rug": 28} | {"DEV_SOLD": 9, "DRAINED": 2, "NO_ENTRY": 34, "SL": 8, "TIME": 3, "TP": 10} |
+| LOW_P | 776 | 651 | 104/651 = 16.0 % [CI 13.4-19.0 %] | -50.7 % | -330.16 | 0.16 | {"down": 1, "flat": 11, "moonshot/up": 14, "quiet": 168, "rug": 582} | {"CREATOR_EARLY": 1, "DEV_SOLD": 243, "DRAINED": 106, "NO_ENTRY": 125, "SL": 169, "TIME": 72, "TP": 60} |
+| SKIP_BAD | 25 | 24 | 6/24 = 25.0 % [CI 12.0-44.9 %] (TOO FEW, no claim) | -36.4 % | -8.74 | 0.18 | {"quiet": 2, "rug": 23} | {"CREATOR_EARLY": 19, "DEV_SOLD": 1, "NO_ENTRY": 1, "SL": 3, "TIME": 1} |
+| SKIP_FAST | 3 | 3 | 0/3 = 0.0 % [CI 0.0-56.1 %] (TOO FEW, no claim) | -7.8 % | -0.23 | 0.00 | {"quiet": 1, "rug": 2} | {"CREATOR_EARLY": 2, "DEV_SOLD": 1} |
+trades 32, final equity $86.47 (-13.5 %), max drawdown 13.5 %

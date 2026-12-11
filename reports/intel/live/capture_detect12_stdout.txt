@@ -1,0 +1,51 @@
+seeded family records from DuckDB/staging: 741 rows
+1796006625253 60s msgs 6636 (111/s) MB 11.5 decode_err 0 pings 6 slot 475598059 lag_s 2
+1796006685262 120s msgs 13386 (112/s) MB 22.0 decode_err 0 pings 12 slot 475598336 lag_s 2
+1796006745344 180s msgs 21771 (121/s) MB 35.0 decode_err 0 pings 18 slot 475598618 lag_s 2
+1796006805349 240s msgs 28327 (118/s) MB 46.2 decode_err 0 pings 24 slot 475598894 lag_s 2
+1796006865467 300s msgs 33986 (113/s) MB 59.2 decode_err 0 pings 30 slot 475599176 lag_s 2
+1796006925552 360s msgs 40853 (113/s) MB 71.4 decode_err 0 pings 36 slot 475599458 lag_s 2
+1796006985613 420s msgs 50308 (120/s) MB 86.8 decode_err 0 pings 42 slot 475599739 lag_s 2
+1796007045733 480s msgs 58084 (121/s) MB 103.8 decode_err 0 pings 48 slot 475600021 lag_s 1
+1796007105883 541s msgs 65533 (121/s) MB 118.6 decode_err 0 pings 54 slot 475600304 lag_s 1
+1796007165958 601s msgs 75756 (126/s) MB 13.5 decode_err 0 pings 58 slot 475600578 lag_s 1
+1796007225960 661s msgs 83548 (126/s) MB 38.0 decode_err 0 pings 63 slot 475600862 lag_s 2
+1796007286041 721s msgs 92316 (128/s) MB 57.5 decode_err 0 pings 70 slot 475601147 lag_s 2
+1796007346049 781s msgs 97523 (125/s) MB 69.6 decode_err 0 pings 74 slot 475601361 lag_s 17
+1796007406235 841s msgs 102209 (122/s) MB 80.7 decode_err 0 pings 78 slot 475601548 lag_s 37
+1796007466284 901s msgs 106822 (119/s) MB 88.4 decode_err 0 pings 82 slot 475601731 lag_s 58
+1796007526351 961s msgs 121222 (126/s) MB 124.8 decode_err 0 pings 94 slot 475602281 lag_s 2
+1796007586403 1021s msgs 128001 (125/s) MB 141.5 decode_err 0 pings 99 slot 475602551 lag_s 4
+1796007646525 1081s msgs 136086 (126/s) MB 155.1 decode_err 0 pings 106 slot 475602846 lag_s 2
+1796007706607 1141s msgs 142950 (125/s) MB 170.2 decode_err 0 pings 111 slot 475603127 lag_s 3
+1796007766938 1202s msgs 150473 (125/s) MB 189.2 decode_err 0 pings 118 slot 475603412 lag_s 2
+1796007826955 1262s msgs 158066 (125/s) MB 207.7 decode_err 0 pings 123 slot 475603684 lag_s 3
+1796007887019 1322s msgs 166002 (126/s) MB 234.8 decode_err 0 pings 130 slot 475603979 lag_s 2
+1796007947101 1382s msgs 172847 (125/s) MB 248.9 decode_err 0 pings 136 slot 475604258 lag_s 2
+1796008007151 1442s msgs 178901 (124/s) MB 261.8 decode_err 0 pings 142 slot 475604542 lag_s 2
+1796008088269 1523s msgs 184340 (121/s) MB 273.2 decode_err 0 pings 147 slot 475604781 lag_s 32
+1796008148583 1583s msgs 194541 (123/s) MB 22.3 decode_err 0 pings 153 slot 475605192 lag_s 2
+1796008208757 1644s msgs 203901 (124/s) MB 39.1 decode_err 0 pings 159 slot 475605469 lag_s 1
+1796008268852 1704s msgs 210790 (124/s) MB 52.4 decode_err 0 pings 165 slot 475605742 lag_s 2
+1796008328889 1764s msgs 217359 (123/s) MB 69.8 decode_err 0 pings 171 slot 475606021 lag_s 2
+1796008393304 1828s msgs 221297 (121/s) MB 79.6 decode_err 0 pings 175 slot 475606183 lag_s 33
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 1835.7 s, result None
+- msgs 223149 (121.7/s of source time), bytes 403561193 (0.220 MB/s), txs 214621, duplicates 72, late 0, block metas 8456, reconnects 7, pump events 9652 (undecoded 0 = 0.000%)
+- rows coin_outcome: 13 (613/day)
+- rows family_links: 111 (5232/day)
+- rows funder_queue: 3107 (146440/day)
+- rows funding_pos_v2: 525 (24744/day)
+- rows launches: 788 (37140/day)
+- rows migrations: 4 (189/day)
+- rows program_accounts: 141143 (6652390/day)
+- rows trades: 8013 (377671/day)
+- rows transfers: 214678 (10118261/day)
+- rows transfers_neg_v2: 146 (6881/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 7
+- decode errors (protobuf): 0
+- sink: transfers seen 186847 | dropped by rule [("above_max", 841), ("active_recipient", 1066), ("airdrop_fanout", 216), ("below_min", 97569), ("busy_recipient", 2641), ("busy_sender", 2015), ("infra_split_fresh", 10), ("jito_tip", 68111), ("program_flow", 563), ("return_flow", 215)] | creator fundings by verdict [("above_max", 5), ("active_recipient", 71), ("below_min", 319), ("busy_sender", 4), ("keep", 113), ("return_flow", 13)] | candidates 13600 (241/min, fresh B 6333) | scored 2017 verdicts [("NEW", 2017)] (WATCH 0 SKIP 0) | unknown funders new 7272 (128.9/min) | creates 788 linked 111 | pos 525 neg 146 | coins live 111 moons 13 | rep addrs 725 (from ftrace 226) | jito tx 68455 nonce tx 37401 | held 186847 (max 186847)
+

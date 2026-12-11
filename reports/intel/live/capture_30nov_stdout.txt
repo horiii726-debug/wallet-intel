@@ -1,0 +1,23 @@
+60s msgs 8700 (145/s) MB 45.2 decode_err 0 pings 1
+120s msgs 17383 (145/s) MB 95.1 decode_err 0 pings 2
+180s msgs 26202 (146/s) MB 143.9 decode_err 0 pings 3
+240s msgs 35413 (147/s) MB 193.5 decode_err 0 pings 3
+300s msgs 44553 (148/s) MB 243.0 decode_err 0 pings 4
+360s msgs 53691 (149/s) MB 292.6 decode_err 0 pings 5
+420s msgs 62790 (149/s) MB 341.0 decode_err 0 pings 6
+480s msgs 71736 (149/s) MB 388.7 decode_err 0 pings 6
+540s msgs 80421 (149/s) MB 434.8 decode_err 0 pings 7
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 600.1 s, result None
+- msgs 89228 (148.9/s of source time), bytes 334818592 (0.559 MB/s), txs 88900, duplicates 0, late 0, block metas 328, reconnects 0, pump events 19373 (undecoded 0 = 0.000%)
+- rows launches: 24 (3460/day)
+- rows migrations: 1 (144/day)
+- rows program_accounts: 335389 (48345893/day)
+- rows trades: 18339 (2643543/day)
+- rows transfers: 58943 (8496558/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 0
+- decode errors (protobuf): 0
+

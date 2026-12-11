@@ -1,0 +1,6 @@
+TOO FEW data to train: 957 positives, 0 FINAL negatives (need >= 50 / 150; a negative is final only after its 72 h label horizon) - CURRENT model kept
+TOO FEW data to train: 1137 positives, 0 FINAL negatives (need >= 50 / 150; a negative is final only after its 72 h label horizon) - CURRENT model kept
+TOO FEW data to train: 1249 positives, 0 FINAL negatives (need >= 50 / 150; a negative is final only after its 72 h label horizon) - CURRENT model kept
+TOO FEW data to train: 1497 positives, 0 FINAL negatives (need >= 50 / 150; a negative is final only after its 72 h label horizon) - CURRENT model kept
+TOO FEW data to train: 1571 positives, 0 FINAL negatives (need >= 50 / 150; a negative is final only after its 72 h label horizon) - CURRENT model kept
+TOO FEW data to train: 1583 positives, 0 FINAL negatives (need >= 50 / 150; a negative is final only after its 72 h label horizon) - CURRENT model kept

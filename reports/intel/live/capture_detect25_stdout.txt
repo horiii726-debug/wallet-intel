@@ -1,0 +1,29 @@
+seeded family records from DuckDB/staging: 19431 rows
+creator outcome records for the simulation: 108
+1796040215334 60s msgs 832 (14/s) MB 1.6 decode_err 0 pings 2 slot 475754827 lag_s 50 queue 6 qmax 18 lagrc 0
+1796040275360 121s msgs 1662 (14/s) MB 2.9 decode_err 0 pings 3 slot 475754871 lag_s 100 queue 5 qmax 30 lagrc 0
+1796040335661 181s msgs 2381 (13/s) MB 4.0 decode_err 0 pings 4 slot 475754897 lag_s 155 queue 13 qmax 25 lagrc 1
+1796040395887 241s msgs 2984 (12/s) MB 4.8 decode_err 0 pings 4 slot 475754925 lag_s 209 queue 10 qmax 28 lagrc 1
+1796040474705 320s msgs 3055 (10/s) MB 4.9 decode_err 0 pings 4 slot 475754928 lag_s 288 queue 0 qmax 0 lagrc 2
+1796040539315 384s msgs 3056 (8/s) MB 4.9 decode_err 0 pings 4 slot 475754928 lag_s 353 queue 0 qmax 0 lagrc 2
+1796040600004 445s msgs 3057 (7/s) MB 4.9 decode_err 0 pings 4 slot 475754928 lag_s 414 queue 0 qmax 0 lagrc 2
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 444.2 s, result Some("provider refused 8 connects in a row, stopped: server ended stream [@ 4 @ %B 1 B T@ O D !Q Q } j T@ hJ : qQ [u l_]")
+- msgs 3047 (12.1/s of source time), bytes 4674163 (0.019 MB/s), txs 2889, duplicates 0, late 0, block metas 158, reconnects 10, pump events 17 (undecoded 0 = 0.000%)
+- rows funder_queue: 303 (104207/day)
+- rows launches: 6 (2064/day)
+- rows migrations: 0 (0/day)
+- rows ml_scores: 37 (12725/day)
+- rows program_accounts: 157 (53995/day)
+- rows scores: 17 (5847/day)
+- rows trades: 5 (1720/day)
+- rows transfers: 3829 (1316866/day)
+- rows transfers_neg_v2: 9 (3095/day)
+- rows transfers_sample: 22 (7566/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 10
+- decode errors (protobuf): 0
+- sink: transfers seen 3718 | dropped by rule [("above_max", 30), ("airdrop_fanout", 1), ("below_min", 3161), ("program_flow", 9), ("return_flow", 1)] | creator fundings by verdict [] | candidates 516 (493/min, fresh B 354) | scored 50 verdicts [("NEW", 31), ("SKIP", 15), ("WATCH", 2), ("WEAK", 2)] (WATCH 2 SKIP 15) | unknown funders new 303 (289.5/min) | creates 6 linked 0 profiled at birth 3 (own 3 family 0) | hub-cut candidates 98 hubs from ftrace 0 | pos 0 neg 9 | coins live 0 moons 0 | rep addrs 959 (from ftrace 0) | jito tx 0 nonce tx 610 | held 3718 (max 3718)
+

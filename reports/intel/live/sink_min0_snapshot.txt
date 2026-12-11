@@ -1,0 +1,4 @@
+ dropped by rule [("above_max", 482), ("active_recipient", 857), ("airdrop_fanout", 4271), ("busy_recipient", 8261), ("busy_sender", 14600), ("infra_split_fresh", 12), ("jito_tip", 17), ("program_flow", 6501), ("return_flow", 566)] 
+ creator fundings by verdict [("above_max", 11), ("active_recipient", 25), ("airdrop_fanout", 1), ("busy_sender", 16), ("keep", 75), ("program_flow", 38)] 
+ candidates 27639 (1526/min, fresh B 12623) 
+ hub-cut candidates 3264 hubs from ftrace 139 

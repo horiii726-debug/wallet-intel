@@ -1,0 +1,54 @@
+funder done (1 calls in this thread)
+funder done (1 calls in this thread)
+funder done (1 calls in this thread)
+funder done (1 calls in this thread)
+funder done (2 calls in this thread)
+funder done (4 calls in this thread)
+funder done (6 calls in this thread)
+funder done (5 calls in this thread)
+funder done (9 calls in this thread)
+funder done (6 calls in this thread)
+funder done (8 calls in this thread)
+funder done (6 calls in this thread)
+funder done (10 calls in this thread)
+funder done (13 calls in this thread)
+funder done (11 calls in this thread)
+funder done (16 calls in this thread)
+funder done (15 calls in this thread)
+funder done (16 calls in this thread)
+funder done (17 calls in this thread)
+funder done (21 calls in this thread)
+funder done (20 calls in this thread)
+funder done (22 calls in this thread)
+funder done (27 calls in this thread)
+funder done (28 calls in this thread)
+funder done (29 calls in this thread)
+funder done (30 calls in this thread)
+funder done (58 calls in this thread)
+funder done (59 calls in this thread)
+funder done (60 calls in this thread)
+funder done (66 calls in this thread)
+funder done (57 calls in this thread)
+funder done (58 calls in this thread)
+funder done (92 calls in this thread)
+funder done (100 calls in this thread)
+funder done (101 calls in this thread)
+funder done (84 calls in this thread)
+funder done (85 calls in this thread)
+funder done (86 calls in this thread)
+funder done (136 calls in this thread)
+funder done (137 calls in this thread)
+# PAST-data labels (REAL): first-fundings ≥ 48 h old by sampled funders → CREATE within 24 h / 48 h?
+
+Funders sampled 40 (seeded, from the 06 step-3 funders), first-fundings checked 9 (≤ 4 per funder, ≥ 0.05 SOL, funding older than slot 474368773), 117 s.
+
+| horizon | funded wallets that created a Pump.fun coin |
+|---|---|
+| 24 h | 0/9 = 0.000 [0.000, 0.299] |
+| 48 h | 0/9 = 0.000 [0.000, 0.299] |
+
+Funders with ≥ 1 such creator: 0. Funding → CREATE lag (h): [].
+
+Limits: recipient scan = its oldest 10 txs after the funding; funders' newest 200 signatures, 25 older txs.
+
+

@@ -1,0 +1,47 @@
+seeded family records from DuckDB/staging: 686 rows
+1796004873948 60s msgs 6461 (107/s) MB 10.4 decode_err 0 pings 6 slot 475589878 lag_s 2
+1796004933972 120s msgs 12861 (107/s) MB 20.5 decode_err 0 pings 11 slot 475590116 lag_s 11
+1796004993981 180s msgs 21747 (121/s) MB 33.3 decode_err 0 pings 17 slot 475590389 lag_s 13
+1796005054539 241s msgs 27844 (116/s) MB 43.2 decode_err 0 pings 22 slot 475590604 lag_s 28
+1796005114676 301s msgs 36810 (122/s) MB 61.8 decode_err 0 pings 28 slot 475590903 lag_s 25
+1796005174758 361s msgs 38047 (105/s) MB 64.5 decode_err 0 pings 29 slot 475590953 lag_s 74
+1796005236071 423s msgs 38466 (91/s) MB 66.4 decode_err 0 pings 29 slot 475590965 lag_s 133
+1796005296113 483s msgs 38754 (80/s) MB 67.6 decode_err 0 pings 30 slot 475590973 lag_s 192
+1796005357266 544s msgs 39075 (72/s) MB 68.9 decode_err 0 pings 30 slot 475590981 lag_s 251
+1796005417305 604s msgs 41846 (69/s) MB 78.1 decode_err 0 pings 31 slot 475591053 lag_s 295
+1796005478621 665s msgs 42795 (64/s) MB 81.2 decode_err 0 pings 32 slot 475591080 lag_s 350
+1796005539302 726s msgs 45112 (62/s) MB 86.6 decode_err 0 pings 33 slot 475591139 lag_s 398
+1796005599802 786s msgs 45583 (58/s) MB 87.8 decode_err 0 pings 34 slot 475591153 lag_s 455
+1796005660479 847s msgs 46373 (55/s) MB 89.5 decode_err 0 pings 34 slot 475591175 lag_s 512
+1796005720723 907s msgs 52300 (58/s) MB 104.9 decode_err 0 pings 38 slot 475591348 lag_s 536
+1796005780793 967s msgs 54531 (56/s) MB 111.3 decode_err 0 pings 39 slot 475591413 lag_s 582
+1796005840939 1027s msgs 56975 (55/s) MB 117.9 decode_err 0 pings 40 slot 475591478 lag_s 628
+1796005901254 1088s msgs 58774 (54/s) MB 122.5 decode_err 0 pings 41 slot 475591521 lag_s 680
+1796005961274 1148s msgs 65224 (57/s) MB 134.2 decode_err 0 pings 44 slot 475591663 lag_s 709
+1796006021278 1208s msgs 70964 (59/s) MB 145.9 decode_err 0 pings 48 slot 475591842 lag_s 731
+1796006081362 1268s msgs 94399 (74/s) MB 193.7 decode_err 0 pings 67 slot 475592715 lag_s 605
+1796006141367 1328s msgs 123952 (93/s) MB 241.4 decode_err 0 pings 89 slot 475593728 lag_s 447
+1796006201367 1388s msgs 153405 (111/s) MB 289.2 decode_err 0 pings 111 slot 475594791 lag_s 280
+1796006261397 1448s msgs 184628 (128/s) MB 336.6 decode_err 0 pings 131 slot 475595693 lag_s 148
+1796006321401 1508s msgs 209319 (139/s) MB 384.3 decode_err 0 pings 151 slot 475596650 lag_s 2
+1796006381467 1568s msgs 216856 (138/s) MB 396.5 decode_err 0 pings 157 slot 475596930 lag_s 2
+1796006441524 1628s msgs 226491 (139/s) MB 427.2 decode_err 0 pings 163 slot 475597205 lag_s 2
+1796006501788 1688s msgs 237940 (141/s) MB 466.4 decode_err 0 pings 169 slot 475597480 lag_s 2
+# Live capture (REAL Yellowstone gRPC, commitment confirmed)
+
+- wall time 1739.6 s, result None
+- msgs 241159 (138.7/s of source time), bytes 397104843 (0.228 MB/s), txs 233142, duplicates 0, late 0, block metas 8017, reconnects 3, pump events 5190 (undecoded 0 = 0.000%)
+- rows family_links: 55 (2733/day)
+- rows funding_pos_v2: 414 (20569/day)
+- rows launches: 749 (37214/day)
+- rows migrations: 6 (298/day)
+- rows program_accounts: 68708 (3413717/day)
+- rows trades: 3874 (192477/day)
+- rows transfers: 238819 (11865582/day)
+- rows transfers_neg_v2: 119 (5912/day)
+- 
+- gaps (unrecovered): []
+- reconnects: 3
+- decode errors (protobuf): 0
+- sink: transfers seen 219977 | dropped by rule [("above_max", 711), ("active_recipient", 732), ("airdrop_fanout", 290), ("below_min", 118711), ("busy_recipient", 1651), ("busy_sender", 921), ("infra_split_fresh", 105), ("jito_tip", 85168), ("program_flow", 567), ("return_flow", 125)] | creator fundings by verdict [("above_max", 12), ("below_min", 326), ("busy_sender", 10), ("keep", 64), ("return_flow", 2)] | candidates 10996 (206/min, fresh B 4758) | scored 1674 verdicts [("NEW", 1674)] (WATCH 0 SKIP 0) | unknown funders new 5401 (101.1/min) | creates 749 linked 55 | pos 414 neg 119 | coins live 55 moons 0 | rep addrs 489 | jito tx 85327 nonce tx 36107 | held 219977 (max 219977)
+

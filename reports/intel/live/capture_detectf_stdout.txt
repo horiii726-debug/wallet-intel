@@ -1,0 +1,3 @@
+1795994253461 64s msgs 8 (0/s) MB 0.0 decode_err 0 pings 0 slot 0 lag_s -
+1795994314164 125s msgs 10 (0/s) MB 0.0 decode_err 0 pings 0 slot 0 lag_s -
+1795994374886 186s msgs 12 (0/s) MB 0.0 decode_err 0 pings 0 slot 0 lag_s -

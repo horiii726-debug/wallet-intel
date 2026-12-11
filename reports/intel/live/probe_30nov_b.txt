@@ -1,0 +1,4 @@
+env names present: ["SHRED_GRPC_ADDR", "GOLDRUSH_API_KEY", "GRPC_ADDR", "SHRED_API_KEY", "ALCHEMY_RPC_URL", "SHRED_UDP_PORT", "RPCFAST_API_KEY", "RPCFAST_RPC_URL"]
+live: first slot Some(475531582), msgs 50, err None, 0.91s
+1 min: from 475531432 first Some(475531432) got 30 err None ok true
+10 min: from 475530082 first None got 0 err Some("server ended stream [@ 4 @ %B 1 B T@ D D t Q * 3P8 - D m @ A]") ok false

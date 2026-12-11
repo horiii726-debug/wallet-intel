@@ -1,54 +1,55 @@
-# Corong: transfer (Alg 1) -> riwayat pengirim (Alg 2) -> ML-1 -> ML-2 -> RAM (execcards 1797011588608)
+# Funnel: transfer (Alg 1) -> sender history (Alg 2) -> ML-1 -> ML-2 -> RAM (execcards 1797022218995)
 
-Urutan ketat: sebuah transfer baru dinilai ML-2 dan disimpan SETELAH Algoritma 2 (riwayat Helius) selesai untuk pengirimnya.
+Strict order: a new transfer is scored by ML-2 and stored only AFTER Algorithm 2 (Helius history) has finished for its sender.
 
-- Helius di .rpc.env: **ada**
-- pengirim yang sudah selesai ditelusuri: 1341
-- pengirim baru dikirim ke antrean Algoritma 2 kali ini: 11
+- Helius in .rpc.env: **yes**
+- senders fully traced: 2784
+- new senders sent to the Algorithm 2 queue this time: 17
 
-| tahap | jumlah |
+| stage | count |
 |---|--:|
-| transfer calon yang dinilai ML-1 (`ml_scores`) | 17064 |
-| menunggu Algoritma 2 (riwayat Helius belum selesai) | 13174 |
-| ML-2 belum lolos uji | 2775 |
-| ML-1: peluang bikin coin di bawah batas | 867 |
-| sudah bikin coin (kartu selesai) | 248 |
-| **wallet di RAM (exec_cards)** | **0** |
+| candidate transfers scored by ML-1 (`ml_scores`) | 42438 |
+| waiting for Algorithm 2 (Helius history not finished) | 31805 |
+| ML-2 has not passed its test | 4564 |
+| ML-1: create probability below the limit | 2691 |
+| Algorithm 2: bad track record (our trades on its old coins lose) | 1827 |
+| already created a coin (card done) | 1551 |
+| **wallets in RAM (exec_cards)** | **0** |
 
-- saringan RAM (Algoritma 2): tolak pengirim kalau >= 1 trade kita di coin-coin lamanya (termasuk lewat wallet induk) rata-ratanya <= -5 %; mode bayangan (belum lolos uji, tidak memblokir; akan menolak 917 transfer)
-- batas ML-1 (`alg4_min_p_create`): 0.05
-- ML-2: belum lolos uji (daftar kosong)
-- Algoritma 4: wallet di RAM yang bikin coin = langsung BELI (tanpa analisa lagi, tanpa ML-3)
-- yang tidak layak hanya disimpan di DuckDB `transfer_archive` (bahan latihan), tidak dimuat ke RAM.
-- catatan evaluasi `ml_decision_log` (SEMUA keputusan, bagus dan jelek, dengan model yang memutuskan): 30589 baris, 5452 baru kali ini.
-- order beli belum dikirim oleh program: `live sniper` mencatat keputusan BELI/LEWATI ke `alg4_hits`.
+- RAM guard (Algorithm 2): reject a sender if >= 5 of our trades on its old coins (including via parent wallets) average <= +0 %; ACTIVE (blocking)
+- ML-1 limit (`alg4_min_p_create`): 0.05
+- ML-2: has not passed its test (list empty)
+- Algorithm 4: a wallet in RAM that creates a coin = BUY at once (no more analysis, no ML-3)
+- the rejected ones are only stored in DuckDB `transfer_archive` (training material), not loaded into RAM.
+- evaluation log `ml_decision_log` (ALL decisions, good and bad, with the model that decided): 81095 rows, 15796 new this time.
+- no buy order is sent by the program yet: `live sniper` records BUY/SKIP decisions in `alg4_hits`.
 
-## Prediksi ML-2 (bayangan): SHADOW 1797010419 (lolos uji: tidak)
+## ML-2 predictions (shadow): SHADOW 1797020958 (passed test: no)
 
-Peluang coin dari wallet penerima naik >= 2x, dari rapor pengirim (gRPC + Helius). **Hanya prediksi: tidak memutuskan RAM** sampai modelnya lolos uji.
+Probability that the recipient wallet's coin rises >= 2x, from the sender report card (gRPC + Helius). **Prediction only: does not decide RAM** until the model passes its test.
 
-- transfer yang pengirimnya selesai Algoritma 2: 3773
-- ambang (dari data validasi): 1.000 -> akan masuk RAM: **0**, tidak: 3773
+- transfers whose sender finished Algorithm 2: 10330
+- threshold (from validation data): 1.000 -> would go into RAM: **0**, not: 10330
 
-| peluang ML-2 | peluang ML-1 | pengirim | penerima | creator yang pernah didanai | coin mereka | coin jelek / selesai dinilai | keputusan bayangan | status sekarang |
+| ML-2 probability | ML-1 probability | sender | recipient | creators funded before | their coins | bad coins / finished | shadow decision | status now |
 |--:|--:|---|---|--:|--:|--:|---|---|
-| 87.7 % | 1.4 % | FBfQ..Wnys | EicQ..Ch98 | 6 | 26 | 1 / 2 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 85.4 % | 0.4 % | 5g7y..aBWs | EDzJ..qU9E | 5 | 14 | 3 / 3 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 82.7 % | 6.5 % | 7mGF..RfcF | HhQB..tmBa | 13 | 40 | 1 / 2 | tidak | ML-2 belum lolos uji |
-| 82.2 % | 91.7 % | is6M..r8KV | 8LjA..69fs | 4 | 289 | 35 / 36 | tidak | ML-2 belum lolos uji |
-| 82.2 % | 0.4 % | is6M..r8KV | 4Rx7..EJLt | 4 | 297 | 35 / 36 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 82.2 % | 9.2 % | is6M..r8KV | 8ZLU..iuXm | 7 | 300 | 36 / 37 | tidak | ML-2 belum lolos uji |
-| 81.8 % | 24.1 % | is6M..r8KV | BPT5..WNPF | 5 | 298 | 35 / 36 | tidak | ML-2 belum lolos uji |
-| 81.5 % | 5.4 % | FBfQ..Wnys | E9w9..d68m | 12 | 38 | 1 / 2 | tidak | ML-2 belum lolos uji |
-| 81.1 % | 0.0 % | 8QCV..RNn5 | HFSE..3z25 | 18 | 190 | 10 / 11 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.5 % | 1.0 % | 5g7y..aBWs | 2PgN..qmd7 | 5 | 14 | 3 / 3 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.5 % | 1.2 % | 5g7y..aBWs | 886v..hxpp | 5 | 14 | 3 / 3 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.3 % | 0.0 % | Hjuv..JqJA | D5FC..9srb | 18 | 187 | 10 / 11 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.0 % | 5.5 % | 6LY1..zkzF | 3sgR..rSDt | 11 | 53 | 1 / 2 | tidak | ML-2 belum lolos uji |
-| 79.6 % | 6.0 % | 5ndL..HEPs | 53yA..inn2 | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 5.7 % | 5ndL..HEPs | C8dg..xdkY | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 6.7 % | 5ndL..HEPs | H6GW..bub8 | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 5.1 % | 5ndL..HEPs | 8jwr..zhJx | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 13.2 % | 5ndL..HEPs | 4kQ9..uEPL | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 15.3 % | 5ndL..HEPs | DUFh..gL4Z | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 9.8 % | 5ndL..HEPs | Gnwi..wzgE | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
+| 52.6 % | 6.1 % | 69ai..VSM1 | Eft2..DKay | 1 | 10 | 10 / 10 | no | ML-2 has not passed its test |
+| 52.5 % | 0.9 % | 9cDD..TTAX | HDLH..oyJB | 3 | 14 | - (none yet) | no | ML-1: create probability below the limit |
+| 52.5 % | 2.5 % | BmFd..ymy6 | BJaf..M9CR | 15 | 15 | 7 / 7 | no | ML-1: create probability below the limit |
+| 52.5 % | 1.3 % | 9cDD..TTAX | 6nEQ..kS8u | 3 | 14 | - (none yet) | no | ML-1: create probability below the limit |
+| 52.5 % | 23.7 % | 5njZ..qLWZ | Hoji..nD9F | 1 | 16 | - (none yet) | no | ML-2 has not passed its test |
+| 52.3 % | 6.4 % | 2UPz..Mt4s | 6Rsv..gsSX | 19 | 63 | 8 / 12 | no | ML-2 has not passed its test |
+| 52.3 % | 5.3 % | FohL..cLcr | DMZU..V6bb | 10 | 97 | 55 / 61 | no | Algorithm 2: bad track record (our trades on its old coins lose) |
+| 51.9 % | 7.2 % | 9jzY..ppnK | 32kd..hfvW | 3 | 25 | 14 / 14 | no | ML-2 has not passed its test |
+| 51.9 % | 0.6 % | 8JUE..gxfF | H5Sr..9xxR | 7 | 13 | 1 / 1 | no | ML-1: create probability below the limit |
+| 51.7 % | 0.7 % | 6LY1..zkzF | gs79..7f5z | 2 | 13 | - (none yet) | no | ML-1: create probability below the limit |
+| 51.7 % | 0.6 % | 6LY1..zkzF | B1aP..svg6 | 2 | 13 | - (none yet) | no | ML-1: create probability below the limit |
+| 51.7 % | 22.5 % | CviK..nJUN | DE8L..UVDC | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 38.8 % | CviK..nJUN | 8FVi..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 34.7 % | CviK..nJUN | 7Ess..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 26.5 % | CviK..nJUN | CJZz..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 28.1 % | CviK..nJUN | 5J2e..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 33.9 % | CviK..nJUN | 8uNS..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 19.1 % | CviK..nJUN | BinN..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 14.5 % | CviK..nJUN | AVN6..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 0.1 % | CviK..nJUN | jiJh..91L7 | 3 | 14 | 0 / 11 | no | ML-1: create probability below the limit |

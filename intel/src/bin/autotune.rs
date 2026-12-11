@@ -674,6 +674,10 @@ fn main() {
     std::fs::create_dir_all("data/intel/models").expect("dir");
     let end = q("SELECT max(TRY_CAST(recv_ms AS BIGINT)) FROM launches")[0][0].parse::<u64>().expect("no creates");
     let raws = intel::dataset::pcreate_raws().expect("export");
+    if std::env::args().nth(1).as_deref() == Some("export") {
+        export_sets(&raws, end);
+        return;
+    }
     let ds = ml1(&raws, end, target_ms, now, &mut r);
     coin_models(&ds, now, &mut r);
     std::fs::create_dir_all("reports/intel/ml").expect("dir");
@@ -800,6 +804,42 @@ fn drift_alarm(s: &Set, names: &[&str], r: &mut String) {
     } else {
         let _ = std::fs::write(path, format!("ML-1 data drift ALARM: {}\n", bad.join(", ")));
     }
+}
+
+/// owner 12 Dec: `autotune export` writes the exact ML-1 and ML-2 training rows (time order, same as autotune uses)
+/// to data/intel/ml/ml1_rows.csv and ml2_rows.csv, so outside learners (CatBoost, XGBoost) are compared on the same
+/// rows and the same time splits. Columns: t, group (sender), y, w, ret (ML-2 only), track (ML-2 only), features.
+fn export_sets(raws: &intel::dataset::Raws, end: u64) {
+    let ds = raws.build(end + 1, u64::MAX, 100.0);
+    let head1: Vec<String> = intel::pcreate::FEATS.iter().map(|s| s.to_string()).collect();
+    let mut s = format!("t,group,y,w,{}\n", head1.join(","));
+    let mut ids: HashMap<String, usize> = HashMap::new();
+    for e in &ds.rows {
+        let n = ids.len();
+        let g = *ids.entry(e.funder.clone()).or_insert(n);
+        let x: Vec<String> = e.x.iter().map(|v| format!("{v}")).collect();
+        let _ = writeln!(s, "{},{g},{},{},{}", e.t, u8::from(e.y > 0.5), e.w, x.join(","));
+    }
+    std::fs::create_dir_all("data/intel/ml").expect("dir");
+    std::fs::write("data/intel/ml/ml1_rows.csv", &s).expect("ml1 csv");
+    let mut r = String::new();
+    let (out, nets) = trade_outcomes(&mut r);
+    let mut net = intel::netfeat::NetIndex::with_ftrace().expect("network index");
+    net.add_trade_results(nets);
+    let mut seen = std::collections::HashSet::new();
+    let rows: Vec<&intel::dataset::Ex> = ds.rows.iter().filter(|e| e.y > 0.5 && out.contains_key(&e.mint) && seen.insert(e.mint.clone())).collect();
+    let mut s = format!("t,group,y,w,ret,track,{}\n", intel::netfeat::REP_NAMES.join(","));
+    let mut ids: HashMap<String, usize> = HashMap::new();
+    for e in &rows {
+        let n = ids.len();
+        let g = *ids.entry(e.funder.clone()).or_insert(n);
+        let (good, ret) = out[&e.mint];
+        let track = u8::from(net.history(&e.funder, &e.to, e.t).closed > 0);
+        let x: Vec<String> = net.report(&e.funder, &e.to, e.t, e.sol).iter().map(|v| format!("{v}")).collect();
+        let _ = writeln!(s, "{},{g},{},1,{ret},{track},{}", e.t, u8::from(good), x.join(","));
+    }
+    std::fs::write("data/intel/ml/ml2_rows.csv", &s).expect("ml2 csv");
+    println!("ml1 rows {} ml2 rows {} (with track record {})", ds.rows.len(), rows.len(), s.lines().skip(1).filter(|l| l.split(',').nth(5) == Some("1")).count());
 }
 
 #[cfg(test)]

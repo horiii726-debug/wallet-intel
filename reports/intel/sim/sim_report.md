@@ -1,4 +1,4 @@
-# Paper-trading simulation (live, NO real buy) — 233 closed coins
+# Paper-trading simulation (live, NO real buy) — 1892 closed coins
 
 Rules: config sim_* (decision at the coin's birth from data known before it; BUY = p_create >= sim_p_min and creator/family not bad; entry first trade >= 3 s; TP 2x at real liquidity, SL 0.5x, else exit after 2 h, drained = 0; cost 5 % round trip). Win = net pnl > 1x. SKIP_BAD / LOW_P are simulated as if bought, to check that skipping was right.
 
@@ -6,24 +6,24 @@ Rules: config sim_* (decision at the coin's birth from data known before it; BUY
 
 | group | coins | filled | win rate | avg return / trade | total return (units of 1 stake) | profit factor | coin outcome (label L3) | exits |
 |---|---|---|---|---|---|---|---|---|
-| BUY | 82 | 81 | 12/81 = 14.8 % [CI 8.7-24.1 %] | -45.3 % | -36.68 | 0.19 | {"moonshot/up": 2, "quiet": 1, "rug": 79} | {"DEV_SOLD": 26, "DRAINED": 4, "NO_ENTRY": 1, "SL": 39, "TIME": 3, "TP": 9} |
-| LOW_P | 134 | 125 | 12/125 = 9.6 % [CI 5.6-16.0 %] | -61.3 % | -76.57 | 0.11 | {"flat": 1, "moonshot/up": 1, "quiet": 13, "rug": 119} | {"CREATOR_EARLY": 2, "DEV_SOLD": 39, "DRAINED": 26, "NO_ENTRY": 9, "SL": 43, "TIME": 5, "TP": 10} |
-| SKIP_BAD | 17 | 17 | 0/17 = 0.0 % [CI 0.0-18.4 %] (TOO FEW, no claim) | -83.4 % | -14.19 | 0.00 | {"rug": 17} | {"CREATOR_EARLY": 17} |
+| BUY | 1121 | 951 | 99/951 = 10.4 % [CI 8.6-12.5 %] | -54.4 % | -517.68 | 0.13 | {"flat": 8, "moonshot/up": 2, "quiet": 180, "rug": 931} | {"DEV_SOLD": 419, "DRAINED": 61, "NO_ENTRY": 170, "SL": 347, "TIME": 39, "TP": 85} |
+| LOW_P | 726 | 595 | 54/595 = 9.1 % [CI 7.0-11.7 %] | -62.0 % | -368.66 | 0.10 | {"down": 1, "flat": 2, "moonshot/up": 4, "quiet": 140, "rug": 579} | {"CREATOR_EARLY": 2, "DEV_SOLD": 208, "DRAINED": 47, "NO_ENTRY": 131, "SL": 233, "TIME": 61, "TP": 44} |
+| SKIP_BAD | 45 | 44 | 0/44 = 0.0 % [CI 0.0-8.0 %] | -74.3 % | -32.69 | 0.00 | {"quiet": 4, "rug": 41} | {"CREATOR_EARLY": 17, "DEV_SOLD": 7, "DRAINED": 6, "NO_ENTRY": 1, "SL": 12, "TIME": 2} |
 
 ## By p_create band (all decisions)
 
 | group | coins | filled | win rate | avg return / trade | total return (units of 1 stake) | profit factor | coin outcome (label L3) | exits |
 |---|---|---|---|---|---|---|---|---|
 
-| p >= 0.7 | 24 | 24 | 1/24 = 4.2 % [CI 0.7-20.2 %] (TOO FEW, no claim) | -47.8 % | -11.47 | 0.07 | {"moonshot/up": 1, "rug": 23} | {"CREATOR_EARLY": 3, "DEV_SOLD": 1, "SL": 16, "TIME": 3, "TP": 1} |
-| p 0.5-0.7 | 51 | 51 | 4/51 = 7.8 % [CI 3.1-18.5 %] | -67.7 % | -34.54 | 0.06 | {"rug": 51} | {"CREATOR_EARLY": 14, "DEV_SOLD": 21, "SL": 14, "TP": 2} |
-| p 0.3-0.5 | 24 | 23 | 7/23 = 30.4 % [CI 15.6-50.9 %] (TOO FEW, no claim) | -21.1 % | -4.85 | 0.54 | {"moonshot/up": 1, "quiet": 1, "rug": 22} | {"DEV_SOLD": 4, "DRAINED": 4, "NO_ENTRY": 1, "SL": 9, "TP": 6} |
-| p 0.1-0.3 | 91 | 87 | 5/87 = 5.7 % [CI 2.5-12.8 %] | -67.3 % | -58.58 | 0.05 | {"flat": 1, "quiet": 6, "rug": 84} | {"CREATOR_EARLY": 2, "DEV_SOLD": 30, "DRAINED": 19, "NO_ENTRY": 4, "SL": 31, "TIME": 2, "TP": 3} |
-| p 0.05-0.1 | 43 | 38 | 7/38 = 18.4 % [CI 9.2-33.4 %] | -47.3 % | -17.99 | 0.26 | {"moonshot/up": 1, "quiet": 7, "rug": 35} | {"DEV_SOLD": 9, "DRAINED": 7, "NO_ENTRY": 5, "SL": 12, "TIME": 3, "TP": 7} |
+| p >= 0.7 | 353 | 274 | 17/274 = 6.2 % [CI 3.9-9.7 %] | -56.1 % | -153.68 | 0.06 | {"flat": 3, "moonshot/up": 1, "quiet": 88, "rug": 261} | {"CREATOR_EARLY": 3, "DEV_SOLD": 128, "DRAINED": 31, "NO_ENTRY": 79, "SL": 88, "TIME": 14, "TP": 10} |
+| p 0.5-0.7 | 295 | 259 | 30/259 = 11.6 % [CI 8.2-16.1 %] | -54.0 % | -139.94 | 0.15 | {"flat": 3, "quiet": 38, "rug": 254} | {"CREATOR_EARLY": 14, "DEV_SOLD": 115, "DRAINED": 9, "NO_ENTRY": 36, "SL": 90, "TIME": 5, "TP": 26} |
+| p 0.3-0.5 | 518 | 462 | 52/462 = 11.3 % [CI 8.7-14.5 %] | -55.6 % | -256.76 | 0.15 | {"flat": 2, "moonshot/up": 1, "quiet": 58, "rug": 457} | {"DEV_SOLD": 183, "DRAINED": 27, "NO_ENTRY": 56, "SL": 181, "TIME": 22, "TP": 49} |
+| p 0.1-0.3 | 356 | 299 | 27/299 = 9.0 % [CI 6.3-12.8 %] | -59.5 % | -178.00 | 0.10 | {"down": 1, "flat": 2, "moonshot/up": 1, "quiet": 60, "rug": 292} | {"CREATOR_EARLY": 2, "DEV_SOLD": 110, "DRAINED": 31, "NO_ENTRY": 57, "SL": 125, "TIME": 10, "TP": 21} |
+| p 0.05-0.1 | 370 | 296 | 27/296 = 9.1 % [CI 6.3-12.9 %] | -64.4 % | -190.66 | 0.10 | {"moonshot/up": 3, "quiet": 80, "rug": 287} | {"DEV_SOLD": 98, "DRAINED": 16, "NO_ENTRY": 74, "SL": 108, "TIME": 51, "TP": 23} |
 
 ## $100 account, 1/4 Kelly (BUY trades in time order; a stake uses only trades closed before it opened, K26)
 
-trades 81, final equity $100.00 (+0.0 %), max drawdown 0.0 %
+trades 951, final equity $100.00 (+0.0 %), max drawdown 0.0 %
 
 | # | coin | p | creator sell plan | exit | net x | stake | P/L | equity | sizing / outcome |
 |---|---|---|---|---|---|---|---|---|---|

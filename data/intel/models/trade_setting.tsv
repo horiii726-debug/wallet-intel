@@ -5,4 +5,4 @@ exit_on_dev_sell	true
 buffer_s	5
 hold_s	300
 stop_loss	0
-chosen_on	train 2163 coins, 73920 settings
+chosen_on	train 3550 coins, 73920 settings

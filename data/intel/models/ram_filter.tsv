@@ -1,3 +1,3 @@
-min_trades	3
-max_trade_mean	-0.05
-active	false
+min_trades	5
+max_trade_mean	0
+active	true

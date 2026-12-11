@@ -16,3 +16,6 @@ tools/duckdb/
 *.tmp
 *~
 logs_run_live.out
+
+# benchmark build output
+tools/mlbench/target/

@@ -9,9 +9,9 @@ known creator = the fee payer created an earlier coin; clean = a funding passed 
 
 |              path              | creates | funding_visible | pct_visible | clean | pct_clean |
 |--------------------------------|--------:|----------------:|------------:|------:|----------:|
-| first create seen              | 4486    | 1853            | 41.3        | 675   | 15.0      |
-| known creator (created before) | 13809   | 4437            | 32.1        | 1233  | 8.9       |
-| NULL                           | 18295   | 6290            | 34.4        | 1908  | 10.4      |
+| first create seen              | 6778    | 2756            | 40.7        | 1465  | 21.6      |
+| known creator (created before) | 24819   | 8358            | 33.7        | 4492  | 18.1      |
+| NULL                           | 31597   | 11114           | 35.2        | 5957  | 18.9      |
 
 ## 2. Upper bound if a known-creator path is added
 
@@ -19,7 +19,7 @@ today = clean funding only; + known = clean funding OR the fee payer created bef
 
 | creates | today | pct_today | with_known_path | pct_with_known_path |
 |--------:|------:|----------:|----------------:|--------------------:|
-| 18295   | 1908  | 10.4      | 14484           | 79.2                |
+| 31597   | 5957  | 18.9      | 26284           | 83.2                |
 
 ## 3. Which rule removed the creator fundings (first-create path only)
 
@@ -27,13 +27,13 @@ per create: the rules its visible fundings got (a create can count under several
 
 |       rule        | creates | pct_of_first_creates | fundings | median_sol |
 |-------------------|--------:|---------------------:|---------:|-----------:|
-| below_min         | 1029    | 22.9                 | 1921     | 0.04       |
-| keep              | 675     | 15.0                 | 753      | 1.77       |
-| above_max         | 203     | 4.5                  | 209      | 253.734    |
-| busy_sender       | 108     | 2.4                  | 108      | 1.491      |
-| return_flow       | 13      | 0.3                  | 17       | 2.063      |
-| program_flow      | 6       | 0.1                  | 6        | 5.785      |
-| airdrop_fanout    | 3       | 0.1                  | 3        | 3.059      |
+| keep              | 1465    | 21.6                 | 2059     | 0.719      |
+| below_min         | 1106    | 16.3                 | 2010     | 0.04       |
+| above_max         | 220     | 3.2                  | 226      | 256.412    |
+| busy_sender       | 121     | 1.8                  | 121      | 1.426      |
+| program_flow      | 19      | 0.3                  | 19       | 0.207      |
+| return_flow       | 14      | 0.2                  | 18       | 2.082      |
+| airdrop_fanout    | 7       | 0.1                  | 7        | 3.059      |
 | infra_split_fresh | 1       | 0.0                  | 1        | 4.4        |
 
 ## 4. Shadow sweep of the minimum (first-create path; upper bound, see header)
@@ -42,12 +42,12 @@ recall = first creates with a funding >= min that was `keep` or `below_min`; vol
 
 | min_sol | creates_kept | recall_pct | candidates_per_h | creates_per_100_candidates |
 |--------:|-------------:|-----------:|-----------------:|---------------------------:|
-| 0.01    | 1356         | 30.2       | 2913.0           | 0.168                      |
-| 0.02    | 1274         | 28.4       | 2454.0           | 0.188                      |
-| 0.05    | 1104         | 24.6       | 1537.0           | 0.26                       |
-| 0.10    | 953          | 21.2       | 1210.0           | 0.285                      |
-| 0.20    | 810          | 18.1       | 961.0            | 0.305                      |
-| 0.40    | 675          | 15.0       | 731.0            | 0.334                      |
+| 0.01    | 2144         | 31.6       | 4402.0           | 0.172                      |
+| 0.02    | 2051         | 30.3       | 3762.0           | 0.193                      |
+| 0.05    | 1763         | 26.0       | 2544.0           | 0.245                      |
+| 0.10    | 1572         | 23.2       | 2077.0           | 0.268                      |
+| 0.20    | 1386         | 20.4       | 1712.0           | 0.287                      |
+| 0.40    | 1078         | 15.9       | 1334.0           | 0.286                      |
 
 ## 5. Funding -> create delay of the visible fundings (10-min buckets)
 
@@ -55,10 +55,10 @@ the RAM window is 1 h; a flat distribution up to the edge means older fundings a
 
 |  bucket   | fundings | pct  |
 |-----------|---------:|-----:|
-| 0-10 min  | 6884     | 56.1 |
-| 10-20 min | 3114     | 25.4 |
-| 20-30 min | 1880     | 15.3 |
-| 30-40 min | 399      | 3.2  |
+| 0-10 min  | 12545    | 54.7 |
+| 10-20 min | 5559     | 24.3 |
+| 20-30 min | 3972     | 17.3 |
+| 30-40 min | 838      | 3.7  |
 
 ## 6. Known creators: time since the same wallet's previous create
 
@@ -66,7 +66,7 @@ how long a watch list must remember a past creator to see its next create.
 
 | known_creates | median_min | pct_le_1h | pct_le_6h | pct_le_24h | pct_le_72h |
 |--------------:|-----------:|----------:|----------:|-----------:|-----------:|
-| 13809         | 1.7        | 92.5      | 98.2      | 98.9       | 98.9       |
+| 24819         | 1.5        | 93.0      | 98.1      | 98.7       | 98.7       |
 
 ## 7. Watch-list size
 
@@ -74,5 +74,5 @@ distinct past creators a known-creator path would have to watch (all creates in 
 
 | creators_ever | creators_in_window | repeat_creators_in_window | window_h |
 |--------------:|-------------------:|--------------------------:|---------:|
-| 5378          | 4695               | 1575                      | 276.4    |
+| 7455          | 6801               | 2323                      | 282.4    |
 

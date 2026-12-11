@@ -1,11 +1,11 @@
-# Status live Fri Dec 11 17:53:13 UTC 2026
+# Status live Fri Dec 11 20:50:26 UTC 2026
 
-# Pipeline data-quality audit (program `dq`, run at 1797009732204)
+# Pipeline data-quality audit (program `dq`, run at 1797019018034)
 
 | stage | check | result | measured |
 |---|---|---|---|
 | 1 gRPC | capture process running (exactly 1) | PASS | 1 capture process(es) |
-| 1 gRPC | stream alive (last minute line < 3 min old) | PASS | last line 17 s ago (capture_detect_live_stdout.txt) |
+| 1 gRPC | stream alive (last minute line < 3 min old) | PASS | last line 53 s ago (capture_detect_live_stdout.txt) |
 | 1 gRPC | stream lag now <= 30 s | PASS | lag 1 s |
 | 1 gRPC | protobuf decode errors = 0 | PASS | 0 |
 | 1 gRPC | unrecovered slot gaps (meta/gaps.tsv) | PASS | 0 gap rows, marked in meta/gaps.tsv (C1: never silent) |
@@ -14,391 +14,458 @@
 | 1 DuckDB | staging rows with more columns than the header | PASS | 0 rows |
 | clean | clean c1_capture — PASS | PASS | report age 0.0 h  |
 | clean | clean c2_filter — PASS | PASS | report age 0.0 h  |
-| clean | clean c3_ftrace — FAIL | FAIL | report age 0.0 h - FAIL: 13 wallets 'no history' without any provider call |
+| clean | clean c3_ftrace — FAIL | FAIL | report age 0.0 h - FAIL: 228 wallets 'no history' without any provider call |
 | clean | clean c4_labels — PASS | PASS | report age 0.0 h  |
-| clean | clean c5_dataset — PASS | PASS | report age 0.7 h  |
-| clean | clean c6_load — PASS | PASS | report age 0.3 h  |
-| 1 DuckDB | duplicates launches (natural key, table + staging) | PASS | 0 of 27126 rows |
-| 1 DuckDB | duplicates funding_pos_v2 (natural key, table + staging) | PASS | 0 of 14596 rows |
-| 1 DuckDB | duplicates transfers_neg_v2 (natural key, table + staging) | PASS | 0 of 6395 rows |
-| 1 DuckDB | duplicates scores (natural key, table + staging) | PASS | 0 of 2186 rows |
-| 1 DuckDB | duplicates trades (natural key, table + staging) | PASS | 0 of 5016379 rows |
-| 1 DuckDB | duplicates family_links (natural key, table + staging) | PASS | 0 of 3202 rows |
-| 1 DuckDB | duplicates coin_outcome (natural key, table + staging) | PASS | 0 of 13001 rows |
-| 1 DuckDB | duplicates funder_queue (natural key, table + staging) | PASS | 0 of 266003 rows |
-| 1 DuckDB | duplicates transfers_sample (natural key, table + staging) | PASS | 0 of 13127 rows |
-| 1 DuckDB | duplicates ml_scores (natural key, table + staging) | PASS | 0 of 21197 rows |
-| 1 DuckDB | duplicates sim_trades (natural key, table + staging) | PASS | 0 of 233 rows |
-| 1 DuckDB | duplicates ml_decision_log (natural key, table + staging) | PASS | 0 of 25137 rows |
+| clean | clean c5_dataset — PASS | PASS | report age 0.4 h  |
+| clean | clean c6_load — PASS | PASS | report age 0.8 h  |
+| 1 DuckDB | duplicates launches (natural key, table + staging) | PASS | 0 of 34308 rows |
+| 1 DuckDB | duplicates funding_pos_v2 (natural key, table + staging) | PASS | 0 of 22706 rows |
+| 1 DuckDB | duplicates transfers_neg_v2 (natural key, table + staging) | PASS | 0 of 14344 rows |
+| 1 DuckDB | duplicates scores (natural key, table + staging) | PASS | 0 of 2598 rows |
+| 1 DuckDB | duplicates trades (natural key, table + staging) | PASS | 0 of 7331107 rows |
+| 1 DuckDB | duplicates family_links (natural key, table + staging) | PASS | 0 of 6390 rows |
+| 1 DuckDB | duplicates coin_outcome (natural key, table + staging) | PASS | 0 of 27192 rows |
+| 1 DuckDB | duplicates funder_queue (natural key, table + staging) | PASS | 0 of 479992 rows |
+| 1 DuckDB | duplicates transfers_sample (natural key, table + staging) | PASS | 0 of 17076 rows |
+| 1 DuckDB | duplicates ml_scores (natural key, table + staging) | PASS | 0 of 42026 rows |
+| 1 DuckDB | duplicates sim_trades (natural key, table + staging) | PASS | 0 of 881 rows |
+| 1 DuckDB | duplicates ml_decision_log (natural key, table + staging) | PASS | 0 of 65299 rows |
 | 1 DuckDB | funding_pos_v2 invalid lamports / address / time (keep rows) | PASS | lamports 0 address 0 keep-time 0 |
 | 1 DuckDB | rule-dropped fundings without time (rows before the 30 Nov 15:15 fix) | WARN | 4010 |
-| 1->2 hand-over | queued funders (24 h) traced by ftrace | WARN | 930/176480 = 0.01; median wait 820 s (G4 target: completion >= arrival) |
+| 1->2 hand-over | queued funders (24 h) traced by ftrace | WARN | 2191/381419 = 0.01; median wait 1020 s (G4 target: completion >= arrival) |
 | 2 ftrace | identical duplicate history rows | PASS | 0 |
-| 2 ftrace | provider errors < 1 % of traces (they are retried, never 'none') | PASS | 11/1616; states {"BUSY_LIMITED": 139, "COMPLETE": 957, "NO_RELEVANT_HISTORY_FOUND": 19, "PARTIAL": 453, "PROVIDER_ERROR": 11, "RECHECK": 37} |
-| 2 ftrace | OPEN coins overdue for recheck (> 1 h past the 2 h point) | PASS | 0 overdue of 95 open, 310 coins |
-| 2->3 ML | dataset C5 reconciles (in = examples + dropped + quarantined) | PASS | in 9573 = 4784 + 4789 + 0; {"BOTH_POS_AND_NEG": 18, "CENSORED": 2085, "CENSORED_GAP": 549, "DUPLICATE_KEY": 1785, "NEG_RECIPIENT_CREATED": 3, "SAME_EPISODE": 349} |
-| 2->3 ML | one example per funding episode, never both positive and negative | PASS | 1115 positive + 3669 negative episodes, hash 77202ff8adf971f8 |
+| 2 ftrace | provider errors < 1 % of traces (they are retried, never 'none') | PASS | 27/3014; states {"BUSY_LIMITED": 185, "COMPLETE": 1609, "NO_RELEVANT_HISTORY_FOUND": 472, "PARTIAL": 640, "PROVIDER_ERROR": 27, "RECHECK": 81} |
+| 2 ftrace | OPEN coins overdue for recheck (> 1 h past the 2 h point) | WARN | 98 overdue of 985 open, 1444 coins |
+| 2->3 ML | dataset C5 reconciles (in = examples + dropped + quarantined) | PASS | in 25633 = 11585 + 14048 + 0; {"BOTH_POS_AND_NEG": 36, "CENSORED": 2789, "CENSORED_GAP": 549, "DUPLICATE_KEY": 8061, "NEG_RECIPIENT_CREATED": 4, "SAME_EPISODE": 2609} |
+| 2->3 ML | one example per funding episode, never both positive and negative | PASS | 1988 positive + 9597 negative episodes, hash 476eb7eadce36334 |
 | 3 ML | latest model gate | PASS | verdict: PASS (CURRENT updated) |
 
-FAIL 1 / WARN 2 (WARN = measured, needs attention, not a data error)
+FAIL 1 / WARN 3 (WARN = measured, needs attention, not a data error)
 
-# autotune 1797010419: sistem melatih, menguji, dan memasang sendiri
+# autotune 1797020958: the system trains, tests and installs by itself
 
-Alur: transfer A -> B (Algoritma 1) -> rapor pengirim A (Algoritma 2) -> ML -> daftar di RAM -> create di ShredStream (Algoritma 4).
+Flow: transfer A -> B (Algorithm 1) -> report card of sender A (Algorithm 2) -> ML -> list in RAM -> create on ShredStream (Algorithm 4).
 
-## ML-1 (Algoritma 1): wallet B yang ditransfer SOL akan bikin coin? (tanpa batas 60 menit)
+## ML-1 (Algorithm 1): will wallet B that received SOL create a coin? (no 60-minute limit)
 
-Target jangka: **tanpa batas waktu** (`ml1_horizon_s` di config/intel.toml). Jangka yang tidak bisa diperiksa data rekaman tidak dipakai.
+Target horizon: **no time limit** (`ml1_horizon_s` in config/intel.toml). A horizon the captured data cannot check is not used.
 
-| jangka | baris | bikin (dari transfer sampel, lewat 60 menit) | tidak bikin | uji: bikin / tidak | bisa dipakai |
+| horizon | rows | created (from sampled transfers, after 60 min) | did not create | test: created / not | usable |
 |---|--:|--:|--:|--:|---|
-| tanpa batas waktu | 7607 | 1191 (3) | 6416 | 208 / 2075 | ya |
+| no time limit | 15711 | 2183 (12) | 13528 | 581 / 4133 | yes |
 
-## ML-1 pada jangka tanpa batas waktu (A: 44 fitur)
+### Data drift alarm (feature PSI, training data vs newest data)
 
-2133 pengaturan dicoba. Terbaik di validasi: **pohon depth 6, 245 pohon, lr 0.12287724373457119, min_leaf 3, lambda 6.143588163561212** (log-loss validasi 0.01243); kalibrasi dari validasi: a 1.185, b +0.952.
+Largest PSI: hour_sin 5.61, log_sol 1.43, log_cu_limit 0.45, n_same_in_tx 0.43, fam_hops 0.42. Alarm limit 0.25: **ALARM, 7 features changed: hour_sin 5.61, log_sol 1.43, log_cu_limit 0.45, n_same_in_tx 0.43, fam_hops 0.42, fan_out 0.40, log_cu_price 0.27**
 
-| data uji (2283 baris, 208 kejadian) | log-loss | AUC | PR-AUC |
+## ML-1 at horizon no time limit (A: 44 features)
+
+2133 settings tried. Best on validation: **logistik 300 langkah** (validation log-loss -0.00000); calibration from validation: a 1.000, b +0.000.
+
+| test data (2357 rows, 311 events) | log-loss | AUC | PR-AUC |
 |---|--:|--:|--:|
-| terpasang sekarang | 0.00943 | 0.870 | 0.063 |
-| hasil tuning | 0.00670 | 0.898 | 0.162 |
+| terpasang sekarang | 0.00877 | 0.862 | 0.180 |
+| tuned | 0.01160 | 0.819 | 0.285 |
 
-Selisih log-loss (95 %): [-0.00504, -0.00089] (di bawah 0 = lebih baik)
+Log-loss change (95 %): [-0.00056, +0.00886] (below 0 = better)
 
-- cek kebocoran (label diacak 10 kali): AUC rata-rata 0.427 (batas 0,4 - 0,6)
-- 3 potongan waktu, selisih vs logistik biasa: -0.01220, -0.00811, -0.30781 (lebih baik di 3 dari 3 yang bisa diuji)
-- lolos uji akurasi: **YA**
+- leak check (labels shuffled 10 times): mean AUC 0.425 (must be 0.4 - 0.6)
+- 3 time slices, change vs plain logistic: -0.00088, not enough data, -0.00217 (better in 2 of 2 testable)
+- passes the accuracy test: **NO**
 
-## ML-1 uji fitur B: + Isolation Forest (pemenang lab fitur md)
+## ML-1 feature test B: + Isolation Forest (feature-lab winner)
 
-2133 pengaturan dicoba. Terbaik di validasi: **pohon depth 3, 452 pohon, lr 0.19979362691621208, min_leaf 2, lambda 3.5264783596331237** (log-loss validasi 0.01140); kalibrasi dari validasi: a 1.303, b +1.517.
+2133 settings tried. Best on validation: **logistik 300 langkah** (validation log-loss -0.00000); calibration from validation: a 1.000, b +0.000.
 
-| data uji (2283 baris, 208 kejadian) | log-loss | AUC | PR-AUC |
+| test data (2357 rows, 311 events) | log-loss | AUC | PR-AUC |
 |---|--:|--:|--:|
-| A: 44 fitur | 0.00670 | 0.898 | 0.162 |
-| hasil tuning | 0.01116 | 0.874 | 0.122 |
+| A: 44 features | 0.01160 | 0.819 | 0.285 |
+| tuned | 0.01166 | 0.818 | 0.282 |
 
-Selisih log-loss (95 %): [+0.00122, +0.00928] (di bawah 0 = lebih baik)
+Log-loss change (95 %): [+0.00000, +0.00013] (below 0 = better)
 
-- cek kebocoran (label diacak 10 kali): AUC rata-rata 0.407 (batas 0,4 - 0,6)
-- 3 potongan waktu, selisih vs logistik biasa: -0.00546, -0.00469, -0.02558 (lebih baik di 3 dari 3 yang bisa diuji)
-- lolos uji akurasi: **TIDAK**
+- leak check (labels shuffled 10 times): mean AUC 0.428 (must be 0.4 - 0.6)
+- 3 time slices, change vs plain logistic: -0.00100, not enough data, -0.00213 (better in 2 of 2 testable)
+- passes the accuracy test: **NO**
 
-- **Isolation Forest lolos uji** (B lebih baik dari A di data uji): **TIDAK -> tidak dipakai**
+- **Isolation Forest passes** (B better than A on test data): **NO -> not used**
 
-### Aturan latih dari jurnal (A/B di data uji yang sama)
+### Training rules from papers (A/B on the same test data)
 
-| aturan | log-loss uji | AUC uji | PR-AUC uji | perubahan vs model terpilih (95 %) | hasil |
+| rule | test log-loss | test AUC | test PR-AUC | change vs chosen model (95 %, Bonferroni-corrected) | result |
 |---|--:|--:|--:|---|---|
-| model terpilih (tanpa aturan baru) | 0.00670 | 0.898 | 0.162 | - | - |
-| data baru diberi bobot lebih (tau 12 jam; Gama 2014) | 0.00811 | 0.899 | 0.065 | [-0.00050, +0.00385] | kalah / sama -> dibuang |
-| data baru diberi bobot lebih (tau 48 jam; Gama 2014) | 0.00917 | 0.891 | 0.098 | [-0.00020, +0.00651] | kalah / sama -> dibuang |
-| buang 19 negatif yang mungkin salah label (Frenay 2014) | 0.00700 | 0.889 | 0.126 | [-0.00049, +0.00126] | kalah / sama -> dibuang |
+| chosen model (no new rule) | 0.01160 | 0.819 | 0.285 | - | - |
+| newer data weighted more (tau 12 h; Gama 2014) | 0.01373 | 0.803 | 0.275 | [+0.00026, +0.00494] | kalah / sama -> dibuang |
+| newer data weighted more (tau 48 h; Gama 2014) | 0.01355 | 0.804 | 0.274 | [+0.00024, +0.00465] | kalah / sama -> dibuang |
+| drop 33 negatives that may be mislabelled (Frenay 2014) | 0.01475 | 0.816 | 0.262 | [+0.00122, +0.00580] | kalah / sama -> dibuang |
 
-| target benar | benar di data uji | kejadian yang tertangkap |
+| target precision | precision on test | events caught |
 |--:|--:|--:|
-| 50 % | 17.4 % | 20.2 % |
-| 90 % | 17.4 % | 20.2 % |
-| 95 % | 17.4 % | 20.2 % |
+| 50 % | not reached | - |
+| 90 % | not reached | - |
+| 95 % | not reached | - |
 
-File terpasang sebelumnya: data/intel/models/p_create_gbdt_1797004932.txt (jangka tanpa batas waktu)
-Keputusan: **PASANG**. Ditulis: data/intel/models/p_create_gbdt_1797010419.txt dan CURRENT menunjuk ke sana
+Previously installed file: data/intel/models/p_create_gbdt_1797010419.txt (horizon no time limit)
+- final holdout (newest 15 %, 2357 rows, 270 events, used once): log-loss 0.01230 vs old 0.00698, AUC 0.895 -> **NOT passed**
+Decision: **NOT installed** (the old one stays).
 
-Label ML-2 = **trade cepat kita untung** (beli di blok 0, tepat setelah beli dev; TP 3.6x kalau likuiditas cukup, jual 25 % di TP, sisanya dikejar sampai turun 20 % dari puncak atau dev jual; sebelum TP keluar begitu dev jual: true; jeda 5 s; wallet tanpa riwayat jual ditahan maks 300 s; stop-loss 0; biaya 2 %; setingan: hasil simulasi exitbt): 3605 coin dipantau penuh, 2583 bisa ditradingkan, 931 untung (36.0 %).
+ML-2 label = **our fast trade is profitable** (buy in block 0, right after the dev's buy; TP 3.6x if liquidity allows, sell 25 % at TP, trail the rest until 20 % below the peak or the dev sells; before TP exit as soon as the dev sells: true; delay 5 s; wallets with no sell history held max 300 s; stop-loss 0; costs 2 %; setting: exitbt simulation result): 7155 coins fully watched, 4398 tradable, 1534 profitable (34.9 %).
 
-## Saringan RAM (Algoritma 2): rekam jejak = untung trade kita di coin-coin lama pengirim
+## RAM guard (Algorithm 2): track record = profit of our trades on the sender's old coins
 
-604 coin latihan. Punya rekam jejak (coin lama yang sudah selesai): **152** (tanpa riwayat wallet induk: 147); dengan hasil trade kita: 142. Dipilih di data lama (422 coin), dicek di data baru (182).
+1138 training coins. With a track record (old coins already finished): **344** (without parent-wallet history: 320); with our trade results: 298. Chosen on old data (796 coins), checked on new data (342).
 
-| saringan | data baru: lolos | rata-rata lolos [95 %] | ditolak | rata-rata ditolak [95 %] |
+| guard | new data: passed | mean passed [95 %] | rejected | mean rejected [95 %] |
 |---|--:|--:|--:|--:|
-| bawaan: >= 2 trade lama, rata-rata <= +0 % | 167 | +12.0 % [-1.8, +25.8] | 15 | -13.5 % [-30.3, +3.3] |
-| hasil pencarian: >= 1 trade lama, rata-rata <= -5 % | 166 | +6.3 % [-4.9, +17.5] | 16 | +47.0 % [-40.8, +134.9] |
+| default: >= 2 old trades, mean <= +0 % | 285 | +42.5 % [+13.5, +71.5] | 57 | -3.5 % [-14.3, +7.3] |
+| search result: >= 5 old trades, mean <= +0 % | 291 | +42.3 % [+13.9, +70.7] | 51 | -7.8 % [-16.5, +0.8] |
 
-**Saringan: >= 1 trade lama dengan rata-rata <= -5 % -> mode bayangan: belum memblokir (perlu >= 30 coin ditolak di data baru dan batas atas 95 % mereka di bawah rata-rata yang lolos)**
+**Guard: >= 5 old trades with mean <= +0 % -> ACTIVE: blocking (passed the new-data check)**
 
-Coin yang DITOLAK saringan ini (semua data, urut waktu; untuk evaluasi):
+Coins REJECTED by this guard (all data, time order; for evaluation):
 
-| pengirim | penerima | coin | coin lama selesai | naik >= 2x | rug tanpa naik | trade lama | rata-rata trade lama | trade kita di coin ini |
+| sender | recipient | coin | old coins finished | rose >= 2x | rug without rise | old trades | mean old trade | our trade on this coin |
 |---|---|---|--:|--:|--:|--:|--:|--:|
-| Biw4..PTUU | He7H..wj8h | FSd6..pump | 3 | 1 | 2 | 3 | -23.7 % | -73.2 % |
 | 8DfH..m8hU | 3b57..P334 | JECR..pump | 7 | 0 | 5 | 7 | -14.1 % | -2.5 % |
 | 8DfH..m8hU | HyiL..yxHp | pZpH..pump | 7 | 0 | 5 | 7 | -14.1 % | -10.1 % |
 | 8DfH..m8hU | J8t4..7THY | CCA4..pump | 7 | 0 | 5 | 7 | -14.1 % | -8.3 % |
-| DPqs..t1xo | 2VGm..XrDQ | B4Xn..pump | 1 | 0 | 1 | 1 | -6.6 % | -2.0 % |
 | 8DfH..m8hU | Has9..4z2E | B7LN..pump | 7 | 0 | 5 | 7 | -14.1 % | -8.3 % |
-| B48k..KAAn | Amfe..JHFW | 3g6c..pump | 2 | 2 | 0 | 2 | -5.7 % | -2.0 % |
 | 8DfH..m8hU | HHap..1sdP | dQ93..pump | 7 | 0 | 5 | 7 | -14.1 % | -1.5 % |
 | 8DfH..m8hU | 2ycf..L34r | bWPU..pump | 7 | 0 | 5 | 7 | -14.1 % | -2.0 % |
-| CKZ7..4R2M | GkLq..txW7 | F5is..pump | 2 | 0 | 2 | 2 | -9.2 % | -8.3 % |
 | 8DfH..m8hU | HTun..K4yw | GeH3..pump | 7 | 0 | 5 | 7 | -14.1 % | +5.2 % |
 | 8DfH..m8hU | Gef6..Fg9c | CrsW..pump | 7 | 0 | 5 | 7 | -14.1 % | -1.8 % |
 | 8DfH..m8hU | Get9..sQXh | 8QP6..pump | 7 | 0 | 5 | 7 | -14.1 % | +3.4 % |
 | 8DfH..m8hU | 12kq..PwNL | EDat..pump | 7 | 0 | 5 | 7 | -14.1 % | -1.7 % |
 | 8DfH..m8hU | HVz6..MRSA | 2qJX..pump | 7 | 0 | 5 | 7 | -14.1 % | -2.0 % |
-| FpwQ..E99Q | BFt6..SFoc | 7Hgt..pump | 2 | 0 | 2 | 2 | -5.0 % | +26.2 % |
 | 8DfH..m8hU | 2p3X..E1CK | HpiV..pump | 7 | 0 | 5 | 7 | -14.1 % | -2.0 % |
-| 5g7y..aBWs | BuhC..XwZU | d36A..pump | 3 | 0 | 0 | 2 | -96.0 % | +75.8 % |
-| 5g7y..aBWs | 8rQz..cfFr | AcRB..pump | 3 | 0 | 0 | 2 | -96.0 % | +88.0 % |
 | 8DfH..m8hU | BYze..iFZa | 8zjE..pump | 8 | 0 | 5 | 8 | -12.6 % | -2.0 % |
-| rfDz..sfXW | 6hQX..C9X7 | ECPc..pump | 1 | 0 | 0 | 1 | -14.2 % | -11.6 % |
-| 131Q..ZRVe | 54Em..ZNCc | 4zR1..7EfV | 1 | 0 | 1 | 1 | -13.1 % | -7.2 % |
-| FBfQ..Wnys | 3mDj..BaNN | P1d1..pump | 1 | 0 | 0 | 1 | -38.0 % | -2.0 % |
+| iGdF..Sdwu | Cs5o..eeKr | CpNH..pump | 6 | 0 | 3 | 6 | -0.2 % | +43.2 % |
+| Cc3b..TCu6 | x72C..nSNK | BGWD..pump | 35 | 9 | 10 | 29 | -3.0 % | -2.0 % |
+| iGdF..Sdwu | 97ne..knVW | Hi6S..pump | 18 | 0 | 5 | 17 | -1.1 % | -2.0 % |
 | AobV..SyrS | BoW7..7a5e | 7i1f..pump | 16 | 4 | 0 | 16 | -42.3 % | -9.7 % |
 | 8DfH..m8hU | 8J9c..Naey | o349..pump | 20 | 0 | 7 | 20 | -6.6 % | -2.0 % |
 | 5F1s..xUq1 | 63f3..4Jo2 | Gbwt..pump | 62 | 4 | 46 | 57 | -9.0 % | -2.0 % |
+| iGdF..Sdwu | 4oWG..ZpxL | 7cWU..pump | 19 | 0 | 5 | 18 | -1.2 % | -1.5 % |
 | 8DfH..m8hU | YE4p..VkHX | Gfhs..pump | 21 | 0 | 7 | 21 | -6.4 % | -1.4 % |
+| iGdF..Sdwu | C2R8..jA3V | 7oaB..pump | 19 | 0 | 5 | 18 | -1.2 % | +143.3 % |
 | Cc3b..TCu6 | 6DA5..H3N5 | BZWc..pump | 53 | 10 | 14 | 37 | -6.3 % | -0.7 % |
-| 5g7y..aBWs | 2F6p..pT18 | EcND..pump | 5 | 1 | 1 | 4 | -7.0 % | +27.0 % |
-| BNFQ..xpdT | 4U1Y..WP9g | 9NnD..pump | 17 | 0 | 7 | 3 | -9.3 % | -2.0 % |
 | Cc3b..TCu6 | Cxt7..Phqb | GA17..pump | 53 | 10 | 14 | 37 | -6.3 % | +6.1 % |
 | 5F1s..xUq1 | Bnio..2hK1 | HN7D..pump | 65 | 4 | 48 | 60 | -11.3 % | -7.4 % |
 | 5F1s..xUq1 | BCE2..z5dM | 5nk7..pump | 65 | 4 | 48 | 60 | -11.3 % | +26.6 % |
 | Cc3b..TCu6 | 73X4..rZrT | 6PVi..pump | 54 | 10 | 15 | 38 | -6.2 % | -2.0 % |
 | Cc3b..TCu6 | 3v2L..WeJ9 | 6sUL..pump | 54 | 10 | 15 | 38 | -6.2 % | -2.0 % |
-| 4NyK..LeFw | FRVp..QMoa | GuWX..pump | 1 | 0 | 1 | 1 | -96.9 % | -4.4 % |
 | 5F1s..xUq1 | CqMY..6W6M | 6aQ9..pump | 65 | 4 | 48 | 60 | -11.3 % | -18.2 % |
 | 49tk..F9Zc | 7C8B..Zywk | 5D3i..pump | 17 | 5 | 12 | 17 | -23.9 % | +57.3 % |
-| 4NyK..LeFw | Cfem..n3uW | 6hyd..pump | 1 | 0 | 1 | 1 | -96.9 % | +405.8 % |
-| 7Nth..Ahzu | BgeV..Uaq3 | 9996..pump | 2 | 0 | 2 | 2 | -54.0 % | -13.0 % |
 | 5F1s..xUq1 | 6Vcg..An4G | 5Run..pump | 66 | 5 | 48 | 61 | -11.3 % | -38.5 % |
+| 8DfH..m8hU | A8oA..ztVh | AXZ8..pump | 58 | 6 | 24 | 58 | -3.4 % | -2.0 % |
 | 337Y..C9aA | 5Nmy..mLU8 | 5p66..pump | 6 | 0 | 6 | 6 | -74.1 % | -5.1 % |
 | 4kCv..MrH3 | E24S..Dia4 | 4J64..pump | 37 | 2 | 34 | 37 | -6.4 % | +36.4 % |
-| 6LY1..zkzF | HtLx..LBPp | 9Ume..pump | 1 | 0 | 0 | 1 | -38.0 % | +575.1 % |
+| 5F1s..xUq1 | AyhR..Kkt5 | DZqK..pump | 94 | 15 | 54 | 89 | -2.9 % | -1.8 % |
+| 5F1s..xUq1 | 8vYp..xzx6 | FWMt..pump | 96 | 15 | 54 | 91 | -2.6 % | -66.1 % |
 | AobV..SyrS | 7ijL..7Jk5 | 6Ssb..pump | 21 | 5 | 3 | 21 | -17.9 % | -51.3 % |
-| 8JUE..gxfF | F3pr..xFg6 | AcaU..pump | 1 | 0 | 1 | 1 | -92.1 % | -91.1 % |
 | Cc3b..TCu6 | BDZv..xC9o | DJqW..pump | 64 | 11 | 18 | 48 | -10.1 % | -2.0 % |
 | 4vBN..NMMR | 8WZw..9iLV | 32ua..pump | 11 | 2 | 3 | 8 | -22.5 % | -12.6 % |
 | 8DfH..m8hU | J6Q9..Fjeg | 8pF2..pump | 77 | 11 | 24 | 77 | -7.1 % | -21.3 % |
 | 337Y..C9aA | 5Nmy..mLU8 | 6bNZ..pump | 7 | 0 | 6 | 7 | -72.8 % | -62.4 % |
+| 8DfH..m8hU | DdBW..YdMN | GDVt..pump | 79 | 11 | 24 | 77 | -7.1 % | -5.2 % |
+| FH8B..GKMp | 22Mj..4Pp6 | 7N6E..pump | 121 | 20 | 51 | 91 | -1.9 % | -2.0 % |
+| BQZi..NBfx | FjLa..83e5 | C3wF..2aUr | 17 | 2 | 0 | 17 | -5.0 % | -2.0 % |
+| HYky..347L | GyGp..ptu5 | FMs2..pump | 9 | 1 | 6 | 8 | -45.4 % | -2.0 % |
+| 337Y..C9aA | 5Nmy..mLU8 | BgpX..pump | 7 | 0 | 6 | 7 | -72.8 % | -73.8 % |
+| 5F1s..xUq1 | FBgz..mjpz | C8U9..pump | 108 | 19 | 54 | 103 | -2.5 % | -2.0 % |
+| 8DfH..m8hU | FccE..GQNq | E4TC..pump | 79 | 11 | 24 | 77 | -7.1 % | -2.0 % |
+| EuQP..1fcJ | 7JXZ..MxZs | 2HEu..Veq5 | 50 | 4 | 26 | 50 | -15.2 % | +80.8 % |
+| 8DfH..m8hU | 7qMM..h35C | 7Zma..pump | 82 | 11 | 24 | 79 | -6.9 % | +5.7 % |
+| 54HL..9Je1 | A6TJ..T9by | 2FJu..pump | 5 | 3 | 0 | 5 | -12.0 % | +19.3 % |
+| 6THo..i3UC | DFPJ..GSKz | HL25..pump | 7 | 1 | 0 | 7 | -5.3 % | -2.0 % |
+| 23RT..8GHo | DYd3..DSm5 | D2hM..pump | 6 | 0 | 0 | 6 | -1.9 % | -2.1 % |
+| 8DfH..m8hU | Hiv4..6zo5 | E6Hw..pump | 84 | 11 | 24 | 81 | -6.8 % | -21.4 % |
+| Cc3b..TCu6 | 9h6z..V8UV | 8KyQ..pump | 80 | 11 | 18 | 64 | -10.5 % | +19.6 % |
+| H9Dt..WNCN | E24S..Dia4 | DxVk..pump | 50 | 2 | 34 | 50 | -6.1 % | +9.5 % |
+| 5F1s..xUq1 | 6g7z..84LQ | FbrA..pump | 111 | 19 | 54 | 106 | -0.6 % | +1.4 % |
+| 8DfH..m8hU | HpCS..jMsk | Ho97..pump | 86 | 11 | 24 | 83 | -6.7 % | +10.6 % |
+| 8DfH..m8hU | 3W76..gJCc | 673F..YQ4n | 88 | 11 | 24 | 84 | -6.4 % | +40.9 % |
+| 8DfH..m8hU | AE2D..4r5w | 8Xyn..pump | 89 | 11 | 24 | 84 | -6.4 % | -0.3 % |
+| Cc3b..TCu6 | 9h6z..V8UV | 2ER4..pump | 93 | 11 | 18 | 74 | -9.6 % | +22.6 % |
+| G1N2..w9Pr | 8GjT..AArP | GkJj..pump | 17 | 3 | 0 | 16 | -7.6 % | -2.0 % |
+| JAaj..41rU | 9DyS..yeCE | Fxng..pump | 20 | 0 | 4 | 10 | -23.4 % | -101.9 % |
+| 8DfH..m8hU | 9JDW..MbpT | HDK1..pump | 90 | 11 | 24 | 84 | -6.4 % | -1.4 % |
+| A6Sv..2ibk | 2VGm..XrDQ | Cjv9..pump | 18 | 1 | 0 | 18 | -4.3 % | +26.4 % |
+| 5njZ..qLWZ | AKCi..tadg | 8YQv..pump | 38 | 0 | 28 | 38 | -13.3 % | -63.3 % |
+| 8DfH..m8hU | 8BTD..8exM | 2oH4..pump | 90 | 11 | 24 | 84 | -6.4 % | -2.0 % |
+| AobV..SyrS | 7ijL..7Jk5 | Cf6g..pump | 22 | 5 | 3 | 22 | -19.4 % | -82.2 % |
+| 8DfH..m8hU | 2Ped..EZVt | 3YV4..pump | 90 | 11 | 24 | 84 | -6.4 % | -2.0 % |
+| 8DfH..m8hU | aeEz..3o5t | Byyh..pump | 90 | 11 | 24 | 84 | -6.4 % | -0.7 % |
+| 8DfH..m8hU | CTpm..tdEG | EQNz..pump | 90 | 11 | 24 | 84 | -6.4 % | +4.7 % |
+| 8DfH..m8hU | CcjK..npJq | 6Wdq..pump | 90 | 11 | 24 | 84 | -6.4 % | -2.0 % |
+| 8DfH..m8hU | 21yx..w2v7 | 7bmX..pump | 90 | 11 | 24 | 84 | -6.4 % | +1.6 % |
+| 8DfH..m8hU | 3UMr..xXpV | EYfR..pump | 90 | 11 | 24 | 84 | -6.4 % | -2.0 % |
+| 8DfH..m8hU | 3Xid..akbw | FgKJ..pump | 90 | 11 | 24 | 84 | -6.4 % | -0.0 % |
+| 8DfH..m8hU | 4pS2..U94N | 8DNQ..pump | 90 | 11 | 24 | 84 | -6.4 % | -1.8 % |
+| JAaj..41rU | 9DyS..yeCE | DoRG..pump | 20 | 0 | 4 | 10 | -23.4 % | +13.4 % |
+| 9gXC..UsH9 | 4ngy..P7eK | 3BvP..pump | 9 | 1 | 6 | 8 | -45.4 % | -2.1 % |
+| 8DfH..m8hU | 8T1o..Z6zn | 2LLN..pump | 90 | 11 | 24 | 84 | -6.4 % | -1.4 % |
+| 5F1s..xUq1 | DDg5..YZW6 | 7d3S..pump | 114 | 19 | 54 | 109 | -1.2 % | -2.0 % |
+| Cc3b..TCu6 | 9h6z..V8UV | Gmvn..pump | 93 | 11 | 18 | 74 | -9.6 % | +66.9 % |
+| 2AQd..Picm | HhLB..NoQW | 9jXo..pump | 18 | 0 | 2 | 8 | -6.0 % | +7.6 % |
+| JBXk..GxKT | Ec59..NfHQ | Dg4z..pump | 15 | 1 | 5 | 8 | -0.8 % | -8.1 % |
+| Cc3b..TCu6 | 7ETW..byvi | EZPx..pump | 95 | 12 | 18 | 76 | -4.1 % | +6.2 % |
+| AobV..SyrS | D8na..C7yt | JDEC..pump | 52 | 15 | 4 | 52 | -5.7 % | -36.0 % |
+| 4YFH..X3F1 | 7JXZ..MxZs | 55Yh..T8uj | 61 | 5 | 26 | 61 | -12.0 % | -65.6 % |
+| 9tik..QiME | p3e7..iqCo | GDTZ..pump | 5 | 0 | 0 | 5 | -4.4 % | -1.8 % |
+| 8DfH..m8hU | 4sNG..2qPB | Hy59..pump | 98 | 11 | 24 | 89 | -6.6 % | -2.0 % |
+| 8DfH..m8hU | 93oA..P4oo | CP3Y..pump | 94 | 11 | 24 | 85 | -6.6 % | +13.8 % |
+| 4YFH..X3F1 | GKrw..8fRm | 3516..pump | 63 | 5 | 26 | 63 | -11.8 % | -44.8 % |
+| 4EHE..2jCX | 6CF7..ffxB | 3cyP..pump | 52 | 15 | 4 | 52 | -5.7 % | -2.0 % |
+| EB6w..ofHo | CSnQ..tbe5 | 48kW..pump | 39 | 11 | 0 | 26 | -3.1 % | -29.7 % |
+| 8DfH..m8hU | BEz4..mVV9 | CwGg..pump | 98 | 11 | 24 | 89 | -6.6 % | +13.4 % |
+| 5F1s..xUq1 | H8GJ..P2uQ | DQAo..pump | 115 | 19 | 54 | 110 | -2.0 % | +31.4 % |
+| EuQP..1fcJ | Aauh..jb3D | FwwX..pump | 67 | 6 | 28 | 66 | -10.1 % | -2.0 % |
+| 8DfH..m8hU | C1mJ..53u9 | CJ46..pump | 99 | 11 | 24 | 90 | -6.6 % | -1.8 % |
+| 8DfH..m8hU | 8uMq..F2PC | 8JeY..pump | 99 | 11 | 24 | 90 | -6.6 % | +2.0 % |
+| 8DfH..m8hU | 5du2..CAnD | G1ap..pump | 99 | 11 | 24 | 90 | -6.6 % | -61.9 % |
+| G9X7..Q3FE | 7ZsA..MVQg | 375n..pump | 30 | 1 | 6 | 18 | -7.4 % | -0.0 % |
+| 3L57..JK2u | B9un..PMQf | 8wX4..pump | 12 | 0 | 4 | 12 | -9.8 % | -23.9 % |
+| AobV..SyrS | D8na..C7yt | 5XXL..pump | 52 | 15 | 4 | 52 | -5.7 % | -45.4 % |
+| Cc3b..TCu6 | 7gwF..dwUd | 4gjm..pump | 102 | 12 | 18 | 82 | -3.9 % | +25.8 % |
+| FsKt..1UJS | rYxj..x5sv | 6bDU..pump | 16 | 0 | 13 | 11 | -2.9 % | -2.0 % |
+| 8DfH..m8hU | Htiz..YkpJ | BJgC..pump | 103 | 11 | 24 | 94 | -6.7 % | +32.0 % |
+| Fnca..ktLj | 45Ad..Y5dE | 9yDY..pump | 8 | 0 | 2 | 8 | -24.3 % | -2.3 % |
+| 6LY1..zkzF | GS4R..bJpU | 5sw9..pump | 18 | 3 | 0 | 16 | -7.6 % | -1.3 % |
+| AafG..hUvH | AJUp..n5mh | 38TG..pump | 10 | 1 | 3 | 8 | -0.5 % | -1.9 % |
+| 8DfH..m8hU | 5riJ..Nmy6 | BqD7..pump | 105 | 11 | 24 | 95 | -6.8 % | -10.0 % |
+| Cc3b..TCu6 | 7gwF..dwUd | DhvJ..pump | 102 | 12 | 18 | 82 | -3.9 % | +25.8 % |
+| 9EAj..LVKe | 7JXZ..MxZs | 2trw..ezgp | 98 | 8 | 28 | 98 | -5.9 % | -82.2 % |
 
-## ML-2: trade cepat kita di coin dari wallet itu untung? (memutuskan masuk RAM; di RAM = langsung beli)
+## ML-2: is our fast trade on a coin from that wallet profitable? (decides RAM; in RAM = buy at once)
 
-604 coin dari wallet penerima transfer yang bisa ditradingkan (258 untung). Coin hasil penelusuran Helius masuk ke rapor pengirim.
-Latih 317 / uji 182 coin (urut waktu).
+1028 tradable coins from wallets that received a transfer (421 profitable). Coins found by the Helius trace go into the sender report card.
+Latih 479 / uji 154 coin (urut waktu).
 
-## ML-2 uji fitur A: rapor tanpa rekam jejak trade
+## ML-2 feature test A: report card without trade track record
 
-2128 pengaturan dicoba. Terbaik di validasi: **pohon depth 1, 431 pohon, lr 0.2428611521523162, min_leaf 2, lambda 1.0344939396277744** (log-loss validasi 0.39642).
+2128 settings tried. Best on validation: **pohon depth 2, 40 pohon, lr 0.03, min_leaf 3, lambda 1** (validation log-loss -0.00000).
 
-| data uji (182 baris, 75 kejadian) | log-loss | AUC | PR-AUC |
+| test data (154 rows, 61 events) | log-loss | AUC | PR-AUC |
 |---|--:|--:|--:|
-| tanpa model (rata-rata lama) | 0.67788 | 0.500 | 0.412 |
-| hasil tuning | 0.70529 | 0.533 | 0.474 |
+| no model (old mean) | 0.68006 | 0.500 | 0.396 |
+| tuned | 0.69139 | 0.417 | 0.364 |
 
-Selisih log-loss (95 %): [-0.02449, +0.08731] (di bawah 0 = lebih baik)
+Log-loss change (95 %): [-0.00138, +0.02478] (below 0 = better)
 
-- cek kebocoran (label diacak 10 kali): AUC rata-rata 0.492 (batas 0,4 - 0,6)
-- 3 potongan waktu, selisih vs logistik biasa: -0.54761, tidak cukup data, -0.00305 (lebih baik di 2 dari 2 yang bisa diuji)
-- lolos uji akurasi: **TIDAK**
+- leak check (labels shuffled 10 times): mean AUC 0.512 (must be 0.4 - 0.6)
+- 3 time slices, change vs plain logistic: -0.02177, not enough data, -0.25901 (better in 2 of 2 testable)
+- passes the accuracy test: **NO**
 
-## ML-2 uji fitur B: + rekam jejak trade kita (coin lama pengirim dan wallet induknya)
+## ML-2 feature test B: + our trade track record (sender's and parent wallets' old coins)
 
-2128 pengaturan dicoba. Terbaik di validasi: **pohon depth 3, 464 pohon, lr 0.16030166365193993, min_leaf 9, lambda 21.052535599310094** (log-loss validasi 0.39228).
+2128 settings tried. Best on validation: **pohon depth 2, 40 pohon, lr 0.03, min_leaf 3, lambda 1** (validation log-loss -0.00000).
 
-| data uji (182 baris, 75 kejadian) | log-loss | AUC | PR-AUC |
+| test data (154 rows, 61 events) | log-loss | AUC | PR-AUC |
 |---|--:|--:|--:|
-| A: tanpa rekam jejak trade | 0.70529 | 0.533 | 0.474 |
-| hasil tuning | 0.70235 | 0.531 | 0.452 |
+| A: without trade track record | 0.69139 | 0.417 | 0.364 |
+| tuned | 0.69296 | 0.409 | 0.359 |
 
-Selisih log-loss (95 %): [-0.04168, +0.02973] (di bawah 0 = lebih baik)
+Log-loss change (95 %): [-0.00296, +0.00646] (below 0 = better)
 
-- cek kebocoran (label diacak 10 kali): AUC rata-rata 0.506 (batas 0,4 - 0,6)
-- 3 potongan waktu, selisih vs logistik biasa: -0.67355, tidak cukup data, -0.00251 (lebih baik di 2 dari 2 yang bisa diuji)
-- lolos uji akurasi: **TIDAK**
+- leak check (labels shuffled 10 times): mean AUC 0.497 (must be 0.4 - 0.6)
+- 3 time slices, change vs plain logistic: -0.02608, not enough data, -0.24883 (better in 2 of 2 testable)
+- passes the accuracy test: **NO**
 
-- **rekam jejak trade lolos uji** (B lebih baik dari A di data uji): **TIDAK** -> dimatikan (tidak dipakai model)
+- **trade track record passes** (B better than A on test data): **NO** -> off (not used by the model)
 
-## ML-2 (Algoritma 2): rapor pengirim -> masuk RAM (= langsung beli) atau tidak
+## ML-2 (Algorithm 2): sender report card -> into RAM (= buy at once) or not
 
-2128 pengaturan dicoba. Terbaik di validasi: **pohon depth 1, 431 pohon, lr 0.2428611521523162, min_leaf 2, lambda 1.0344939396277744** (log-loss validasi 0.39642).
+2128 settings tried. Best on validation: **pohon depth 2, 40 pohon, lr 0.03, min_leaf 3, lambda 1** (validation log-loss -0.00000).
 
-| data uji (182 baris, 75 kejadian) | log-loss | AUC | PR-AUC |
+| test data (154 rows, 61 events) | log-loss | AUC | PR-AUC |
 |---|--:|--:|--:|
-| tanpa model (rata-rata lama) | 0.67788 | 0.500 | 0.412 |
-| hasil tuning | 0.70529 | 0.533 | 0.474 |
+| no model (old mean) | 0.68006 | 0.500 | 0.396 |
+| tuned | 0.69139 | 0.417 | 0.364 |
 
-Selisih log-loss (95 %): [-0.02449, +0.08731] (di bawah 0 = lebih baik)
+Log-loss change (95 %): [-0.00138, +0.02478] (below 0 = better)
 
-- cek kebocoran (label diacak 10 kali): AUC rata-rata 0.492 (batas 0,4 - 0,6)
-- 3 potongan waktu, selisih vs logistik biasa: -0.54761, tidak cukup data, -0.00305 (lebih baik di 2 dari 2 yang bisa diuji)
-- lolos uji akurasi: **TIDAK**
+- leak check (labels shuffled 10 times): mean AUC 0.512 (must be 0.4 - 0.6)
+- 3 time slices, change vs plain logistic: -0.02177, not enough data, -0.25901 (better in 2 of 2 testable)
+- passes the accuracy test: **NO**
 
-### Aturan latih dari jurnal (A/B di data uji yang sama)
+### Training rules from papers (A/B on the same test data)
 
-| aturan | log-loss uji | AUC uji | PR-AUC uji | perubahan vs model terpilih (95 %) | hasil |
+| rule | test log-loss | test AUC | test PR-AUC | change vs chosen model (95 %, Bonferroni-corrected) | result |
 |---|--:|--:|--:|---|---|
-| model terpilih (tanpa aturan baru) | 0.70529 | 0.533 | 0.474 | - | - |
-| data baru diberi bobot lebih (tau 12 jam; Gama 2014) | 0.67792 | 0.500 | 0.412 | [-0.08741, +0.02446] | kalah / sama -> dibuang |
-| data baru diberi bobot lebih (tau 48 jam; Gama 2014) | 0.67792 | 0.500 | 0.412 | [-0.08743, +0.02444] | kalah / sama -> dibuang |
-| buang 0 negatif yang mungkin salah label (Frenay 2014) | 0.70529 | 0.533 | 0.474 | [+0.00000, +0.00000] | kalah / sama -> dibuang |
+| chosen model (no new rule) | 0.69139 | 0.417 | 0.364 | - | - |
+| newer data weighted more (tau 12 h; Gama 2014) | 0.72053 | 0.413 | 0.370 | [+0.00286, +0.05781] | kalah / sama -> dibuang |
+| newer data weighted more (tau 48 h; Gama 2014) | 0.74331 | 0.391 | 0.352 | [+0.02020, +0.08818] | kalah / sama -> dibuang |
+| weight = size of each coin's win/loss (cost-sensitive, Elkan 2001) | 0.93838 | 0.476 | 0.382 | [+0.12242, +0.37227] | kalah / sama -> dibuang |
+| drop 0 negatives that may be mislabelled (Frenay 2014) | 0.69139 | 0.417 | 0.364 | [+0.00000, +0.00000] | kalah / sama -> dibuang |
 
-Simulasi untung-rugi (trade cepat seperti label di atas; biaya 2 %):
+Profit simulation (fast trade as in the label above; costs 2 %):
 
-| cara | beli | untung rata-rata per beli | menang | 95 % |
+| method | buys | mean profit per buy | wins | 95 % |
 |---|--:|--:|--:|---|
-| beli semua coin uji | 182 | +9.9 % | 75 | [-1.3 %, +23.3 %] |
+| buy every test coin | 154 | +32.4 % | 61 | [+15.0 %, +51.8 %] |
 
-- model bayangan disimpan ke data/intel/models/ml2_SHADOW.txt (hanya untuk melihat prediksinya; tidak memutuskan RAM)
+- shadow model saved to data/intel/models/ml2_SHADOW.txt (only to watch its predictions; it does not decide RAM)
 
-Di data validasi tidak ada ambang yang untung. Keputusan: **TIDAK dipasang**.
+No threshold is profitable on validation data. Decision: **NOT installed**.
 
-# Corong: transfer (Alg 1) -> riwayat pengirim (Alg 2) -> ML-1 -> ML-2 -> RAM (execcards 1797011588608)
+# Funnel: transfer (Alg 1) -> sender history (Alg 2) -> ML-1 -> ML-2 -> RAM (execcards 1797022218995)
 
-Urutan ketat: sebuah transfer baru dinilai ML-2 dan disimpan SETELAH Algoritma 2 (riwayat Helius) selesai untuk pengirimnya.
+Strict order: a new transfer is scored by ML-2 and stored only AFTER Algorithm 2 (Helius history) has finished for its sender.
 
-- Helius di .rpc.env: **ada**
-- pengirim yang sudah selesai ditelusuri: 1341
-- pengirim baru dikirim ke antrean Algoritma 2 kali ini: 11
+- Helius in .rpc.env: **yes**
+- senders fully traced: 2784
+- new senders sent to the Algorithm 2 queue this time: 17
 
-| tahap | jumlah |
+| stage | count |
 |---|--:|
-| transfer calon yang dinilai ML-1 (`ml_scores`) | 17064 |
-| menunggu Algoritma 2 (riwayat Helius belum selesai) | 13174 |
-| ML-2 belum lolos uji | 2775 |
-| ML-1: peluang bikin coin di bawah batas | 867 |
-| sudah bikin coin (kartu selesai) | 248 |
-| **wallet di RAM (exec_cards)** | **0** |
+| candidate transfers scored by ML-1 (`ml_scores`) | 42438 |
+| waiting for Algorithm 2 (Helius history not finished) | 31805 |
+| ML-2 has not passed its test | 4564 |
+| ML-1: create probability below the limit | 2691 |
+| Algorithm 2: bad track record (our trades on its old coins lose) | 1827 |
+| already created a coin (card done) | 1551 |
+| **wallets in RAM (exec_cards)** | **0** |
 
-- saringan RAM (Algoritma 2): tolak pengirim kalau >= 1 trade kita di coin-coin lamanya (termasuk lewat wallet induk) rata-ratanya <= -5 %; mode bayangan (belum lolos uji, tidak memblokir; akan menolak 917 transfer)
-- batas ML-1 (`alg4_min_p_create`): 0.05
-- ML-2: belum lolos uji (daftar kosong)
-- Algoritma 4: wallet di RAM yang bikin coin = langsung BELI (tanpa analisa lagi, tanpa ML-3)
-- yang tidak layak hanya disimpan di DuckDB `transfer_archive` (bahan latihan), tidak dimuat ke RAM.
-- catatan evaluasi `ml_decision_log` (SEMUA keputusan, bagus dan jelek, dengan model yang memutuskan): 30589 baris, 5452 baru kali ini.
-- order beli belum dikirim oleh program: `live sniper` mencatat keputusan BELI/LEWATI ke `alg4_hits`.
+- RAM guard (Algorithm 2): reject a sender if >= 5 of our trades on its old coins (including via parent wallets) average <= +0 %; ACTIVE (blocking)
+- ML-1 limit (`alg4_min_p_create`): 0.05
+- ML-2: has not passed its test (list empty)
+- Algorithm 4: a wallet in RAM that creates a coin = BUY at once (no more analysis, no ML-3)
+- the rejected ones are only stored in DuckDB `transfer_archive` (training material), not loaded into RAM.
+- evaluation log `ml_decision_log` (ALL decisions, good and bad, with the model that decided): 81095 rows, 15796 new this time.
+- no buy order is sent by the program yet: `live sniper` records BUY/SKIP decisions in `alg4_hits`.
 
-## Prediksi ML-2 (bayangan): SHADOW 1797010419 (lolos uji: tidak)
+## ML-2 predictions (shadow): SHADOW 1797020958 (passed test: no)
 
-Peluang coin dari wallet penerima naik >= 2x, dari rapor pengirim (gRPC + Helius). **Hanya prediksi: tidak memutuskan RAM** sampai modelnya lolos uji.
+Probability that the recipient wallet's coin rises >= 2x, from the sender report card (gRPC + Helius). **Prediction only: does not decide RAM** until the model passes its test.
 
-- transfer yang pengirimnya selesai Algoritma 2: 3773
-- ambang (dari data validasi): 1.000 -> akan masuk RAM: **0**, tidak: 3773
+- transfers whose sender finished Algorithm 2: 10330
+- threshold (from validation data): 1.000 -> would go into RAM: **0**, not: 10330
 
-| peluang ML-2 | peluang ML-1 | pengirim | penerima | creator yang pernah didanai | coin mereka | coin jelek / selesai dinilai | keputusan bayangan | status sekarang |
+| ML-2 probability | ML-1 probability | sender | recipient | creators funded before | their coins | bad coins / finished | shadow decision | status now |
 |--:|--:|---|---|--:|--:|--:|---|---|
-| 87.7 % | 1.4 % | FBfQ..Wnys | EicQ..Ch98 | 6 | 26 | 1 / 2 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 85.4 % | 0.4 % | 5g7y..aBWs | EDzJ..qU9E | 5 | 14 | 3 / 3 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 82.7 % | 6.5 % | 7mGF..RfcF | HhQB..tmBa | 13 | 40 | 1 / 2 | tidak | ML-2 belum lolos uji |
-| 82.2 % | 91.7 % | is6M..r8KV | 8LjA..69fs | 4 | 289 | 35 / 36 | tidak | ML-2 belum lolos uji |
-| 82.2 % | 0.4 % | is6M..r8KV | 4Rx7..EJLt | 4 | 297 | 35 / 36 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 82.2 % | 9.2 % | is6M..r8KV | 8ZLU..iuXm | 7 | 300 | 36 / 37 | tidak | ML-2 belum lolos uji |
-| 81.8 % | 24.1 % | is6M..r8KV | BPT5..WNPF | 5 | 298 | 35 / 36 | tidak | ML-2 belum lolos uji |
-| 81.5 % | 5.4 % | FBfQ..Wnys | E9w9..d68m | 12 | 38 | 1 / 2 | tidak | ML-2 belum lolos uji |
-| 81.1 % | 0.0 % | 8QCV..RNn5 | HFSE..3z25 | 18 | 190 | 10 / 11 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.5 % | 1.0 % | 5g7y..aBWs | 2PgN..qmd7 | 5 | 14 | 3 / 3 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.5 % | 1.2 % | 5g7y..aBWs | 886v..hxpp | 5 | 14 | 3 / 3 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.3 % | 0.0 % | Hjuv..JqJA | D5FC..9srb | 18 | 187 | 10 / 11 | tidak | ML-1: peluang bikin coin di bawah batas |
-| 80.0 % | 5.5 % | 6LY1..zkzF | 3sgR..rSDt | 11 | 53 | 1 / 2 | tidak | ML-2 belum lolos uji |
-| 79.6 % | 6.0 % | 5ndL..HEPs | 53yA..inn2 | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 5.7 % | 5ndL..HEPs | C8dg..xdkY | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 6.7 % | 5ndL..HEPs | H6GW..bub8 | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 5.1 % | 5ndL..HEPs | 8jwr..zhJx | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 13.2 % | 5ndL..HEPs | 4kQ9..uEPL | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 15.3 % | 5ndL..HEPs | DUFh..gL4Z | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
-| 79.6 % | 9.8 % | 5ndL..HEPs | Gnwi..wzgE | 1 | 1 | - (belum ada) | tidak | ML-2 belum lolos uji |
+| 52.6 % | 6.1 % | 69ai..VSM1 | Eft2..DKay | 1 | 10 | 10 / 10 | no | ML-2 has not passed its test |
+| 52.5 % | 0.9 % | 9cDD..TTAX | HDLH..oyJB | 3 | 14 | - (none yet) | no | ML-1: create probability below the limit |
+| 52.5 % | 2.5 % | BmFd..ymy6 | BJaf..M9CR | 15 | 15 | 7 / 7 | no | ML-1: create probability below the limit |
+| 52.5 % | 1.3 % | 9cDD..TTAX | 6nEQ..kS8u | 3 | 14 | - (none yet) | no | ML-1: create probability below the limit |
+| 52.5 % | 23.7 % | 5njZ..qLWZ | Hoji..nD9F | 1 | 16 | - (none yet) | no | ML-2 has not passed its test |
+| 52.3 % | 6.4 % | 2UPz..Mt4s | 6Rsv..gsSX | 19 | 63 | 8 / 12 | no | ML-2 has not passed its test |
+| 52.3 % | 5.3 % | FohL..cLcr | DMZU..V6bb | 10 | 97 | 55 / 61 | no | Algorithm 2: bad track record (our trades on its old coins lose) |
+| 51.9 % | 7.2 % | 9jzY..ppnK | 32kd..hfvW | 3 | 25 | 14 / 14 | no | ML-2 has not passed its test |
+| 51.9 % | 0.6 % | 8JUE..gxfF | H5Sr..9xxR | 7 | 13 | 1 / 1 | no | ML-1: create probability below the limit |
+| 51.7 % | 0.7 % | 6LY1..zkzF | gs79..7f5z | 2 | 13 | - (none yet) | no | ML-1: create probability below the limit |
+| 51.7 % | 0.6 % | 6LY1..zkzF | B1aP..svg6 | 2 | 13 | - (none yet) | no | ML-1: create probability below the limit |
+| 51.7 % | 22.5 % | CviK..nJUN | DE8L..UVDC | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 38.8 % | CviK..nJUN | 8FVi..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 34.7 % | CviK..nJUN | 7Ess..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 26.5 % | CviK..nJUN | CJZz..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 28.1 % | CviK..nJUN | 5J2e..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 33.9 % | CviK..nJUN | 8uNS..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 19.1 % | CviK..nJUN | BinN..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 14.5 % | CviK..nJUN | AVN6..pump | 3 | 14 | 0 / 11 | no | ML-2 has not passed its test |
+| 51.7 % | 0.1 % | CviK..nJUN | jiJh..91L7 | 3 | 14 | 0 / 11 | no | ML-1: create probability below the limit |
 
-# Live prediction check (A precision, B lead time, C generalization) — run at 1797011581730
+# Live prediction check (A precision, B lead time, C generalization) — run at 1797022224988
 
-K28 rules: only scores BEFORE the recipient's create; lead time from the FIRST score >= tau; created = within horizon H after that score; recipients whose H has not closed are censored (left out). 21158 scored recipients.
+K28 rules: only scores BEFORE the recipient's create; lead time from the FIRST score >= tau; created = within horizon H after that score; recipients whose H has not closed are censored (left out). 36075 scored recipients.
 
 ## Horizon H = 1 h
 
-base rate (all scored recipients with a closed horizon, sampling-weighted): 0.43 % of 14378 recipients
+base rate (all scored recipients with a closed horizon, sampling-weighted): 0.32 % of 31855 recipients
 
 ### A. Did the predicted wallets create a coin within H?
 
 | p_create >= | recipients (closed H) | created | precision [95 % CI] | lift |
 |---|---|---|---|---|
-| 0.05 | 4679 | 272 | 5.8 % [5.2-6.5 %] | 13.4x |
-| 0.1 | 2124 | 192 | 9.0 % [7.9-10.3 %] | 20.9x |
-| 0.3 | 364 | 99 | 27.2 % [22.9-32.0 %] | 62.9x |
-| 0.5 | 114 | 56 | 49.1 % [40.1-58.2 %] | 113.5x |
-| 0.7 | 48 | 29 | 60.4 % [46.3-73.0 %] (too few: < 30 created) | 139.6x |
+| 0.05 | 9187 | 572 | 6.2 % [5.8-6.7 %] | 19.7x |
+| 0.1 | 4613 | 439 | 9.5 % [8.7-10.4 %] | 30.2x |
+| 0.3 | 1217 | 272 | 22.4 % [20.1-24.8 %] | 70.8x |
+| 0.5 | 445 | 167 | 37.5 % [33.2-42.1 %] | 118.9x |
+| 0.7 | 186 | 93 | 50.0 % [42.9-57.1 %] | 158.4x |
 
 ### B. Lead time (create - first score >= tau)
 
 | p_create >= | creators | median | p10 | p90 | >= 3 s before |
 |---|---|---|---|---|---|
-| 0.05 | 272 | 250 s | 13 s | 1831 s | 259 |
-| 0.1 | 192 | 267 s | 21 s | 2012 s | 188 |
-| 0.3 | 99 | 261 s | 17 s | 1820 s | 96 |
-| 0.5 | 56 | 396 s | 21 s | 2183 s | 55 |
-| 0.7 | 29 | 332 s | 12 s | 2183 s | 29 |
+| 0.05 | 572 | 239 s | 9 s | 2154 s | 550 |
+| 0.1 | 439 | 232 s | 9 s | 2238 s | 427 |
+| 0.3 | 272 | 201 s | 9 s | 2249 s | 266 |
+| 0.5 | 167 | 199 s | 9 s | 1826 s | 164 |
+| 0.7 | 93 | 163 s | 9 s | 2183 s | 93 |
 
 ### C. Later half, funders never seen in the earlier half
 
 | p_create >= | recipients | created | precision [95 % CI] |
 |---|---|---|---|
-| 0.1 | 676 | 103 | 15.2 % [12.7-18.1 %] |
-| 0.3 | 149 | 66 | 44.3 % [36.6-52.3 %] |
-| 0.5 | 61 | 39 | 63.9 % [51.4-74.8 %] |
+| 0.1 | 2620 | 328 | 12.5 % [11.3-13.8 %] |
+| 0.3 | 869 | 226 | 26.0 % [23.2-29.0 %] |
+| 0.5 | 346 | 144 | 41.6 % [36.5-46.9 %] |
 
 ## Horizon H = 24 h
 
-base rate (all scored recipients with a closed horizon, sampling-weighted): 1.63 % of 7723 recipients
+base rate (all scored recipients with a closed horizon, sampling-weighted): 3.88 % of 8106 recipients
 
 ### A. Did the predicted wallets create a coin within H?
 
 | p_create >= | recipients (closed H) | created | precision [95 % CI] | lift |
 |---|---|---|---|---|
-| 0.05 | 1943 | 289 | 14.9 % [13.4-16.5 %] | 9.1x |
-| 0.1 | 792 | 199 | 25.1 % [22.2-28.3 %] | 15.4x |
-| 0.3 | 147 | 101 | 68.7 % [60.8-75.6 %] | 42.2x |
-| 0.5 | 75 | 56 | 74.7 % [63.8-83.1 %] | 45.9x |
-| 0.7 | 37 | 29 | 78.4 % [62.8-88.6 %] (too few: < 30 created) | 48.2x |
+| 0.05 | 2293 | 639 | 27.9 % [26.1-29.7 %] | 7.2x |
+| 0.1 | 1082 | 489 | 45.2 % [42.3-48.2 %] | 11.7x |
+| 0.3 | 354 | 308 | 87.0 % [83.1-90.1 %] | 22.4x |
+| 0.5 | 205 | 186 | 90.7 % [86.0-94.0 %] | 23.4x |
+| 0.7 | 112 | 104 | 92.9 % [86.5-96.3 %] | 23.9x |
 
 ### B. Lead time (create - first score >= tau)
 
 | p_create >= | creators | median | p10 | p90 | >= 3 s before |
 |---|---|---|---|---|---|
-| 0.05 | 289 | 267 s | 14 s | 2535 s | 276 |
-| 0.1 | 199 | 292 s | 21 s | 2336 s | 195 |
-| 0.3 | 101 | 267 s | 17 s | 2183 s | 98 |
-| 0.5 | 56 | 396 s | 21 s | 2183 s | 55 |
-| 0.7 | 29 | 332 s | 12 s | 2183 s | 29 |
+| 0.05 | 639 | 321 s | 10 s | 3894 s | 617 |
+| 0.1 | 489 | 303 s | 11 s | 3648 s | 477 |
+| 0.3 | 308 | 332 s | 9 s | 4295 s | 302 |
+| 0.5 | 186 | 328 s | 9 s | 3648 s | 183 |
+| 0.7 | 104 | 223 s | 9 s | 3648 s | 104 |
 
 ### C. Later half, funders never seen in the earlier half
 
 | p_create >= | recipients | created | precision [95 % CI] |
 |---|---|---|---|
-| 0.1 | 104 | 104 | 100.0 % [96.4-100.0 %] |
-| 0.3 | 66 | 66 | 100.0 % [94.5-100.0 %] |
-| 0.5 | 39 | 39 | 100.0 % [91.0-100.0 %] |
+| 0.1 | 363 | 363 | 100.0 % [99.0-100.0 %] |
+| 0.3 | 253 | 253 | 100.0 % [98.5-100.0 %] |
+| 0.5 | 160 | 160 | 100.0 % [97.7-100.0 %] |
 
 ## Horizon H = 72 h (owner horizon)
 
-base rate (all scored recipients with a closed horizon, sampling-weighted): 1.63 % of 7723 recipients
+base rate (all scored recipients with a closed horizon, sampling-weighted): 3.88 % of 8106 recipients
 
 ### A. Did the predicted wallets create a coin within H?
 
 | p_create >= | recipients (closed H) | created | precision [95 % CI] | lift |
 |---|---|---|---|---|
-| 0.05 | 1943 | 289 | 14.9 % [13.4-16.5 %] | 9.1x |
-| 0.1 | 792 | 199 | 25.1 % [22.2-28.3 %] | 15.4x |
-| 0.3 | 147 | 101 | 68.7 % [60.8-75.6 %] | 42.2x |
-| 0.5 | 75 | 56 | 74.7 % [63.8-83.1 %] | 45.9x |
-| 0.7 | 37 | 29 | 78.4 % [62.8-88.6 %] (too few: < 30 created) | 48.2x |
+| 0.05 | 2293 | 639 | 27.9 % [26.1-29.7 %] | 7.2x |
+| 0.1 | 1082 | 489 | 45.2 % [42.3-48.2 %] | 11.7x |
+| 0.3 | 354 | 308 | 87.0 % [83.1-90.1 %] | 22.4x |
+| 0.5 | 205 | 186 | 90.7 % [86.0-94.0 %] | 23.4x |
+| 0.7 | 112 | 104 | 92.9 % [86.5-96.3 %] | 23.9x |
 
 ### B. Lead time (create - first score >= tau)
 
 | p_create >= | creators | median | p10 | p90 | >= 3 s before |
 |---|---|---|---|---|---|
-| 0.05 | 289 | 267 s | 14 s | 2535 s | 276 |
-| 0.1 | 199 | 292 s | 21 s | 2336 s | 195 |
-| 0.3 | 101 | 267 s | 17 s | 2183 s | 98 |
-| 0.5 | 56 | 396 s | 21 s | 2183 s | 55 |
-| 0.7 | 29 | 332 s | 12 s | 2183 s | 29 |
+| 0.05 | 639 | 321 s | 10 s | 3894 s | 617 |
+| 0.1 | 489 | 303 s | 11 s | 3648 s | 477 |
+| 0.3 | 308 | 332 s | 9 s | 4295 s | 302 |
+| 0.5 | 186 | 328 s | 9 s | 3648 s | 183 |
+| 0.7 | 104 | 223 s | 9 s | 3648 s | 104 |
 
 ### C. Later half, funders never seen in the earlier half
 
 | p_create >= | recipients | created | precision [95 % CI] |
 |---|---|---|---|
-| 0.1 | 104 | 104 | 100.0 % [96.4-100.0 %] |
-| 0.3 | 66 | 66 | 100.0 % [94.5-100.0 %] |
-| 0.5 | 39 | 39 | 100.0 % [91.0-100.0 %] |
+| 0.1 | 363 | 363 | 100.0 % [99.0-100.0 %] |
+| 0.3 | 253 | 253 | 100.0 % [98.5-100.0 %] |
+| 0.5 | 160 | 160 | 100.0 % [97.7-100.0 %] |
 
-# Paper-trading simulation (live, NO real buy) — 233 closed coins
+# Paper-trading simulation (live, NO real buy) — 1892 closed coins
 
 Rules: config sim_* (decision at the coin's birth from data known before it; BUY = p_create >= sim_p_min and creator/family not bad; entry first trade >= 3 s; TP 2x at real liquidity, SL 0.5x, else exit after 2 h, drained = 0; cost 5 % round trip). Win = net pnl > 1x. SKIP_BAD / LOW_P are simulated as if bought, to check that skipping was right.
 
@@ -406,24 +473,24 @@ Rules: config sim_* (decision at the coin's birth from data known before it; BUY
 
 | group | coins | filled | win rate | avg return / trade | total return (units of 1 stake) | profit factor | coin outcome (label L3) | exits |
 |---|---|---|---|---|---|---|---|---|
-| BUY | 82 | 81 | 12/81 = 14.8 % [CI 8.7-24.1 %] | -45.3 % | -36.68 | 0.19 | {"moonshot/up": 2, "quiet": 1, "rug": 79} | {"DEV_SOLD": 26, "DRAINED": 4, "NO_ENTRY": 1, "SL": 39, "TIME": 3, "TP": 9} |
-| LOW_P | 134 | 125 | 12/125 = 9.6 % [CI 5.6-16.0 %] | -61.3 % | -76.57 | 0.11 | {"flat": 1, "moonshot/up": 1, "quiet": 13, "rug": 119} | {"CREATOR_EARLY": 2, "DEV_SOLD": 39, "DRAINED": 26, "NO_ENTRY": 9, "SL": 43, "TIME": 5, "TP": 10} |
-| SKIP_BAD | 17 | 17 | 0/17 = 0.0 % [CI 0.0-18.4 %] (TOO FEW, no claim) | -83.4 % | -14.19 | 0.00 | {"rug": 17} | {"CREATOR_EARLY": 17} |
+| BUY | 1121 | 951 | 99/951 = 10.4 % [CI 8.6-12.5 %] | -54.4 % | -517.68 | 0.13 | {"flat": 8, "moonshot/up": 2, "quiet": 180, "rug": 931} | {"DEV_SOLD": 419, "DRAINED": 61, "NO_ENTRY": 170, "SL": 347, "TIME": 39, "TP": 85} |
+| LOW_P | 726 | 595 | 54/595 = 9.1 % [CI 7.0-11.7 %] | -62.0 % | -368.66 | 0.10 | {"down": 1, "flat": 2, "moonshot/up": 4, "quiet": 140, "rug": 579} | {"CREATOR_EARLY": 2, "DEV_SOLD": 208, "DRAINED": 47, "NO_ENTRY": 131, "SL": 233, "TIME": 61, "TP": 44} |
+| SKIP_BAD | 45 | 44 | 0/44 = 0.0 % [CI 0.0-8.0 %] | -74.3 % | -32.69 | 0.00 | {"quiet": 4, "rug": 41} | {"CREATOR_EARLY": 17, "DEV_SOLD": 7, "DRAINED": 6, "NO_ENTRY": 1, "SL": 12, "TIME": 2} |
 
 ## By p_create band (all decisions)
 
 | group | coins | filled | win rate | avg return / trade | total return (units of 1 stake) | profit factor | coin outcome (label L3) | exits |
 |---|---|---|---|---|---|---|---|---|
 
-| p >= 0.7 | 24 | 24 | 1/24 = 4.2 % [CI 0.7-20.2 %] (TOO FEW, no claim) | -47.8 % | -11.47 | 0.07 | {"moonshot/up": 1, "rug": 23} | {"CREATOR_EARLY": 3, "DEV_SOLD": 1, "SL": 16, "TIME": 3, "TP": 1} |
-| p 0.5-0.7 | 51 | 51 | 4/51 = 7.8 % [CI 3.1-18.5 %] | -67.7 % | -34.54 | 0.06 | {"rug": 51} | {"CREATOR_EARLY": 14, "DEV_SOLD": 21, "SL": 14, "TP": 2} |
-| p 0.3-0.5 | 24 | 23 | 7/23 = 30.4 % [CI 15.6-50.9 %] (TOO FEW, no claim) | -21.1 % | -4.85 | 0.54 | {"moonshot/up": 1, "quiet": 1, "rug": 22} | {"DEV_SOLD": 4, "DRAINED": 4, "NO_ENTRY": 1, "SL": 9, "TP": 6} |
-| p 0.1-0.3 | 91 | 87 | 5/87 = 5.7 % [CI 2.5-12.8 %] | -67.3 % | -58.58 | 0.05 | {"flat": 1, "quiet": 6, "rug": 84} | {"CREATOR_EARLY": 2, "DEV_SOLD": 30, "DRAINED": 19, "NO_ENTRY": 4, "SL": 31, "TIME": 2, "TP": 3} |
-| p 0.05-0.1 | 43 | 38 | 7/38 = 18.4 % [CI 9.2-33.4 %] | -47.3 % | -17.99 | 0.26 | {"moonshot/up": 1, "quiet": 7, "rug": 35} | {"DEV_SOLD": 9, "DRAINED": 7, "NO_ENTRY": 5, "SL": 12, "TIME": 3, "TP": 7} |
+| p >= 0.7 | 353 | 274 | 17/274 = 6.2 % [CI 3.9-9.7 %] | -56.1 % | -153.68 | 0.06 | {"flat": 3, "moonshot/up": 1, "quiet": 88, "rug": 261} | {"CREATOR_EARLY": 3, "DEV_SOLD": 128, "DRAINED": 31, "NO_ENTRY": 79, "SL": 88, "TIME": 14, "TP": 10} |
+| p 0.5-0.7 | 295 | 259 | 30/259 = 11.6 % [CI 8.2-16.1 %] | -54.0 % | -139.94 | 0.15 | {"flat": 3, "quiet": 38, "rug": 254} | {"CREATOR_EARLY": 14, "DEV_SOLD": 115, "DRAINED": 9, "NO_ENTRY": 36, "SL": 90, "TIME": 5, "TP": 26} |
+| p 0.3-0.5 | 518 | 462 | 52/462 = 11.3 % [CI 8.7-14.5 %] | -55.6 % | -256.76 | 0.15 | {"flat": 2, "moonshot/up": 1, "quiet": 58, "rug": 457} | {"DEV_SOLD": 183, "DRAINED": 27, "NO_ENTRY": 56, "SL": 181, "TIME": 22, "TP": 49} |
+| p 0.1-0.3 | 356 | 299 | 27/299 = 9.0 % [CI 6.3-12.8 %] | -59.5 % | -178.00 | 0.10 | {"down": 1, "flat": 2, "moonshot/up": 1, "quiet": 60, "rug": 292} | {"CREATOR_EARLY": 2, "DEV_SOLD": 110, "DRAINED": 31, "NO_ENTRY": 57, "SL": 125, "TIME": 10, "TP": 21} |
+| p 0.05-0.1 | 370 | 296 | 27/296 = 9.1 % [CI 6.3-12.9 %] | -64.4 % | -190.66 | 0.10 | {"moonshot/up": 3, "quiet": 80, "rug": 287} | {"DEV_SOLD": 98, "DRAINED": 16, "NO_ENTRY": 74, "SL": 108, "TIME": 51, "TP": 23} |
 
 ## $100 account, 1/4 Kelly (BUY trades in time order; a stake uses only trades closed before it opened, K26)
 
-trades 81, final equity $100.00 (+0.0 %), max drawdown 0.0 %
+trades 951, final equity $100.00 (+0.0 %), max drawdown 0.0 %
 
 | # | coin | p | creator sell plan | exit | net x | stake | P/L | equity | sizing / outcome |
 |---|---|---|---|---|---|---|---|---|---|

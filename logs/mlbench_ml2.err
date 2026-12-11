@@ -1,0 +1,9 @@
+ml2 all coins base rate (no model): 0 s
+ml2 all coins our GBDT: 11 s
+ml2 all coins CatBoost: 290 s
+ml2 all coins XGBoost: 110 s
+ml2 coins whose sender has a track record base rate (no model): 0 s
+ml2 coins whose sender has a track record our GBDT: 1 s
+ml2 coins whose sender has a track record CatBoost: 215 s
+ml2 coins whose sender has a track record XGBoost: 65 s
+EXIT 0

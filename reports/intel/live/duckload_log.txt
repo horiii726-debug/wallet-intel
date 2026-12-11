@@ -313,3 +313,15 @@ C:\Users\horii\wallet_intel\tools\duckdb\duckdb.exe (PID 2192)
 1797013556632 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB
 1797014156632 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB
 1797014756633 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB
+1797015356634 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1294.5 MB
+1797015977899 pass: files loaded+deleted 15 (387.3 MB tsv), failed 0; rows in 1312702 = loaded 1216417 + duplicates 96285 + quarantined 0 (PASS); duckdb 1502.4 MB
+1797016577900 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1502.4 MB
+1797017177901 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1502.4 MB
+1797017777901 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1502.4 MB
+1797018377905 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1502.4 MB
+1797018977906 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1502.4 MB
+1797019599204 pass: files loaded+deleted 15 (342.1 MB tsv), failed 0; rows in 1167345 = loaded 1080618 + duplicates 86727 + quarantined 0 (PASS); duckdb 1647.3 MB
+1797020199205 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1647.3 MB
+1797020799205 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1647.3 MB
+1797021399206 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1647.3 MB
+1797021999207 pass: files loaded+deleted 0 (0.0 MB tsv), failed 0; rows in 0 = loaded 0 + duplicates 0 + quarantined 0 (PASS); duckdb 1647.3 MB

@@ -1,52 +1,52 @@
 # Simulasi exit + take-profit (exitbt)
 
-Coin dipantau 3605: latih = 2163 paling lama, uji = 1442 paling baru. **73920 setingan disimulasikan** di data latih dan uji dalam 248.0 s: TP tanpa / 1.2x..6.0x tiap 0.2; porsi jual di TP 100 / 50 / 25 % (sisanya = runner pengejar moonshot, keluar saat harga turun 20 / 35 / 50 % dari puncak atau dev jual, batas 30x); wallet tanpa riwayat jual: jam jual populasi (~1 s) atau tahan maks 5..300 s; stop-loss tanpa / -30 / -50 %; keluar saat dev jual ya/tidak sebelum TP; jeda 0..5 s sebelum jam jual wallet itu; skip blacklist ya/tidak. Coin yang tidak pernah sampai TP tetap dijual di jam jual wallet itu (pengaman rug). Latensi 0.214 s, biaya 2 % (+1 % untuk penjualan runner). Setingan dipilih HANYA di data latih; data uji hanya dilaporkan.
+Coins watched 5917: train = 3550 oldest, test = 2367 newest. **73920 settings simulated** on train and test data in 738.0 s: TP none / 1.2x..6.0x step 0.2; share sold at TP 100 / 50 / 25 % (the rest = a runner chasing a moonshot, exits when the price is 20 / 35 / 50 % below the peak or the dev sells, cap 30x); wallets with no sell history: population sell time (~1 s) or hold max 5..300 s; stop-loss none / -30 / -50 %; exit when the dev sells yes/no before TP; delay 0..5 s before that wallet's sell time; skip blacklist yes/no. Coins that never reach TP are still sold at that wallet's sell time (rug safety). Latency 0.214 s, costs 2 % (+1 % for the runner sale). Settings are chosen ONLY on train data; test data is only reported.
 
-| urutan di LATIH | setingan | LATIH trade | LATIH rata-rata | UJI trade | UJI rata-rata |
+| rank on TRAIN | setting | TRAIN trades | TRAIN mean | TEST trades | TEST mean |
 |--:|---|--:|--:|--:|--:|
-| 1 | TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist true | 1409 | +0.114 | 968 | +0.018 |
-| 2 | TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0.5 s, skip blacklist true | 1573 | +0.113 | 1297 | +0.009 |
-| 3 | TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0 s, skip blacklist true | 1588 | +0.112 | 1318 | +0.016 |
-| 4 | TP 3.4x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist true | 1409 | +0.112 | 968 | +0.016 |
-| 5 | TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 1 s, skip blacklist true | 1564 | +0.112 | 1290 | +0.006 |
-| 6 | TP 3.4x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0.5 s, skip blacklist true | 1573 | +0.111 | 1297 | +0.009 |
-| 7 | TP 3.4x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0 s, skip blacklist true | 1588 | +0.111 | 1318 | +0.015 |
-| 8 | TP 3.8x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0.5 s, skip blacklist true | 1573 | +0.110 | 1297 | +0.009 |
-| 9 | TP 3.8x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist true | 1409 | +0.110 | 968 | +0.018 |
-| 10 | TP 4.4x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual false, jeda 0.5 s, skip blacklist true | 1573 | +0.109 | 1297 | +0.003 |
-| 11 | TP 4.8x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual false, jeda 0.5 s, skip blacklist true | 1573 | +0.109 | 1297 | +0.003 |
-| 12 | TP 4.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual false, jeda 0.5 s, skip blacklist true | 1573 | +0.109 | 1297 | +0.003 |
-| 13 | TP 3.4x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 1 s, skip blacklist true | 1564 | +0.109 | 1290 | +0.006 |
-| 14 | TP 3.8x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0 s, skip blacklist true | 1588 | +0.109 | 1318 | +0.016 |
-| 15 | TP 3.8x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 1 s, skip blacklist true | 1564 | +0.108 | 1290 | +0.006 |
+| 1 | TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.077 | 1320 | +0.053 |
+| 2 | TP 3.4x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 60 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.076 | 1320 | +0.065 |
+| 3 | TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist false | 2553 | +0.075 | 1320 | +0.053 |
+| 4 | TP 3.4x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.075 | 1320 | +0.054 |
+| 5 | TP 3.8x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.075 | 1320 | +0.051 |
+| 6 | TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 60 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.075 | 1320 | +0.064 |
+| 7 | TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 120 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.075 | 1320 | +0.057 |
+| 8 | TP 3.8x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist false | 2553 | +0.073 | 1320 | +0.051 |
+| 9 | TP 5.4x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.073 | 1320 | +0.049 |
+| 10 | TP 5.2x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.073 | 1320 | +0.050 |
+| 11 | TP 3.4x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist false | 2553 | +0.073 | 1320 | +0.054 |
+| 12 | TP 3.8x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 60 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.073 | 1320 | +0.062 |
+| 13 | TP 5.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.073 | 1320 | +0.049 |
+| 14 | TP 5.0x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.073 | 1320 | +0.049 |
+| 15 | TP 4.0x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | 2347 | +0.073 | 1320 | +0.051 |
 
-Walk-forward (pilih di coin yang lebih lama, nilai di blok berikutnya):
+Walk-forward (choose on older coins, score on the next block):
 
-| coin latih | coin dinilai | dipilih | rata-rata di blok |
+| train coins | coins scored | chosen | mean in block |
 |--:|--:|---|--:|
-| 1442 | 540 | TP 4.4x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual false, jeda 0.5 s, skip blacklist true | +0.022 |
-| 1982 | 541 | TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0.5 s, skip blacklist true | +0.015 |
-| 2523 | 541 | TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist true | +0.074 |
-| 3064 | 541 | TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist true | -0.048 |
+| 2366 | 888 | TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | +0.035 |
+| 3254 | 887 | TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | -0.026 |
+| 4141 | 888 | TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | +0.082 |
+| 5029 | 888 | TP 3.4x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 60 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | +0.084 |
 
-Di data UJI: 17 coin moonshot (puncak >= 10x), 910 coin rug tanpa naik (puncak < 2x, dev jual).
+On TEST data: 20 moonshot coins (peak >= 10x), 1708 rugs without a rise (peak < 2x, dev sold).
 
-| exit | rata-rata di moonshot | terbaik di moonshot | rata-rata di rug tanpa naik |
+| exit | mean on moonshots | best on moonshots | mean on rugs without a rise |
 |---|--:|--:|--:|
-| terbaik jual-semua: TP 2.0x, jual semua di TP, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 0 s, skip blacklist true | +1.324 | +3.980 | -0.076 |
-| terbaik keseluruhan (dipilih): TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist true | +2.135 | +6.300 | -0.080 |
+| best sell-all: TP 2.0x, sell all at TP, wallets with no sell history held max 120 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | +1.990 | +3.980 | -0.078 |
+| best overall (chosen): TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true | +3.194 | +13.567 | -0.080 |
 
-Masuk di blok 0 (target kita) vs blok 1, setingan terpilih, data UJI:
+Entry in block 0 (our target) vs block 1, chosen setting, TEST data:
 
-| masuk | trade | rata-rata | untung | moonshot ditradingkan (dari 17) | rata-rata di moonshot | rata-rata di rug tanpa naik |
+| entry | trades | mean | profitable | moonshots traded (of 20) | mean on moonshots | mean on rugs without a rise |
 |---|--:|--:|--:|--:|--:|--:|
-| blok 0 (bersamaan create, < 10 ms) | 968 | +0.018 | 34.4 % | 14 | +2.135 | -0.080 |
-| blok 1 (satu blok sesudahnya) | 871 | -0.013 | 31.7 % | 13 | +2.148 | -0.101 |
+| blok 0 (bersamaan create, < 10 ms) | 1320 | +0.053 | 34.2 % | 16 | +3.194 | -0.080 |
+| blok 1 (satu blok sesudahnya) | 1150 | -0.032 | 33.0 % | 15 | +1.218 | -0.113 |
 
-Label ML-2 (terbaik di LATIH, tanpa blacklist): TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist false -> data/intel/models/trade_setting.tsv
+ML-2 label (best on TRAIN, no blacklist): TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist false -> data/intel/models/trade_setting.tsv
 
-**Dipilih di LATIH (rata-rata +0.114): TP 3.6x, jual 25 % di TP, sisanya keluar saat turun 20 % dari puncak / dev jual, wallet tanpa riwayat jual ditahan maks 300 s, tanpa stop-loss, keluar saat dev jual true, jeda 5 s, skip blacklist true** -> UJI rata-rata +0.018, median -0.020, untung 34.4 %, keluar sebelum dev jual 62.2 %. Hanya jam jual di UJI: +0.013. Blok walk-forward yang untung: 3 dari 4.
+**Chosen on TRAIN (mean +0.077): TP 3.6x, sell 25 % at TP, the rest exits when 20 % below the peak / dev sells, wallets with no sell history held max 300 s, tanpa stop-loss, exit when the dev sells true, delay 5 s, skip blacklist true** -> TEST mean +0.053, median -0.020, profitable 34.2 %, exit before the dev sells 68.5 %. Sell-time only on TEST: +0.035. Profitable walk-forward blocks: 3 of 4.
 
-DIPASANG: data/intel/models/exit_CURRENT.tsv (UJI positif, lebih baik dari jam jual saja, dan >= 3 dari 4 blok walk-forward untung).
+INSTALLED: data/intel/models/exit_CURRENT.tsv (TEST positive, better than sell-time only, and >= 3 of 4 walk-forward blocks profitable).
 
-Batas: masuk di blok 0 tepat setelah beli dev itu optimis (order kita harus sampai di blok yang sama); dampak harga dari order kita sendiri belum dihitung; dev = fee payer create.
+Limits: entry in block 0 right after the dev's buy is optimistic (our order must land in the same block); the price impact of our own order is not counted yet; dev = create fee payer.

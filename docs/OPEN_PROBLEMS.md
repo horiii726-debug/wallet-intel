@@ -4,8 +4,10 @@ Listed from most to least important. Each item gives the problem, why it matters
 
 ## A. Data
 
-1. **Too little history.**
+1. **Too little history (the main root cause, see RESULTS §8).**
+   - In 14 days the gRPC capture ran only 23.8 h in total, in 13 pieces (longest 11.6 h).
    - Training data covers only about 1.5 days: 30 Nov and 11 Dec.
+   - ML-1 gets better with more data (AUC 0.889 → 0.923 when the training rows double); ML-2 does not yet.
    - `xfer_index` (the transfer history used by the research features) covers only 11 Dec 09:20–16:00 UTC, so only 2,193 of 5,066 ML-1 rows have any sender history.
    - Most research features can therefore only be judged on the newest slice.
    - **Plan:** keep capturing. Re-test every feature group when ≥ 3 days exist; the full code is kept in a backup of `featlab.rs`.
@@ -23,7 +25,7 @@ Listed from most to least important. Each item gives the problem, why it matters
    - Two Helius keys give about 5–6 calls/s. One sender needs about 43 calls, so the speed is about 7.6 senders/min.
    - About 2,750 creator-funding senders are still untraced. ETA is about 12 h.
    - **Fix:** add more keys as `HELIUS_RPC_URL_3` ... `_9` in `.rpc.env` (the code already supports them), or a paid plan.
-8. **Only about 28 % of coins have a sender track record.** Many senders are one-time middle wallets; their history is in the parent wallet. Parent tracing is built, but coverage grows only as fast as item 7 allows.
+8. **Only about 27 % of coins have a sender track record.** Many senders are one-time middle wallets; their history is in the parent wallet. 758 of 1,560 parents had never been traced because they waited behind the other lanes; since 12 Dec untraced parents take the first third of every round, and closed coins are reused instead of fetched again. Coverage still grows only as fast as item 7 allows.
 9. **`peak_s` and `rug_s` (seconds to ATH, seconds to rug) are collected but not yet ML-2 features.** Only 16 coins had them at the last check. They will be wired in and A/B tested once there are enough.
 10. **Dev token transfers are not traced.** The owner wants to know whether the dev moves tokens to other wallets after the create. This is not built yet; it needs Helius token-transfer calls.
 
@@ -35,14 +37,16 @@ Listed from most to least important. Each item gives the problem, why it matters
 
 ## D. ML-2
 
-14. **ML-2 is not good enough to install.**
+14. **ML-2 is not good enough to install** (stays at coin-flip in the learning curve).
+    - 97 % of the total profit comes from the top 5 % of coins; without them the mean is +0.4 %. A model must find about 42 big winners in 849 rows.
+    - Until an ML-2 passes, RAM holds every wallet that passes ML-1 (buy-all, owner 12 Dec).
     - It was trained on 600 coins (192 profitable): AUC 0.543, about coin-flip.
     - No buy threshold made money on validation.
     - Buying everything gave +9.6 % mean, but the 95 % interval [−0.7 %, +21.1 %] includes 0.
 15. **The RAM guard rejects the wrong coins.**
     - Coins rejected for "old trades lose on average" made +58.5 % (n = 15, interval [−33.5, +150.5]).
     - Coins passed made +5.2 %.
-    - Too few coins to conclude, so the guard stays in shadow mode.
+    - Too few coins to conclude at that time. Since `autotune` confirmed the rule (≥ 5 old trades averaging ≤ 0 %) on newer data, the guard is active (blocking); it is re-checked every 30 min.
 16. **The label depends on take-profit and exit settings, and that tuning is postponed** (owner's decision).
 
 ## E. Process (industry SOP)

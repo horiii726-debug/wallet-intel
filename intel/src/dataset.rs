@@ -82,6 +82,28 @@ pub struct Ex {
 /// (live_window_s = 3600). A sampled negative whose recipient created LATER than this is a late positive (owner
 /// 11 Dec: no 60 minute limit on "will it create"), weighted like the sample it came from.
 pub const POS_LOOKBACK_MS: u64 = 3_600_000;
+
+/// owner 12 Dec: the live window can change (1 h -> 6 h). Every capture run appends "start_ms<TAB>window_ms" here;
+/// a funding at time t was held for the window of the run active at t. No file / before the first run: 1 h.
+pub const WINDOW_HISTORY: &str = "data/intel/live/window_history.tsv";
+
+fn window_runs() -> &'static Vec<(u64, u64)> {
+    static R: std::sync::OnceLock<Vec<(u64, u64)>> = std::sync::OnceLock::new();
+    R.get_or_init(|| {
+        let mut v: Vec<(u64, u64)> = std::fs::read_to_string(WINDOW_HISTORY)
+            .unwrap_or_default()
+            .lines()
+            .filter_map(|l| l.split_once('\t').and_then(|(a, b)| Some((a.trim().parse().ok()?, b.trim().parse().ok()?))))
+            .collect();
+        v.sort_unstable();
+        v
+    })
+}
+
+/// how long the live sink held a transfer received at `t_ms` (so a create within it is already a stored positive)
+pub fn pos_lookback_at(runs: &[(u64, u64)], t_ms: u64) -> u64 {
+    runs.iter().rev().find(|r| r.0 <= t_ms).map_or(POS_LOOKBACK_MS, |r| r.1)
+}
 pub const LATE_POSITIVE: &str = "LATE_POSITIVE";
 
 pub struct Dataset {
@@ -153,7 +175,7 @@ pub fn build_pcreate(pos: &[Raw], neg: &[Raw], now: u64, h_ms: u64, wneg: f64, g
         } else if pos_keys.contains(&format!("{}|{}", g(r, "sig"), g(r, "to"))) || g(r, "also_pos") == "1" {
             rc.drop(reason::BOTH_POS_AND_NEG, 1);
         } else if let Some(c) = g(r, "created_at").parse::<u64>().ok().filter(|&c| c > t && c <= t.saturating_add(h_ms)) {
-            if c - t <= POS_LOOKBACK_MS.min(h_ms) {
+            if c - t <= pos_lookback_at(window_runs(), t).min(h_ms) {
                 // created inside the live window: that funding is already a stored positive
                 rc.drop(reason::NEG_RECIPIENT_CREATED, 1);
             } else {
@@ -323,6 +345,15 @@ pub fn pcreate_raws() -> Result<Raws, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn window_follows_the_run_active_at_the_transfer() {
+        let runs = [(1_000, 3_600_000), (5_000, 21_600_000)];
+        assert_eq!(pos_lookback_at(&runs, 500), POS_LOOKBACK_MS); // before any recorded run: 1 h
+        assert_eq!(pos_lookback_at(&runs, 4_999), 3_600_000);
+        assert_eq!(pos_lookback_at(&runs, 5_000), 21_600_000);
+        assert_eq!(pos_lookback_at(&[], 9_999), POS_LOOKBACK_MS);
+    }
 
     fn raw(kv: &[(&str, &str)]) -> Raw {
         kv.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()

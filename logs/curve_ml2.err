@@ -1,0 +1,4 @@
+curve ml2 all coins 244 rows done
+curve ml2 all coins 489 rows done
+curve ml2 coins whose sender has a track record 123 rows done
+EXIT 0

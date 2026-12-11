@@ -197,9 +197,10 @@ pub fn sim_decide_cfg(fc: &FamCfg) -> crate::sim::DecideCfg {
 /// K8 (30 Nov): every followed coin gets outcome rows at these ages (s after create), not only when it touches 2x
 const CHECKPOINTS: [(f64, &str); 4] = [(60.0, "CP60"), (300.0, "CP300"), (1800.0, "CP1800"), (3600.0, "CP3600")];
 
-/// 12 Dec (owner): BACKUP feature, off. Focus is new wallets (transfer path). Tested on 12 Dec: it predicts who
-/// creates again very well, but our fast trade on those coins averages about 0 % (docs/BACKUP_FEATURES.md).
-pub const KNOWN_WATCH_ON: bool = false;
+/// 12 Dec (owner, later the same day): ON again as Algorithm 1 path B so the 79 % of creates made by repeat
+/// creators are not missed. Prediction only: rows go to `known_watch`, never to the RAM buy list (tested 12 Dec:
+/// precision 91 % at p >= 0.5, but our fast trade on those coins averages about 0 %).
+pub const KNOWN_WATCH_ON: bool = true;
 
 /// header of the v2 feature row (feat_row + context columns); T3 (1 Dec): + the 14 netfeat columns (= netfeat::NAMES)
 pub const FEAT_HEADER: &str = "sig\tslot\ttx_index\trecv_ms\tfrom\tto\tlamports\tkind\ttop_level\tsender_signed\tprogram_flow\tb_fresh\tn_fresh_in_tx\tn_same_in_tx\ta_pre\ta_post\tb_pre\tb_post\tn_signers\tn_top_ix\tfan_out\tcu_price\tcu_limit\tjito_tip\tnonce\tround_01\tround_001\ta_funded_age_s\ta_out_10m\ta_out_1h\ta_fresh_out_1h\ta_secs_since_prev\tfam_hops\tfam_creators\tfam_moons\tfam_finals\tfam_rugs\tfam_quiet\tfam_down\tfam_dev_sell_med_s\tbest_moon_hop\tb_creates_before\tb_moons_before\tnet_funder_creators_before\tnet_funder_coins_before\tnet_funder_closed_coins\tnet_funder_rug_share\tnet_funder_med_first_sell_s\tnet_funder_serial_max\tnet_recip_launches_before\tnet_recip_serial_24h\tnet_recip_rug_share\tnet_recip_closed_coins\tnet_funder_own_launches\tnet_funder_creators_24h\tnet_funder_last_create_h\tnet_funder_none";
@@ -1067,8 +1068,83 @@ impl LiveSink {
         out
     }
 
+    /// owner 12 Dec: the capture restarts every 12 h and used to start with an EMPTY transfer memory, so every
+    /// funding sent in the hour(s) before a restart was lost. At the end of a run the whole held window is written
+    /// here (one line per transfer, oldest first) and the next run loads it before its first message.
+    /// Line: slot, to, from, sig, tx_index, recv_ms, lamports, rule, sender-fresh flag, feature row (may hold tabs).
+    pub fn save_window(&self, path: &str) -> std::io::Result<usize> {
+        use std::io::Write as _;
+        let tmp = format!("{path}.tmp");
+        let mut w = std::io::BufWriter::new(std::fs::File::create(&tmp)?);
+        let (mut at_to, mut at_from): (HashMap<[u8; 32], usize>, HashMap<[u8; 32], usize>) = (HashMap::new(), HashMap::new());
+        let mut n = 0;
+        for (slot, to, from) in &self.order {
+            let i = at_to.entry(*to).or_default();
+            let j = at_from.entry(*from).or_default();
+            let (Some(h), Some(f)) = (self.by_to.get(to).and_then(|v| v.get(*i)), self.by_from.get(from).and_then(|v| v.get(*j))) else { continue };
+            *i += 1;
+            *j += 1;
+            writeln!(w, "{slot}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", crate::codec::hex(to), crate::codec::hex(from), crate::codec::hex(&h.sig), h.tx_index, h.recv_ms, h.lamports, h.rule, u8::from(f.1), h.row.as_deref().unwrap_or("-"))?;
+            n += 1;
+        }
+        w.flush()?;
+        drop(w);
+        std::fs::rename(&tmp, path)?;
+        // the best ML-1 score per recipient (kept 38 h for the simulation link) goes with it
+        let mut t = String::new();
+        for (k, (p, s)) in &self.ml_by_to {
+            t.push_str(&format!("{}\t{p}\t{s}\n", crate::codec::hex(k)));
+        }
+        std::fs::write(format!("{path}.ml"), t)?;
+        Ok(n)
+    }
+
+    /// loads a window written by `save_window`; transfers received before `min_recv_ms` are skipped (too old for
+    /// the window). Returns the number loaded. Expiry then works as for live transfers (by slot).
+    pub fn load_window(&mut self, path: &str, min_recv_ms: u64) -> usize {
+        let Ok(txt) = std::fs::read_to_string(path) else { return 0 };
+        let mut rules: HashMap<String, &'static str> = HashMap::new();
+        let mut n = 0;
+        for l in txt.lines() {
+            let f: Vec<&str> = l.splitn(10, '\t').collect();
+            if f.len() < 10 {
+                continue;
+            }
+            let k32 = |s: &str| crate::codec::unhex(s).and_then(|v| <[u8; 32]>::try_from(v).ok());
+            let (Ok(slot), Some(to), Some(from), Some(sig), Ok(tx_index), Ok(recv_ms), Ok(lamports)) =
+                (f[0].parse::<u64>(), k32(f[1]), k32(f[2]), crate::codec::unhex(f[3]).and_then(|v| <[u8; 64]>::try_from(v).ok()), f[4].parse::<u64>(), f[5].parse::<u64>(), f[6].parse::<u64>())
+            else {
+                continue;
+            };
+            if recv_ms < min_recv_ms {
+                continue;
+            }
+            // a rule word is interned once (a handful of distinct words for the whole file)
+            let rule: &'static str = match rules.get(f[7]) {
+                Some(r) => r,
+                None => {
+                    let r: &'static str = Box::leak(f[7].to_string().into_boxed_str());
+                    rules.insert(f[7].to_string(), r);
+                    r
+                }
+            };
+            let row = (f[9] != "-").then(|| f[9].to_string());
+            self.by_to.entry(to).or_default().push_back(Held { slot, sig, tx_index, recv_ms, from, lamports, row, rule });
+            self.by_from.entry(from).or_default().push_back((slot, f[8] == "1"));
+            self.order.push_back((slot, to, from));
+            n += 1;
+        }
+        for l in std::fs::read_to_string(format!("{path}.ml")).unwrap_or_default().lines() {
+            let f: Vec<&str> = l.split('\t').collect();
+            if let (Some(k), Some(p), Some(s)) = (f.first().and_then(|x| crate::codec::unhex(x)).and_then(|v| <[u8; 32]>::try_from(v).ok()), f.get(1).and_then(|x| x.parse::<f64>().ok()), f.get(2).and_then(|x| x.parse::<u64>().ok())) {
+                self.ml_by_to.entry(k).or_insert((p, s));
+            }
+        }
+        n
+    }
+
     pub fn report(&self) -> String {
-        let mins = ((self.order.back().map_or(0, |o| o.0)).saturating_sub(self.first_slot) as f64 * SLOT_S / 60.0).max(1e-9);
+        let mins =((self.order.back().map_or(0, |o| o.0)).saturating_sub(self.first_slot) as f64 * SLOT_S / 60.0).max(1e-9);
         let mut drops: Vec<_> = self.n_drop_rule.iter().collect();
         drops.sort();
         let mut pos: Vec<_> = self.n_pos_by_rule.iter().collect();
@@ -1258,6 +1334,33 @@ mod tests {
 
     fn held(s: &mut LiveSink, to: u8, from: u8, slot: u64) {
         s.by_to.entry([to; 32]).or_default().push_back(Held { slot, sig: [0; 64], tx_index: 0, recv_ms: 0, from: [from; 32], lamports: 1, row: None, rule: "keep" });
+    }
+
+    #[test]
+    fn held_window_survives_a_restart() {
+        let mut s = LiveSink::default();
+        for (i, (to, from, row)) in [(1u8, 2u8, Some("a\tb")), (1, 3, None), (4, 2, Some("c"))].into_iter().enumerate() {
+            let slot = 100 + i as u64;
+            s.by_to.entry([to; 32]).or_default().push_back(Held { slot, sig: [i as u8; 64], tx_index: i as u64, recv_ms: 1_000 * (i as u64 + 1), from: [from; 32], lamports: 7 + i as u64, row: row.map(String::from), rule: if i == 1 { "busy_sender" } else { "keep" } });
+            s.by_from.entry([from; 32]).or_default().push_back((slot, i == 2));
+            s.order.push_back((slot, [to; 32], [from; 32]));
+        }
+        s.ml_by_to.insert([4; 32], (0.25, 102));
+        let path = std::env::temp_dir().join(format!("held_window_test_{}.tsv", std::process::id()));
+        let p = path.to_str().unwrap();
+        assert_eq!(s.save_window(p).unwrap(), 3);
+        let mut t = LiveSink::default();
+        assert_eq!(t.load_window(p, 0), 3);
+        assert_eq!(t.order, s.order);
+        let (a, b) = (&s.by_to[&[1; 32]], &t.by_to[&[1; 32]]);
+        assert_eq!((b[0].row.as_deref(), b[1].rule, b[1].lamports, b[0].sig), (a[0].row.as_deref(), "busy_sender", 8, [0; 64]));
+        assert_eq!(t.by_from[&[2; 32]], VecDeque::from(vec![(100, false), (102, true)]));
+        assert_eq!(t.ml_by_to[&[4; 32]], (0.25, 102));
+        // too old for the window: skipped
+        let mut u = LiveSink::default();
+        assert_eq!(u.load_window(p, 2_500), 1);
+        let _ = std::fs::remove_file(&path);
+        let _ = std::fs::remove_file(format!("{p}.ml"));
     }
 
     #[test]

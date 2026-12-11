@@ -6208,3 +6208,117 @@ trades 951, final equity $100.00 (+0.0 %), max drawdown 0.0 %
 | 25 | 6JSKDruf | 1.00 | creator sells  s -> we exit  s (this time dev sold ) | TIME | 0.00x | $0.00 | +0.00 | $100.00 | Kelly 0 / unknown (no closed win+loss before): stake 0 / rug |
 
 
+=== Fri Dec 11 21:20:26 UTC 2026
+# clean c1_capture — PASS
+
+run_ms 1797024026763
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 434610 | 434610 | 0 | 0 | yes |
+
+- time sanity launches: 0 of 36701 rows with receive time > 10 min away from the median of its slot hour
+- time sanity funding_pos_v2: 0 of 20958 rows with receive time > 10 min away from the median of its slot hour
+- time sanity transfers_neg_v2: 0 of 17054 rows with receive time > 10 min away from the median of its slot hour
+- last 2 finished capture runs: protobuf decode errors 0, replayed transactions dropped by (signature) dedupe 0
+- slot gaps marked unrecovered (data/intel/live/meta/gaps.tsv, never silent): 0 []
+
+# clean c2_filter — PASS
+
+run_ms 1797024026763
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 26317 | 22307 | 0 | 4010 | yes |
+
+- quarantined NO_TIME: 4010
+- capture_detect29_stdout.txt: transfers seen 51712 = dropped by rule 44369 + candidates 7343: yes
+- capture_detect28_stdout.txt: transfers seen 706 = dropped by rule 560 + candidates 146: yes
+- funding_pos_v2: 26317 rows, 4010 without time (rule-dropped rows stored before the 30 Nov 15:15 fix; quarantined, excluded from ML), 0 without a rule, 0 with two decisions
+- transfers_sample (0.5 % of all transfers): 18963 rows, 0 without a rule
+
+# clean c3_ftrace — FAIL
+
+run_ms 1797024026763
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 3672 | 3188 | 447 | 37 | yes |
+
+- dropped SUPERSEDED_BY_RECHECK: 447
+- quarantined COLS_FEWER_THAN_HEADER: 37
+- clean table data/intel/ftrace/funder_history_clean.tsv: 3188 wallets x 19 columns; trace time known for 2982
+- funder_coins.tsv: 2227 rows, 1893 unique (funder, recipient, mint); 334 older rows superseded by a recheck (latest row wins)
+- ftrace.rs: getTransaction param builders 1, with tx version 1: 1 (K1)
+- latest state per wallet: [("BUSY_LIMITED", 206), ("COMPLETE", 1907), ("NO_RELEVANT_HISTORY_FOUND", 645), ("PARTIAL", 370), ("RECHECK", 60)]
+- FAIL: 296 wallets 'no history' without any provider call
+
+# clean c4_labels — PASS
+
+run_ms 1797024026763
+
+| rows in | out | dropped | quarantined | in = out + dropped + quarantined |
+|---|---|---|---|---|
+| 6331 | 6331 | 0 | 0 | yes |
+
+- data/intel/labels/coin_labels_L3.tsv: labels [("DECLINE", 2), ("DEV_SELF_DUMP", 39), ("FLAT", 12), ("HEALTHY", 15), ("NO_STORED_TRADES", 447), ("NO_TRADES", 163), ("OPEN", 4647), ("QUIET", 53), ("RUG_LIKE", 953)]
+- unknown liquidity (K22, never counted as liquid): 0 coins labelled UNKNOWN_LIQ
+
+# Pipeline data-quality audit (program `dq`, run at 1797024028583)
+
+| stage | check | result | measured |
+|---|---|---|---|
+| 1 gRPC | capture process running (exactly 1) | PASS | 1 capture process(es) |
+| 1 gRPC | stream alive (last minute line < 3 min old) | PASS | last line 17 s ago (capture_detect_live_stdout.txt) |
+| 1 gRPC | stream lag now <= 30 s | PASS | lag 0 s |
+| 1 gRPC | protobuf decode errors = 0 | PASS | 0 |
+| 1 gRPC | unrecovered slot gaps (meta/gaps.tsv) | PASS | 0 gap rows, marked in meta/gaps.tsv (C1: never silent) |
+| 1 DuckDB | staging files older than 1 closed hour (not loaded) | PASS | 0 [] |
+| 1 DuckDB | duckload LOAD FAILED in 24 h | PASS | 0 (files are kept, never lost) |
+| 1 DuckDB | staging rows with more columns than the header | PASS | 0 rows |
+| clean | clean c1_capture — PASS | PASS | report age 0.0 h  |
+| clean | clean c2_filter — PASS | PASS | report age 0.0 h  |
+| clean | clean c3_ftrace — FAIL | FAIL | report age 0.0 h - FAIL: 296 wallets 'no history' without any provider call |
+| clean | clean c4_labels — PASS | PASS | report age 0.0 h  |
+| clean | clean c5_dataset — PASS | PASS | report age 0.9 h  |
+| clean | clean c6_load — PASS | PASS | report age 0.2 h  |
+| 1 DuckDB | duplicates launches (natural key, table + staging) | PASS | 0 of 37606 rows |
+| 1 DuckDB | duplicates funding_pos_v2 (natural key, table + staging) | PASS | 0 of 26317 rows |
+| 1 DuckDB | duplicates transfers_neg_v2 (natural key, table + staging) | PASS | 0 of 18275 rows |
+| 1 DuckDB | duplicates scores (natural key, table + staging) | PASS | 0 of 2941 rows |
+| 1 DuckDB | duplicates trades (natural key, table + staging) | PASS | 0 of 8579639 rows |
+| 1 DuckDB | duplicates family_links (natural key, table + staging) | PASS | 0 of 7894 rows |
+| 1 DuckDB | duplicates coin_outcome (natural key, table + staging) | PASS | 0 of 36010 rows |
+| 1 DuckDB | duplicates funder_queue (natural key, table + staging) | PASS | 0 of 568929 rows |
+| 1 DuckDB | duplicates transfers_sample (natural key, table + staging) | PASS | 0 of 18965 rows |
+| 1 DuckDB | duplicates ml_scores (natural key, table + staging) | PASS | 0 of 51668 rows |
+| 1 DuckDB | duplicates sim_trades (natural key, table + staging) | PASS | 0 of 2535 rows |
+| 1 DuckDB | duplicates ml_decision_log (natural key, table + staging) | PASS | 0 of 81095 rows |
+| 1 DuckDB | funding_pos_v2 invalid lamports / address / time (keep rows) | PASS | lamports 0 address 0 keep-time 0 |
+| 1 DuckDB | rule-dropped fundings without time (rows before the 30 Nov 15:15 fix) | WARN | 4010 |
+| 1->2 hand-over | queued funders (24 h) traced by ftrace | WARN | 2765/468485 = 0.01; median wait 1249 s (G4 target: completion >= arrival) |
+| 2 ftrace | identical duplicate history rows | PASS | 0 |
+| 2 ftrace | provider errors < 1 % of traces (they are retried, never 'none') | FAIL | 37/3672; states {"BUSY_LIMITED": 206, "COMPLETE": 1950, "NO_RELEVANT_HISTORY_FOUND": 645, "PARTIAL": 732, "PROVIDER_ERROR": 37, "RECHECK": 102} |
+| 2 ftrace | OPEN coins overdue for recheck (> 1 h past the 2 h point) | WARN | 410 overdue of 1346 open, 1891 coins |
+| 2->3 ML | dataset C5 reconciles (in = examples + dropped + quarantined) | PASS | in 33179 = 15186 + 17993 + 0; {"BOTH_POS_AND_NEG": 45, "CENSORED": 2930, "CENSORED_GAP": 549, "DUPLICATE_KEY": 10602, "NEG_RECIPIENT_CREATED": 6, "SAME_EPISODE": 3861} |
+| 2->3 ML | one example per funding episode, never both positive and negative | PASS | 2485 positive + 12701 negative episodes, hash 559b50a4cc40f8aa |
+| 3 ML | latest model gate | PASS | verdict: PASS (CURRENT updated) |
+
+FAIL 2 / WARN 3 (WARN = measured, needs attention, not a data error)
+
+relabel: 8892 coins, 1014077 stored trades, labels {"DECLINE": 3, "DEV_SELF_DUMP": 167, "FLAT": 25, "HEALTHY": 26, "NO_STORED_TRADES": 595, "NO_TRADES": 485, "OPEN": 4759, "QUIET": 86, "RUG_LIKE": 2746}
+old live class -> L3 class changes (matured coins): {"down->rug": 391, "flat->quiet": 167, "flat->rug": 371, "moon->flat": 1, "moon->quiet": 1, "moon->rug": 601, "quiet->rug": 1123}
+hash 3eefb3a6b8eadec6 data/intel/labels/coin_labels_L3.tsv
+┌───────┬─────────┬──────────────────┬──────────┬──────────┬────────┬─────────┐
+│ coins │ drained │ med_first_sell_s │ med_sold │ one_shot │ staged │ no_sell │
+│ int64 │ int128  │  decimal(23,1)   │  double  │  int128  │ int128 │ int128  │
+├───────┼─────────┼──────────────────┼──────────┼──────────┼────────┼─────────┤
+│  8726 │    7118 │             16.1 │      1.0 │     5373 │   2175 │    1032 │
+└───────┴─────────┴──────────────────┴──────────┴──────────┴────────┴─────────┘
+┌──────────┬─────────────────┬──────────────────┬───────────────┬─────────────────┐
+│ creators │ repeat_creators │ serial_3_per_24h │ with_behavior │ med_consistency │
+│  int64   │     int128      │      int128      │    int128     │     double      │
+├──────────┼─────────────────┼──────────────────┼───────────────┼─────────────────┤
+│     7912 │            2755 │             1864 │          2072 │             1.0 │
+└──────────┴─────────────────┴──────────────────┴───────────────┴─────────────────┘
+

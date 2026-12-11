@@ -564,7 +564,40 @@ impl CreatorSet {
         self.by.get(w).into_iter().flatten().filter(move |(t, _)| *t >= from && *t <= to)
     }
 }
-fn trace_one(u: &str, pr: &Programs, idx: &HashMap<String, i64>, cs: &CreatorSet, c: &Cfg, a: &str) -> (String, Vec<CoinRes>) {
+/// owner 12 Dec "a coin judged once is not judged again": the closed result of every coin already in
+/// funder_coins.tsv (latest row per create sig, current label version), reused by every later trace and retry.
+/// Fields kept: mint, class, peak_x, last_x, n_trades, dev_sell_s, graduated, label, peak_s, rug_s.
+type Cached = (String, &'static str, Option<f64>, Option<f64>, usize, Option<i64>, bool, &'static str, Option<i64>, Option<i64>);
+
+/// the fixed class / label words, so a cached row needs no leaked strings; anything else is not reused
+fn word(s: &str) -> Option<&'static str> {
+    const W: [&str; 20] = ["moon", "rug", "quiet", "down", "flat", "open", "unknown", "unresolved", "OPEN", "NO_TRADES", "GRADUATED", "DEV_SELF_DUMP", "RUG_LIKE", "HEALTHY", "QUIET", "DECLINE", "FLAT", "UNKNOWN_LIQ", "UNKNOWN", "UNRESOLVED"];
+    W.iter().copied().find(|w| *w == s)
+}
+
+fn coin_cache() -> HashMap<String, Cached> {
+    let mut m = HashMap::new();
+    let ver = intel::label::LABEL_VERSION.to_string();
+    for l in std::fs::read_to_string(format!("{DIR}/funder_coins.tsv")).unwrap_or_default().lines().skip(1) {
+        let f: Vec<&str> = l.split('\t').collect();
+        if f.len() < 16 || f[15] != ver {
+            continue;
+        }
+        let (Some(class), Some(label)) = (word(f[6]), word(f[14])) else { continue };
+        if !matches!(class, "moon" | "rug" | "quiet" | "down" | "flat") {
+            m.remove(f[12]); // a newer open row: the coin is not closed any more in this file's order
+            continue;
+        }
+        let o = |i: usize| f.get(i).and_then(|v| v.parse::<f64>().ok());
+        let oi = |i: usize| f.get(i).and_then(|v| v.parse::<i64>().ok());
+        m.insert(f[12].to_string(), (f[2].to_string(), class, o(7), o(8), f[9].parse().unwrap_or(0), oi(10), f[11] == "1", label, oi(16), oi(17)));
+    }
+    m
+}
+
+static CACHE_HITS: AtomicU64 = AtomicU64::new(0);
+
+fn trace_one(u: &str, pr: &Programs, idx: &HashMap<String, i64>, cs: &CreatorSet, c: &Cfg, a: &str, cache: &HashMap<String, Cached>) -> (String, Vec<CoinRes>) {
     let t0 = Instant::now();
     let calls0 = CALLS.load(Ordering::Relaxed);
     let over = || t0.elapsed() > c.budget;
@@ -660,8 +693,16 @@ fn trace_one(u: &str, pr: &Programs, idx: &HashMap<String, i64>, cs: &CreatorSet
     creates.sort_by_key(|x| std::cmp::Reverse(x.2));
     creates.truncate(c.max_coins);
     // 4. create txs → mint / curve / dev, then each coin's curve history (shared with `recheck`)
-    let ctx = chunked(u, creates.iter().map(|x| tx_params(&x.1)).collect(), c.batch);
+    // coins already closed in funder_coins.tsv are reused, not fetched again
     let mut coins = Vec::new();
+    let (hit, creates): (Vec<_>, Vec<_>) = creates.into_iter().partition(|x| cache.contains_key(&x.1));
+    for cr in &hit {
+        let k = &cache[&cr.1];
+        CACHE_HITS.fetch_add(1, Ordering::Relaxed);
+        coins.push(CoinRes { recipient: cr.0.clone(), create_sig: cr.1.clone(), create_bt: cr.2, fund_lamports: cr.4, fund_to_create_s: cr.2 - cr.3,
+            mint: k.0.clone(), class: k.1, peak_x: k.2, last_x: k.3, n_trades: k.4, dev_sell_s: k.5, graduated: k.6, label: k.7, peak_s: k.8, rug_s: k.9 });
+    }
+    let ctx = chunked(u, creates.iter().map(|x| tx_params(&x.1)).collect(), c.batch);
     let now = now_s();
     for (cr, t) in creates.iter().zip(ctx.iter()) {
         if over() {
@@ -1116,7 +1157,12 @@ fn lp(c: &Cfg, every_s: u64, max: usize) {
             mixed.extend(x);
             mixed.extend(y);
         }
-        let list: Vec<String> = mixed.into_iter().chain(parents.into_iter().filter(|a| !done.contains(a))).chain(redo).chain(rank_queue(rows).into_iter().map(|x| x.1).filter(|a| !done.contains(a))).filter(|a| a.len() >= 32 && seen.insert(a.clone())).take(max).collect();
+        // owner 12 Dec: a pass-through sender has no history of its own; its parent holds it. Parents used to wait
+        // behind 3,000+ queued senders (758 of 1,560 never traced), so untraced parents now take the first third.
+        let mut pseen: HashSet<&String> = HashSet::new();
+        let par_first: Vec<String> = parents.iter().filter(|a| !done.contains(*a) && pseen.insert(*a)).take(max / 3).cloned().collect();
+        println!("loop: parent lane {} untraced parents first (of {} known parents)", par_first.len(), parents.len());
+        let list: Vec<String> = par_first.into_iter().chain(mixed).chain(parents.into_iter().filter(|a| !done.contains(a))).chain(redo).chain(rank_queue(rows).into_iter().map(|x| x.1).filter(|a| !done.contains(a))).filter(|a| a.len() >= 32 && seen.insert(a.clone())).take(max).collect();
         if list.is_empty() {
             println!("loop: queue empty");
         } else {
@@ -1140,7 +1186,8 @@ fn run_list(c: &Cfg, list: Vec<String>, n_done: usize) {
         std::fs::write(&cpath, "funder\trecipient\tmint\tcreate_bt\tfund_lamports\tfund_to_create_s\tclass\tpeak_x\tlast_x\tcurve_sigs\tdev_first_sell_s\tgraduated\tcreate_sig\tchecked_at\tlabel\tlabel_version\tpeak_s\trug_s\n").unwrap();
     }
     let done_n = n_done;
-    println!("ftrace: {} funders to trace ({} already done), index {} creates, {} workers, batch {}", list.len(), done_n, idx.len(), c.workers, c.batch);
+    let cache = coin_cache();
+    println!("ftrace: {} funders to trace ({} already done), index {} creates, {} workers, batch {}, {} closed coins reused from earlier traces", list.len(), done_n, idx.len(), c.workers, c.batch, cache.len());
     let next = AtomicUsize::new(0);
     let fout = Mutex::new(std::fs::OpenOptions::new().append(true).open(&fpath).unwrap());
     let cout = Mutex::new(std::fs::OpenOptions::new().append(true).open(&cpath).unwrap());
@@ -1153,7 +1200,7 @@ fn run_list(c: &Cfg, list: Vec<String>, n_done: usize) {
                 if i >= list.len() {
                     break;
                 }
-                let (row, coins) = trace_one(&u, &pr, &idx, &cs, c, &list[i]);
+                let (row, coins) = trace_one(&u, &pr, &idx, &cs, c, &list[i], &cache);
                 {
                     let mut g = cout.lock().unwrap();
                     let now = now_s();
@@ -1167,7 +1214,7 @@ fn run_list(c: &Cfg, list: Vec<String>, n_done: usize) {
             });
         }
     });
-    println!("ftrace done: {} funders, recipients from creator set {}, calls {}, http requests {}, limited {}, {:.0}s", list.len(), SET_HITS.load(Ordering::Relaxed), CALLS.load(Ordering::Relaxed), REQS.load(Ordering::Relaxed), LIMITED.load(Ordering::Relaxed), t0.elapsed().as_secs_f64());
+    println!("ftrace done: {} funders, recipients from creator set {}, coins reused {}, calls {}, http requests {}, limited {}, {:.0}s", list.len(), SET_HITS.load(Ordering::Relaxed), CACHE_HITS.load(Ordering::Relaxed), CALLS.load(Ordering::Relaxed), REQS.load(Ordering::Relaxed), LIMITED.load(Ordering::Relaxed), t0.elapsed().as_secs_f64());
 }
 
 fn env_get(k: &str) -> Option<String> {

@@ -339,9 +339,27 @@ fn capture(pr: &Programs, g: GrpcSource, sink: Option<intel::live_sink::SinkCfg>
             Err(e) => println!("network index NOT loaded (net_* features start empty): {e}"),
         }
     }
+    // owner 12 Dec: no empty memory after a restart. The window the last run saved is loaded first (only transfers
+    // still inside the window), and the window length of this run is recorded for the ML-1 labels (dataset.rs).
+    const WINDOW_FILE: &str = "data/intel/live/held_window.tsv";
+    if let Some(cfg) = &sink {
+        let win_ms = (cfg.window_slots as f64 * intel::types::FEAT_SLOT_S * 1000.0) as u64;
+        let n = eng.sink.load_window(WINDOW_FILE, now_ms().saturating_sub(win_ms));
+        println!("held transfers loaded from the last run: {n}");
+        let _ = std::fs::OpenOptions::new().create(true).append(true).open(intel::dataset::WINDOW_HISTORY).and_then(|mut f| {
+            use std::io::Write as _;
+            writeln!(f, "{}\t{win_ms}", now_ms())
+        });
+    }
     eng.sink.cfg = sink;
     let t0 = Instant::now();
     let res = eng.run(u64::MAX, &mut |ms| std::thread::sleep(std::time::Duration::from_millis(ms)));
+    if eng.sink.cfg.is_some() {
+        match eng.sink.save_window(WINDOW_FILE) {
+            Ok(n) => println!("held transfers saved for the next run: {n}"),
+            Err(e) => println!("held window NOT saved: {e}"),
+        }
+    }
     let m = &eng.metrics;
     let rep = format!(
         "# Live capture (REAL Yellowstone gRPC, commitment confirmed)\n\n- wall time {:.1} s, result {:?}\n- {}\n- gaps (unrecovered): {:?}\n- reconnects: {}\n- decode errors (protobuf): {}\n",

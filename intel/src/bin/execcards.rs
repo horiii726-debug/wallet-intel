@@ -4,7 +4,8 @@
 //!     a transfer whose funder is not traced yet waits, and its funder is queued for `ftrace`;
 //!   - no known-creator path, no 1 hour expiry: a card stays until its wallet creates a coin;
 //!   - ML-1 (p_create of the transfer) must reach `alg4_min_p_create` (config/intel.toml);
-//!   - without an installed ML-2 nobody is listed (no hand-made rule decides);
+//!   - without an installed ML-2 (owner 12 Dec): every wallet that passed everything before ML-2 is listed
+//!     (buy-all), reason "LAYAK: no ML-2 yet"; once an ML-2 passes its test, it decides;
 //!   - everything that is NOT listed goes to the training archive `transfer_archive` with the reason, never to RAM.
 //!
 //! Writes /dev/shm/wallet_intel/exec_cards.tsv in the VPS RAM (what `live sniper` loads into RAM), DuckDB tables exec_cards and
@@ -100,7 +101,9 @@ fn main() {
         } else if pc < min_p {
             "ML-1: create probability below the limit"
         } else if ml2.is_none() {
-            "ML-2 has not passed its test"
+            // owner 12 Dec: until an ML-2 passes its test, RAM holds EVERY wallet that passed Algorithm 1, Algorithm 2,
+            // the RAM guard and ML-1 (buy-all averaged +15.5 % on the ML-2 rows; simulation only, no order is sent)
+            "LAYAK: no ML-2 yet (every ML-1 pass)"
         } else if ml2.as_ref().is_some_and(|m| p_good.unwrap_or(0.0) < m.threshold) {
             "ML-2: sender report card not good enough"
         } else {
@@ -116,7 +119,7 @@ fn main() {
         log.push(format!("{sig}\t{t}\t{from}\t{to}\t{sol}\t{pc:.6}\t{}\t{}\t{}\t{}\t{why}",
             p_good.map_or("-".into(), |p| format!("{p:.6}")), p_shadow.map_or("-".into(), |p| format!("{p:.6}")),
             p_good.and(ml2.as_ref()).map_or("-", |m| m.name.as_str()), p_shadow.and(shadow.as_ref()).map_or("-", |m| m.name.as_str())));
-        if why == "LAYAK" {
+        if why.starts_with("LAYAK") {
             let c = Card { wallet: to.clone(), funder: from.clone(), sol, funded_ms: t, p_create: pc, p_good: p_good.unwrap_or(0.0), rep };
             if cards.get(to).is_none_or(|o| o.p_good < c.p_good) {
                 cards.insert(to.clone(), c);

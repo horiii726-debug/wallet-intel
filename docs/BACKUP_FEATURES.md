@@ -1,10 +1,11 @@
-# Backup features (kept in code, switched off)
+# Known-creator watch (Algorithm 1 path B)
 
-The system focuses on **new wallets**: a wallet that receives SOL (Algorithm 1) and creates its **first** coin.
-The features below were built and tested, but the owner decided on 12 Dec 2026 to keep them as backups only.
-They are not used for predictions or RAM. They can be switched on again without new code.
+**Status (12 Dec 2026, latest): ON, prediction only.** Earlier the same day it was set aside as a backup; the owner
+then switched it on again so the 79 % of creates made by repeat creators are not missed. Its rows go to the
+`known_watch` table and are measured, but they **never enter the RAM buy list**, because our fast trade on those
+coins averages about 0 % (below). The buy side still focuses on **new wallets** found through transfers.
 
-## 1. Known-creator watch (Algorithm 1 path B)
+## 1. Known-creator watch
 
 **What it predicts:** a wallet that has already created coins — will it create another one within the next hour?
 
@@ -22,7 +23,7 @@ They are not used for predictions or RAM. They can be switched on again without 
 
 | Part | Where |
 |---|---|
-| Live switch | `KNOWN_WATCH_ON` in `intel/src/live_sink.rs` (now `false`; `true` writes `known_watch` rows) |
+| Live switch | `KNOWN_WATCH_ON` in `intel/src/live_sink.rs` (now `true`: writes `known_watch` rows, never RAM) |
 | Models | `data/intel/models/known_CURRENT.tsv`, `known_logit_CURRENT.tsv` |
 | Accuracy test | `intel/src/bin/knowneval.rs` → `reports/intel/alg1/known_watch.md` (windows 10 min, 1 h, 6 h, 1 day) |
 | Profit and ATH test | `intel/src/bin/knownprofit.rs` → `reports/intel/alg1/known_profit.md` |
@@ -60,7 +61,7 @@ The data is 34,420 creates from 7,455 wallets. The models are trained on the fir
 
 The median time to ATH is 5 s after the create.
 
-### Why it is a backup
+### Why it does not enter the RAM buy list
 
 - It predicts **who** creates very well.
 - But coins from repeat creators do **not** make money on our fast trade (about 0 %).

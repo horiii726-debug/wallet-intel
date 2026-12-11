@@ -1,3 +1,5 @@
 ml1 all rows base rate (no model): 0 s
 ml1 all rows our GBDT: 708 s
 ml1 all rows CatBoost: 1165 s
+ml1 all rows XGBoost: 486 s
+EXIT 0

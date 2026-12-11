@@ -5,7 +5,7 @@ Everything runs non-stop on the VPS. These scripts own the processes:
 | Script | What it runs |
 |---|---|
 | `run_live.sh` | gRPC capture (`live capture 720 detectfull`, restarted 5 s after it exits), `duckload` (hourly files into DuckDB), `run_ftrace.sh` (Algorithm 2) |
-| `run_periodic.sh` | Every 30 min: `clean all` → `dq` → `relabel` → `cprofile` → `exitbt` → `execml` → `autotune` → `execcards` → `predeval` → `simreport`, then writes `reports/intel/live/LIVE_STATUS.md` |
+| `run_periodic.sh` | Every 30 min: `clean all` → `dq` → `relabel` → `cprofile` → `exitbt` → `execml` → `autotune` → `knowneval` → `knownprofit` → `execcards` → `predeval` → `simreport`, then writes `reports/intel/live/LIVE_STATUS.md` |
 | `watchdog.sh` | Cron every minute: restarts anything that died. Never starts a second capture while `run_live.sh` is alive |
 
 ## 0. Raw data
@@ -44,7 +44,12 @@ For every SOL transfer A→B seen on gRPC:
    The rule that fired is stored with each sampled row, so the ML models learn to separate noise themselves instead of the rules deciding.
 3. **Hubs.** A sender with ≥ 20 unique recipients in 24 h and < 20 % creator conversion is treated as a hub. A hub does not pass family links on.
 4. **Family trace.** The system walks up (`trace_up`) to `max_hops` through funders seen in RAM and parents found by Algorithm 2.
-5. **Storage.**
+5. **Memory window (changed 12 Dec).**
+   - Transfers are held in RAM for **6 h** (`live_window_s = 21600`, was 1 h), so a new wallet funded hours before its first create is still linked.
+   - The capture restarts every 12 h. At the end of a run the held window is written to `data/intel/live/held_window.tsv` (plus the best ML-1 score per wallet) and the next run loads it before its first message, so a restart no longer starts with an empty memory.
+   - Every run appends its start time and window length to `data/intel/live/window_history.tsv`; the ML-1 dataset reads it so stored positives and sampled negatives are never counted twice when the window length changes.
+6. **Path B — known-creator watch (on again 12 Dec, prediction only).** 79 % of creates come from wallets that already created a coin; they hold their own SOL and receive no new transfer, so path A cannot see them. At every create the creating wallet gets P(it creates again within 1 h) from its as-of create history (`intel/src/known.rs`, `intel/src/kfeat.rs`). Rows go to the `known_watch` table, **never to the RAM buy list**: our fast trade on those coins averages about 0 % (see [BACKUP_FEATURES.md](BACKUP_FEATURES.md)).
+7. **Storage.**
 
    | Table | What goes in |
    |---|---|
@@ -97,7 +102,9 @@ If any PSI > 0.25, `reports/intel/ml/drift_alarm.txt` is written.
 - **Fresh lane:** senders from the last 30 min whose recipient has ML-1 p ≥ 0.05.
 - **Creator-funder lane:** EVERY sender that ever funded a creator and is not traced yet.
 
-After those come parent wallets, re-checks and the rest of the queue.
+**Parent lane first (12 Dec).** Most senders are one-time pass-through wallets whose history sits in the parent. Parents used to wait behind 3,000+ queued senders (758 of 1,560 known parents were never traced). Now untraced parents take the **first third** of every round, then the two lanes above, then re-checks and the rest of the queue.
+
+**No double work.** A sender with a final status (COMPLETE / NO_RELEVANT_HISTORY_FOUND) is never traced again. Since 12 Dec every closed coin already in `funder_coins.tsv` is also reused by later traces and retries instead of being fetched from Helius again (483 coins at the first run).
 
 **Per sender.**
 - Every incoming and outgoing transfer is read.
@@ -153,17 +160,18 @@ This merges gRPC data, Helius data and parent wallets, all as-of the transfer ti
 - dropping likely-wrong labels (Frénay & Verleysen 2014);
 - weights = size of each coin's win or loss (cost-sensitive learning, Elkan 2001).
 
-**RAM guard (`ram_guard`).** Rejects a sender whose old trades lose on average. Today it runs in shadow mode: it is computed and logged but does not block.
+**RAM guard (`ram_guard`).** Rejects a sender if ≥ 5 of our simulated trades on its old coins (including via parent wallets) average ≤ 0 %. Active (blocking) since `autotune` confirmed it on newer data.
 
 ## 6. Algorithm 4 — execution (`intel/src/alg4.rs`, `intel/src/bin/execcards.rs`)
 
-- `execcards` builds the RAM list: wallets that received a transfer and pass ML-1 and ML-2.
-- When ShredStream shows a CREATE by a wallet in the list, the system buys. This is **simulated** (`sim.rs`, table `sim_trades`).
+`execcards` builds the RAM list (`/dev/shm/wallet_intel/exec_cards.tsv`) every 30 min. A transfer's recipient goes into RAM when, in this order:
+1. it has not created a coin yet;
+2. Algorithm 2 has finished its sender (otherwise the sender is queued for `ftrace`);
+3. the RAM guard does not block the sender;
+4. ML-1 p ≥ `alg4_min_p_create` (0.05);
+5. ML-2 passes its threshold — **or, while no ML-2 has passed its test, every wallet that got this far** (buy-all, owner 12 Dec; buy-all averaged +15.5 % on the ML-2 rows). Reason in the log: `LAYAK: no ML-2 yet (every ML-1 pass)`.
 
-## Backup features (off)
-
-The known-creator watch (Algorithm 1 path B: "will a wallet that already created coins create again?") is built, tested
-and switched off. The focus is new wallets found through transfers. Details and results: [BACKUP_FEATURES.md](BACKUP_FEATURES.md).
+Everything not listed goes to `transfer_archive` with its reason, and every decision is appended to `ml_decision_log`. When ShredStream shows a CREATE by a wallet in the list, the system buys in block 0. This is **simulated** (`sim.rs`, table `sim_trades`); no order is sent.
 
 ## 7. Labs and checks
 
@@ -173,3 +181,5 @@ and switched off. The focus is new wallets found through transfers. Details and 
 | `acclab`, `alg1eval`, `pcreval`, `predeval` | Accuracy of Algorithm 1 and ML-1, including live predictions vs what really happened |
 | `dq`, `clean` | Data quality: duplicates, missing times, capture gaps |
 | `exitbt` | Take-profit and exit backtest (postponed, not used for decisions) |
+| `knowneval`, `knownprofit` | Known-creator path: accuracy at 10 min / 1 h / 6 h / 1 day windows; our trade profit and coin ATH per creator group |
+| `tools/mlbench` | Our GBDT vs CatBoost (GPU) vs XGBoost (CUDA), nested walk-forward, Platt calibration, wide random search, learning curve (`mlbench curve ml1|ml2`) |

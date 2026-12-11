@@ -12,3 +12,4 @@ cd tools/mlbench && cargo build --release
 ./target/release/mlbench ml2          # reports/intel/ml/mlbench_ml2.md
 MLBENCH_WIDE=500 ./target/release/mlbench ml2   # reports/intel/ml/mlbench_ml2_wide500.md
 ```
+MLBENCH: `./target/release/mlbench curve ml1|ml2` writes reports/intel/ml/learning_curve_{ml1,ml2}.md (does more training data help?)

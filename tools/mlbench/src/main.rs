@@ -484,12 +484,57 @@ fn boot(d: &Data, idx: &[usize], new: &[f64], old: &[f64], k: usize) -> (f64, f6
     (r[e], r[r.len() - 1 - e])
 }
 
+/// owner 12 Dec "find the root cause": learning curve. Fixed test = the newest 25 % (purged). Train on only the
+/// newest 1/8, 1/4, 1/2 and all of the older rows (same tuning as bench: settings chosen on the newest 25 % of the
+/// training part). If the test log-loss keeps falling as rows are added, more data is what the model lacks.
+fn curve(cx: &Ctx, task: &str) {
+    let sets: Vec<(&str, Data)> = if task == "ml2" { vec![("all coins", load("ml2", false)), ("coins whose sender has a track record", load("ml2", true))] } else { vec![("all rows", load("ml1", false))] };
+    let mut r = format!("# Learning curve {task}: does more training data help?\n\nTest = newest 25 % (never used for training or tuning). Training = the newest part of the older rows.\n");
+    for (label, d) in &sets {
+        let n = d.t.len();
+        let a = n * 3 / 4;
+        let te: Vec<usize> = (a..n).collect();
+        let older = purge(d, 0..a, d.t[a]);
+        let npos = te.iter().filter(|&&i| d.y[i]).count();
+        let _ = writeln!(r, "\n## {task}: {label}\n\n{n} rows; test {} rows ({npos} positives).\n\n| training rows | learner | test log-loss | vs base rate | AUC |\n|--:|---|--:|--:|--:|", te.len());
+        for div in [8usize, 4, 2, 1] {
+            let tr: Vec<usize> = older[older.len() - older.len() / div..].to_vec();
+            // the inner fit part (older 3/4, purged before the inner validation) must not be empty
+            let cut = tr.len() * 3 / 4;
+            let fit = if cut < tr.len() { purge(d, tr[..cut].iter().copied(), d.t[tr[cut]]).len() } else { 0 };
+            if tr.len() < 40 || fit < 30 {
+                let _ = writeln!(r, "| {} | (skipped: only {fit} rows left to fit after the purge gap) | - | - | - |", tr.len());
+                continue;
+            }
+            let mut log = String::new();
+            let folds = vec![(tr.clone(), te.clone())];
+            let (pb, _) = bench(cx, d, "base", &folds, &mut log);
+            let lb = logloss(d, &te, &pb);
+            for kind in ["ours", "xgb"] {
+                let (p, _) = bench(cx, d, kind, &folds, &mut log);
+                let l = logloss(d, &te, &p);
+                let _ = writeln!(r, "| {} | {kind} | {l:.5} | {:+.5} | {:.3} |", tr.len(), l - lb, ranks(d, &te, &p).0);
+            }
+            let _ = writeln!(r, "| {} | base rate | {lb:.5} | 0 | 0.500 |", tr.len());
+            eprintln!("curve {task} {label} {} rows done", tr.len());
+        }
+    }
+    let out = format!("/workspace/wallet_intel/reports/intel/ml/learning_curve_{task}.md");
+    std::fs::write(&out, &r).expect("report");
+    println!("{r}");
+}
+
 fn main() {
     let task = std::env::args().nth(1).unwrap_or_else(|| "ml2".into());
     std::fs::create_dir_all(WORK).expect("work");
     // CatBoost on the GPU when its CUDA build runs on this card, otherwise on 32 CPU threads
     let probe = Command::new(CATBOOST).args(["fit", "--help"]).output();
     let cx = Ctx { cat_task: if std::env::var("CAT_CPU").is_ok() || probe.is_err() { "CPU" } else { "GPU" } };
+    if task == "curve" {
+        let t = std::env::args().nth(2).unwrap_or_else(|| "ml2".into());
+        curve(&cx, &t);
+        return;
+    }
     let sets: Vec<(&str, Data)> = if task == "ml2" { vec![("all coins", load("ml2", false)), ("coins whose sender has a track record", load("ml2", true))] } else { vec![("all rows", load("ml1", false))] };
     let mut r = format!("# mlbench {task}: our GBDT vs CatBoost vs XGBoost (same rows, same time folds, same tuning)\n\nNested walk-forward: the newest 50 % is cut into 5 blocks, each tested once by a model trained only on older rows; settings are chosen on the newest 25 % of each training part. CatBoost task type: {}. XGBoost: CUDA.\n", cx.cat_task);
     for (label, d) in &sets {

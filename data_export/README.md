@@ -31,3 +31,34 @@ Helius data (Algorithm 2) is in `data/intel/ftrace/` as TSV: `funder_history.tsv
 | `transfers_sample` | 13965 | 1.7M | 0.5 % sample of ALL transfers with the noise rule that fired |
 | `watch_hits` | 44 | 12K | Known-creator watch hits |
 | `xfer_index` | 889785 | 48M | Every SOL transfer >= 0.01 SOL (history for features) |
+
+## Row counts of this export (11 Dec 2026 21:48 UTC)
+
+| table | rows | size |
+|---|--:|--:|
+| coin_outcome | 33645 | 1.8M |
+| creator_coin_behavior | 35062 | 2.1M |
+| creator_profile_v2 | 7912 | 380K |
+| creator_profiles | 2692 | 120K |
+| early_trades | 46854 | 5.3M |
+| exec_cards | 4010 | 344K |
+| family_links | 7569 | 960K |
+| funder_queue | 537900 | 36M |
+| funding_pos | 1425 | 212K |
+| funding_pos_v2 | 24968 | 2.8M |
+| launches | 36701 | 7.5M |
+| migrations | 2230 | 220K |
+| ml_decision_log | 92329 | 8.8M |
+| ml_predictions | 18664 | 804K |
+| ml_scores | 48943 | 5.6M |
+| scores | 2812 | 464K |
+| sim_trades | 2098 | 124K |
+| slot_times | 167888 | 1.5M |
+| trades | 8266817 | 1005M |
+| transfer_archive | 43981 | 5.1M |
+| transfers_neg | 6773 | 856K |
+| transfers_neg_v2 | 17054 | 2.7M |
+| transfers_sample | 18422 | 2.2M |
+| watch_hits | 44 | 12K |
+| xfer_index | 1240789 | 66M |
+| Helius (Algorithm 2) | data/intel/ftrace/*.tsv | 31M |

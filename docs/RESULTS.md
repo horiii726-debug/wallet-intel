@@ -113,12 +113,88 @@ Details are in [RESEARCH.md](RESEARCH.md).
 - **Now:** nothing is dropped except Jito tips. About 5,800 candidates per minute are scored.
 - **Capture load:** about 8–10 % CPU, with plenty of RAM (62 GB).
 
+## 7. Our GBDT vs CatBoost vs XGBoost (`tools/mlbench`, 12 Dec)
+
+Same rows, same time folds, nested walk-forward (newest 50 % in 5 blocks, settings chosen on the newest 25 % of each training part).
+
+**ML-1** (13,203 rows):
+
+| Learner | log-loss | AUC |
+|---|--:|--:|
+| No model | 0.01447 | 0.500 |
+| Our GBDT | 0.01158 | 0.812 |
+| **CatBoost** | **0.01059** | 0.821 |
+| XGBoost | 0.01114 | 0.874 |
+
+CatBoost is significantly better than no model ([−0.00698, −0.00102]) and than our GBDT ([−0.00197, −0.00009]).
+
+**ML-2, coins whose sender has a track record** (113 out-of-fold):
+
+| Learner | log-loss | AUC | top-10 % mean return |
+|---|--:|--:|--:|
+| No model (buy all +11.1 %) | **0.698** | 0.500 | – |
+| Our GBDT | 0.723 | 0.608 | +18.5 % |
+| XGBoost | 0.846 | 0.591 | +53.9 % |
+| XGBoost + Platt | 0.759 | 0.581 | +34.1 % |
+| CatBoost + Platt | 0.728 | 0.633 | +76.3 % |
+
+No learner beats "no model" on log-loss; every interval crosses 0; the top 10 % is only 11 coins. On all coins, calibration made every learner worse (too little validation data).
+
+## 8. Root-cause study (12 Dec)
+
+**Data.** In 14 days the gRPC capture ran only **23.8 h in total**, in 13 pieces (longest 11.6 h). ML-1 and ML-2 training rows come from 2 days only (30 Nov, 11 Dec). Helius indexes 298,634 creates in 7 days; our gRPC data holds 34,420.
+
+**Algorithm 1.**
+- Only 35 % of creates had a visible funding transfer.
+- 79 % of creates come from wallets that created before (they hold SOL, no new transfer) → path B added.
+- Of first creates (new wallets) only 40.7 % had a visible funding: funded more than 1 h before (old RAM window), funded by a non-plain path, or funded before a capture restart (RAM was empty after every restart) → 6 h window and saved window added.
+
+**Algorithm 2.**
+- 2 Helius keys; 1,136 of 2,846 requests in one round were refused for rate (40 %); about 600 senders/h.
+- 758 of 1,560 parent wallets were never traced: they waited behind 3,050 queued senders → parent lane first.
+- Only 27 % of ML-2 rows (226 of 849) have a sender track record.
+
+**Learning curve** (`mlbench curve`; test = newest 25 %, training = newest part of the older rows):
+
+| Model | training rows | AUC | log-loss (no model) |
+|---|--:|--:|--:|
+| ML-1 XGBoost | 3,576 | 0.889 | 0.00724 (0.00985) |
+| ML-1 XGBoost | 7,152 | **0.923** | 0.00684 (0.01003) |
+| ML-2 XGBoost, all coins | 244 | 0.465 | 0.70239 (0.68737) |
+| ML-2 XGBoost, all coins | 489 | 0.452 | 0.68688 (0.67847) |
+
+ML-1 improves with more data. ML-2 does not: it stays at coin-flip.
+
+**Why ML-2 stays at coin-flip.**
+- **97 % of the total profit comes from the top 5 % of coins** (about 42 of 849). Without them the mean is +0.4 %; the median trade is −1.9 %; 41.5 % of trades win.
+- 73 % of the rows have no sender track record, so most ML-2 features are empty.
+- Two market days only, with different patterns.
+
+**Known-creator path (path B)** on all 34,420 creates (train first 60 %, test newest 40 %):
+
+| Window | Threshold | Precision | Creates warned before birth | Median lead |
+|---|--:|--:|--:|--:|
+| 1 h | p ≥ 0.5 | 91 % | 74 % | 64 s |
+| 1 h | p ≥ 0.8 | 95 % | 66 % | 62 s |
+| 6 h | any | 99 % | 83 % | 69 s |
+| 1 day | any | not measurable yet (longest unbroken capture 11.6 h) | 83 % | 69 s |
+
+**Our fast trade by creator type** (newest 40 %, 95 % interval by wallet bootstrap):
+
+| Group | Coins | Mean return | 95 % |
+|---|--:|--:|---|
+| New wallet (first coin) | 322 | **+46.4 %** | [+23.4, +76.5] |
+| Known creator | 1,438 | −1.7 % | [−5.3, +2.1] |
+
+**Coin ATH** (high / our block-0 entry, 6,470 coins): ≥ 2x 23.9 %, ≥ 5x 5.0 %, ≥ 10x 1.5 %; median time to ATH 5 s. Sellable ≥ 2x (≥ 1 SOL liquidity): new wallets 21.5 %, known creators 13.8 %.
+
 ## Summary
 
 | Part | Status |
 |---|---|
-| ML-1 | **Works.** At p ≥ 0.5 about half the alerts are right (113× better than random), about 4–7 min early |
-| Algorithm 2 | Works but slow: about 7.6 senders/min with 2 Helius keys |
-| ML-2 | **Not good enough yet.** Too few coins with a track record |
-| RAM guard | Shadow mode |
+| Algorithm 1 | Path A (transfers, new wallets) + path B (known creators, prediction only). 6 h memory, saved across restarts (active from the next capture restarts) |
+| ML-1 | **Works.** AUC 0.92 on the newest data; at p ≥ 0.5 about half the alerts are right (113× better than random). Improves with more data |
+| Algorithm 2 | Works but limited by 2 Helius keys. Parent lane first and coin reuse added 12 Dec |
+| ML-2 | **Not good enough yet** (coin-flip). Until it passes, RAM holds every wallet that passes ML-1 (buy-all) |
+| RAM guard | Active (blocking) |
 | Execution | Simulated only |

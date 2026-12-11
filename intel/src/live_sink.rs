@@ -197,9 +197,9 @@ pub fn sim_decide_cfg(fc: &FamCfg) -> crate::sim::DecideCfg {
 /// K8 (30 Nov): every followed coin gets outcome rows at these ages (s after create), not only when it touches 2x
 const CHECKPOINTS: [(f64, &str); 4] = [(60.0, "CP60"), (300.0, "CP300"), (1800.0, "CP1800"), (3600.0, "CP3600")];
 
-/// 12 Dec (owner): predict BOTH new wallets (transfer path) and known creators (this path). Prediction only:
-/// the known-creator rows go to `known_watch`, never to the RAM buy list (knownprofit: their trades average about 0 %).
-pub const KNOWN_WATCH_ON: bool = true;
+/// 12 Dec (owner): BACKUP feature, off. Focus is new wallets (transfer path). Tested on 12 Dec: it predicts who
+/// creates again very well, but our fast trade on those coins averages about 0 % (docs/BACKUP_FEATURES.md).
+pub const KNOWN_WATCH_ON: bool = false;
 
 /// header of the v2 feature row (feat_row + context columns); T3 (1 Dec): + the 14 netfeat columns (= netfeat::NAMES)
 pub const FEAT_HEADER: &str = "sig\tslot\ttx_index\trecv_ms\tfrom\tto\tlamports\tkind\ttop_level\tsender_signed\tprogram_flow\tb_fresh\tn_fresh_in_tx\tn_same_in_tx\ta_pre\ta_post\tb_pre\tb_post\tn_signers\tn_top_ix\tfan_out\tcu_price\tcu_limit\tjito_tip\tnonce\tround_01\tround_001\ta_funded_age_s\ta_out_10m\ta_out_1h\ta_fresh_out_1h\ta_secs_since_prev\tfam_hops\tfam_creators\tfam_moons\tfam_finals\tfam_rugs\tfam_quiet\tfam_down\tfam_dev_sell_med_s\tbest_moon_hop\tb_creates_before\tb_moons_before\tnet_funder_creators_before\tnet_funder_coins_before\tnet_funder_closed_coins\tnet_funder_rug_share\tnet_funder_med_first_sell_s\tnet_funder_serial_max\tnet_recip_launches_before\tnet_recip_serial_24h\tnet_recip_rug_share\tnet_recip_closed_coins\tnet_funder_own_launches\tnet_funder_creators_24h\tnet_funder_last_create_h\tnet_funder_none";

@@ -18,6 +18,7 @@ Wallets that pass both checks are kept in RAM. When one of them creates a coin, 
 | [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) | Every stage, what it computes, the formulas |
 | [docs/RESULTS.md](docs/RESULTS.md) | Accuracy and test results so far (12 Dec 2026) |
 | [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) | Every known weakness and unfinished task |
+| [docs/BACKUP_FEATURES.md](docs/BACKUP_FEATURES.md) | Built and tested, kept switched off (known-creator watch); focus is new wallets |
 | [docs/RESEARCH.md](docs/RESEARCH.md) | Methods taken from papers: used, tested, rejected, and why |
 | [docs/CODE_MAP.md](docs/CODE_MAP.md) | Every source file and what it does |
 | [data_export/README.md](data_export/README.md) | The gRPC and Helius data (Parquet), table by table |

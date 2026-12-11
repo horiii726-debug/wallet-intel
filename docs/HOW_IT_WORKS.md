@@ -160,6 +160,11 @@ This merges gRPC data, Helius data and parent wallets, all as-of the transfer ti
 - `execcards` builds the RAM list: wallets that received a transfer and pass ML-1 and ML-2.
 - When ShredStream shows a CREATE by a wallet in the list, the system buys. This is **simulated** (`sim.rs`, table `sim_trades`).
 
+## Backup features (off)
+
+The known-creator watch (Algorithm 1 path B: "will a wallet that already created coins create again?") is built, tested
+and switched off. The focus is new wallets found through transfers. Details and results: [BACKUP_FEATURES.md](BACKUP_FEATURES.md).
+
 ## 7. Labs and checks
 
 | Program | What it checks |

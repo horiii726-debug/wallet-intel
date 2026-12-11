@@ -1470,3 +1470,16 @@
 1797022749562 14606s msgs 8401374 (575/s) MB 55463.5 decode_err 0 pings 1442 slot 480345028 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 101 qmax 922 lagrc 2
 1797022809644 14666s msgs 8437833 (575/s) MB 55694.8 decode_err 0 pings 1448 slot 480345316 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 2 qmax 922 lagrc 2
 1797022869686 14726s msgs 8474262 (575/s) MB 55936.8 decode_err 0 pings 1454 slot 480345596 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797022929686 14786s msgs 8523094 (576/s) MB 56229.2 decode_err 0 pings 1460 slot 480345873 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 7 qmax 922 lagrc 2
+1797022989701 14846s msgs 8561720 (577/s) MB 56499.6 decode_err 0 pings 1466 slot 480346156 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 5 qmax 922 lagrc 2
+1797023049779 14906s msgs 8595992 (577/s) MB 56754.2 decode_err 0 pings 1472 slot 480346436 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 6 qmax 922 lagrc 2
+1797023109886 14966s msgs 8638478 (577/s) MB 57034.5 decode_err 0 pings 1478 slot 480346717 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 2 qmax 922 lagrc 2
+1797023169886 15026s msgs 8691335 (578/s) MB 57402.1 decode_err 0 pings 1484 slot 480346997 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 1 qmax 922 lagrc 2
+1797023230060 15086s msgs 8739444 (579/s) MB 57749.0 decode_err 0 pings 1490 slot 480347278 lag_s 1 (provider 0 s, queue+processing 0.2 s) queue 4 qmax 922 lagrc 2
+1797023290138 15146s msgs 8786775 (580/s) MB 58101.2 decode_err 0 pings 1496 slot 480347553 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 922 lagrc 2
+1797023350226 15206s msgs 8828205 (581/s) MB 58408.3 decode_err 0 pings 1502 slot 480347834 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797023410288 15267s msgs 8877829 (582/s) MB 58786.5 decode_err 0 pings 1508 slot 480348112 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 1 qmax 922 lagrc 2
+1797023470431 15327s msgs 8921865 (582/s) MB 59125.3 decode_err 0 pings 1514 slot 480348392 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797023530494 15387s msgs 8959727 (582/s) MB 59406.3 decode_err 0 pings 1520 slot 480348671 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 4 qmax 922 lagrc 2
+1797023590508 15447s msgs 9007889 (583/s) MB 59702.0 decode_err 0 pings 1526 slot 480348950 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797023650600 15507s msgs 9054561 (584/s) MB 60006.5 decode_err 0 pings 1532 slot 480349234 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 6 qmax 922 lagrc 2

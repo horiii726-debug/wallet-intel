@@ -1461,3 +1461,12 @@
 1797022209139 14065s msgs 7991461 (568/s) MB 52632.1 decode_err 0 pings 1388 slot 480342507 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 7 qmax 922 lagrc 2
 1797022269246 14125s msgs 8041525 (569/s) MB 52997.1 decode_err 0 pings 1394 slot 480342790 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 4 qmax 922 lagrc 2
 1797022329315 14186s msgs 8096166 (571/s) MB 53377.0 decode_err 0 pings 1400 slot 480343070 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 2 qmax 922 lagrc 2
+1797022389315 14246s msgs 8139201 (571/s) MB 53688.6 decode_err 0 pings 1406 slot 480343350 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 1 qmax 922 lagrc 2
+1797022449361 14306s msgs 8173553 (571/s) MB 53944.2 decode_err 0 pings 1412 slot 480343632 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797022509386 14366s msgs 8215146 (572/s) MB 54238.5 decode_err 0 pings 1418 slot 480343910 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 5 qmax 922 lagrc 2
+1797022569392 14426s msgs 8258438 (572/s) MB 54538.1 decode_err 0 pings 1424 slot 480344188 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 4 qmax 922 lagrc 2
+1797022629457 14486s msgs 8309227 (574/s) MB 54867.8 decode_err 0 pings 1430 slot 480344470 lag_s 1 (provider 1 s, queue+processing 0.1 s) queue 3 qmax 922 lagrc 2
+1797022689552 14546s msgs 8359421 (575/s) MB 55189.6 decode_err 0 pings 1436 slot 480344754 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2
+1797022749562 14606s msgs 8401374 (575/s) MB 55463.5 decode_err 0 pings 1442 slot 480345028 lag_s 1 (provider 1 s, queue+processing 0.0 s) queue 101 qmax 922 lagrc 2
+1797022809644 14666s msgs 8437833 (575/s) MB 55694.8 decode_err 0 pings 1448 slot 480345316 lag_s 0 (provider 0 s, queue+processing 0.1 s) queue 2 qmax 922 lagrc 2
+1797022869686 14726s msgs 8474262 (575/s) MB 55936.8 decode_err 0 pings 1454 slot 480345596 lag_s 0 (provider 0 s, queue+processing 0.2 s) queue 3 qmax 922 lagrc 2

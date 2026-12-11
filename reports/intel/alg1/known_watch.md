@@ -1,58 +1,58 @@
 # Known-creator watch — held-out test (step T2)
 
-Program `knowneval` (rules in its header). Creates 15638, wallets 4147, capture gaps > 10 min: 11 (total 3032 min).
-Train = first 9382 creates (labels censored at the split), test = last 6256.
+Program `knowneval` (rules in its header). Creates 34420, wallets 7455, capture gaps > 10 min: 12 (total 18620 min).
+Train = first 20652 creates (labels censored at the split), test = last 13768.
 
 ## Horizon 60 min
 
-Test: 5117 labelled examples (1139 censored), 4314 positives. Brier 0.0825 vs constant baseline 0.1416 (train rate 0.746).
+Test: 13125 labelled examples (643 censored), 10814 positives. Brier 0.0955 vs constant baseline 0.1471 (train rate 0.778).
 
 | k (creates so far) | train n | predicted p | test n | test actual | |diff| |
 |---|--:|--:|--:|--:|--:|
-| 1 | 2136 | 0.345 | 841 | 0.350 | 0.005 |
-| 2 | 779 | 0.662 | 301 | 0.754 | 0.092 |
-| 3-4 | 963 | 0.778 | 394 | 0.881 | 0.102 |
-| 5-9 | 1270 | 0.882 | 617 | 0.895 | 0.013 |
-| 10+ | 3312 | 0.963 | 2964 | 0.976 | 0.013 |
+| 1 | 4032 | 0.348 | 1912 | 0.333 | 0.015 |
+| 2 | 1503 | 0.683 | 741 | 0.625 | 0.058 |
+| 3-4 | 1877 | 0.795 | 955 | 0.750 | 0.045 |
+| 5-9 | 2555 | 0.881 | 1516 | 0.835 | 0.046 |
+| 10+ | 8413 | 0.967 | 8001 | 0.967 | 0.001 |
 
 | τ | alerts (test) | precision | test creates warned (recall) | median lead s |
 |--:|--:|--:|--:|--:|
-| 0.0 | 5117 | 0.843 | 4382 of 6256 = 70.0 % | 74 |
-| 0.3 | 5117 | 0.843 | 4382 of 6256 = 70.0 % | 74 |
-| 0.5 | 4276 | 0.940 | 4073 of 6256 = 65.1 % | 70 |
-| 0.7 | 3975 | 0.954 | 3841 of 6256 = 61.4 % | 66 |
-| 0.8 | 3581 | 0.962 | 3489 of 6256 = 55.8 % | 62 |
+| 0.0 | 13125 | 0.824 | 10895 of 13768 = 79.1 % | 66 |
+| 0.3 | 13125 | 0.824 | 10895 of 13768 = 79.1 % | 66 |
+| 0.5 | 11213 | 0.908 | 10246 of 13768 = 74.4 % | 64 |
+| 0.7 | 10472 | 0.928 | 9780 of 13768 = 71.0 % | 64 |
+| 0.8 | 9517 | 0.946 | 9056 of 13768 = 65.8 % | 62 |
 
-Gates: positives ≥ 30 true · Brier < baseline true · calibration ≤ 0.10 false → **FAIL**
+Gates: positives ≥ 30 true · Brier < baseline true · calibration ≤ 0.10 true → **PASS**
 
 ## Horizon 10 min
 
-Test: 5709 labelled examples (547 censored), 3775 positives. Brier 0.1384 vs constant baseline 0.2289 (train rate 0.591).
+Test: 13611 labelled examples (157 censored), 9603 positives. Brier 0.1447 vs constant baseline 0.2148 (train rate 0.622).
 
 | k (creates so far) | train n | predicted p | test n | test actual | |diff| |
 |---|--:|--:|--:|--:|--:|
-| 1 | 2398 | 0.212 | 1263 | 0.170 | 0.042 |
-| 2 | 836 | 0.440 | 367 | 0.460 | 0.020 |
-| 3-4 | 999 | 0.571 | 439 | 0.592 | 0.021 |
-| 5-9 | 1316 | 0.691 | 661 | 0.667 | 0.024 |
-| 10+ | 3346 | 0.867 | 2979 | 0.903 | 0.036 |
+| 1 | 4819 | 0.203 | 2114 | 0.215 | 0.012 |
+| 2 | 1638 | 0.462 | 807 | 0.429 | 0.033 |
+| 3-4 | 1985 | 0.586 | 1019 | 0.557 | 0.028 |
+| 5-9 | 2675 | 0.684 | 1574 | 0.668 | 0.016 |
+| 10+ | 8487 | 0.879 | 8097 | 0.887 | 0.008 |
 
 | τ | alerts (test) | precision | test creates warned (recall) | median lead s |
 |--:|--:|--:|--:|--:|
-| 0.0 | 5709 | 0.661 | 3796 of 6256 = 60.7 % | 59 |
-| 0.3 | 4446 | 0.801 | 3579 of 6256 = 57.2 % | 57 |
-| 0.5 | 4079 | 0.831 | 3408 of 6256 = 54.5 % | 55 |
-| 0.7 | 2979 | 0.903 | 2704 of 6256 = 43.2 % | 50 |
-| 0.8 | 2979 | 0.903 | 2704 of 6256 = 43.2 % | 50 |
+| 0.0 | 13611 | 0.706 | 9638 of 13768 = 70.0 % | 57 |
+| 0.3 | 11497 | 0.796 | 9178 of 13768 = 66.7 % | 56 |
+| 0.5 | 10690 | 0.823 | 8832 of 13768 = 64.1 % | 56 |
+| 0.7 | 8097 | 0.887 | 7204 of 13768 = 52.3 % | 54 |
+| 0.8 | 8097 | 0.887 | 7204 of 13768 = 52.3 % | 54 |
 
 Gates: positives ≥ 30 true · Brier < baseline true · calibration ≤ 0.10 true → **PASS**
 
 Reference (reports/intel/alg1/recall.md): the funding path caught 11.6 % of all creates with a clean funding; its candidates hold about 0.25 creators per 100.
 
-NOT installed: the 1 h gates failed.
+Installed: data/intel/models/known_CURRENT.tsv (1 h table refitted on all data).
 ## Logistic model on the wallet's create history + create-transaction facts (`intel::kfeat`), horizon 60 min
 
-Same train / test split. Test 5455 rows. Log-loss: logistic 0.2923 vs bucket table 0.3247; difference 95 % interval [-0.0395, -0.0256]; worst calibration gap per k bucket 0.043 (limit 0.10) → **PASS**
+Same train / test split. Test 13125 rows. Log-loss: logistic 0.2897 vs bucket table 0.3132; difference 95 % interval [-0.0274, -0.0197]; worst calibration gap per k bucket 0.018 (limit 0.10) → **PASS**
 
 Installed: data/intel/models/known_logit_CURRENT.tsv (refitted on all data).
 

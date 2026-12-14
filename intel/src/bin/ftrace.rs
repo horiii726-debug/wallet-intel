@@ -78,7 +78,7 @@ fn cfg() -> Cfg {
 }
 
 fn url() -> String {
-    std::fs::read_to_string(".rpc.env").unwrap_or_default().lines().filter_map(|l| l.split_once('=')).find(|(k, _)| k.trim() == "HELIUS_RPC_URL" || k.trim() == "ALCHEMY_RPC_URL").map(|(_, v)| v.trim().to_string()).expect("HELIUS_RPC_URL or ALCHEMY_RPC_URL missing in .rpc.env")
+    std::fs::read_to_string(".rpc.env").unwrap_or_default().lines().filter_map(|l| l.split_once('=')).find(|(k, _)| k.trim() == "HELIUS_RPC_URL" || k.trim() == "HELIUS_RPC_URL_1" || k.trim() == "ALCHEMY_RPC_URL").map(|(_, v)| v.trim().to_string()).expect("HELIUS_RPC_URL or ALCHEMY_RPC_URL missing in .rpc.env")
 }
 
 fn now_s() -> i64 {
@@ -401,9 +401,9 @@ fn feed_transfers(key: &str, addr: &str, max_pages: usize) -> (Vec<FeedX>, bool,
 // ---------------- Helius Wallet API (parsed wallet transfers: in AND out in one call, owner 11 Dec) ----------------
 
 /// (REST base, key) from HELIUS_RPC_URL = https://mainnet.helius-rpc.com/?api-key=KEY
-/// every Helius RPC URL in .rpc.env: HELIUS_RPC_URL, then HELIUS_RPC_URL_2 .. HELIUS_RPC_URL_9 (one per account)
+/// every Helius RPC URL in .rpc.env: HELIUS_RPC_URL (or HELIUS_RPC_URL_1), then HELIUS_RPC_URL_2 .. HELIUS_RPC_URL_9 (one per account)
 fn helius_keys() -> Vec<String> {
-    std::iter::once("HELIUS_RPC_URL".to_string()).chain((2..=9).map(|i| format!("HELIUS_RPC_URL_{i}"))).filter_map(|k| env_get(&k)).collect()
+    ["HELIUS_RPC_URL".to_string(), "HELIUS_RPC_URL_1".to_string()].into_iter().chain((2..=9).map(|i| format!("HELIUS_RPC_URL_{i}"))).filter_map(|k| env_get(&k)).collect()
 }
 
 /// (base, key) of every Helius account, for the Wallet API
@@ -528,9 +528,14 @@ impl CreatorSet {
         let tmp = format!("{DIR}/creator_set_tmp.tsv");
         let has_files = std::fs::read_dir("data/intel/live/staging/launches").is_ok_and(|mut d| d.next().is_some());
         let stg = "read_csv('data/intel/live/staging/launches/*.tsv', delim='\\t', header=true, all_varchar=true, quote='', escape='', null_padding=true)";
-        let src = if has_files { format!("(SELECT sig, recv_ms, fee_payer, \"user\", creator FROM launches UNION ALL BY NAME SELECT sig, recv_ms, fee_payer, \"user\", creator FROM {stg})") } else { "launches".to_string() };
+        // offline PC (13 Dec): no live DuckDB; WI_PARQUET = folder of the Parquet export (launches/*.parquet)
+        let parquet = std::env::var("WI_PARQUET").ok().filter(|_| !std::path::Path::new("data/intel/live/intel.duckdb").exists());
+        let base = parquet.as_ref().map(|p| format!("read_parquet('{p}/launches/*.parquet')")).unwrap_or_else(|| "launches".to_string());
+        let src = if has_files { format!("(SELECT sig, recv_ms, fee_payer, \"user\", creator FROM {base} UNION ALL BY NAME SELECT sig, recv_ms, fee_payer, \"user\", creator FROM {stg})") } else { base };
         let sql = format!("COPY (SELECT sig, TRY_CAST(recv_ms AS BIGINT) // 1000, fee_payer, \"user\", creator FROM {src}) TO '{tmp}' (DELIMITER '\\t', HEADER false);");
-        let ok = std::process::Command::new("tools/duckdb/duckdb.exe").args(["-no-agent", "-readonly", "data/intel/live/intel.duckdb", "-c", &sql]).output().is_ok_and(|o| o.status.success());
+        let db = if parquet.is_some() { ":memory:" } else { "data/intel/live/intel.duckdb" };
+        let ro: &[&str] = if parquet.is_some() { &[] } else { &["-readonly"] };
+        let ok = std::process::Command::new("tools/duckdb/duckdb.exe").arg("-no-agent").args(ro).args([db, "-c", &sql]).output().is_ok_and(|o| o.status.success());
         if ok {
             for l in std::fs::read_to_string(&tmp).unwrap_or_default().lines() {
                 let f: Vec<&str> = l.split('\t').collect();

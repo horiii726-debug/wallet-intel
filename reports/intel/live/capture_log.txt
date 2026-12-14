@@ -1518,3 +1518,4 @@
 1797025632219 17488s msgs 11067249 (633/s) MB 72940.7 decode_err 0 pings 1730 slot 480358427 lag_s 1 (provider 0 s, queue+processing 0.3 s) queue 4 qmax 10948 lagrc 2
 1797025692238 17548s msgs 11120482 (634/s) MB 73283.3 decode_err 0 pings 1736 slot 480358701 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 3 qmax 10948 lagrc 2
 1797025752336 17609s msgs 11169471 (634/s) MB 73610.9 decode_err 0 pings 1742 slot 480358986 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 2 qmax 10948 lagrc 2
+1797025812336 17669s msgs 11218553 (635/s) MB 73941.9 decode_err 0 pings 1748 slot 480359266 lag_s 1 (provider 1 s, queue+processing 0.2 s) queue 22 qmax 10948 lagrc 2

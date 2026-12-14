@@ -16,7 +16,8 @@ Wallets that pass both checks are kept in RAM. When one of them creates a coin, 
 | File | Content |
 |---|---|
 | [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) | Every stage, what it computes, the formulas |
-| [docs/UPDATE_14DEC.md](docs/UPDATE_14DEC.md) | **Latest (14 Dec 2026):** challenges, what was built offline, retrained accuracy, rug vs moonshot launch patterns |
+| [docs/UPDATE_14DEC_VPS.md](docs/UPDATE_14DEC_VPS.md) | **Latest (14 Dec 2026, afternoon):** every stage retrained and A/B tested on a VPS: ML-1 new wallets 75 % precision, conformal rug filter, Markov, position guard with Kalman and dev-path matching, honest end-to-end result |
+| [docs/UPDATE_14DEC.md](docs/UPDATE_14DEC.md) | 14 Dec 2026 morning: challenges, what was built offline, retrained accuracy, rug vs moonshot launch patterns |
 | [docs/RESULTS.md](docs/RESULTS.md) | Accuracy and test results as of 12 Dec 2026 (VPS era) |
 | [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) | Every known weakness and unfinished task |
 | [docs/BACKUP_FEATURES.md](docs/BACKUP_FEATURES.md) | Algorithm 1 path B (known-creator watch): on, prediction only; tests and results |

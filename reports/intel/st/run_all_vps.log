@@ -1,0 +1,8 @@
+03:49:30 setup: Linux DuckDB, data links
+03:49:30 build + lint + tests
+03:49:49 tests: 163 passed, 0 failed
+03:49:49 data tables
+03:49:57 stage 4 (ML-1 new wallets) and stage 6 (ML-2) training, side by side
+04:34:03 stage 9 (position guard): base, then A/B with input groups switched off
+04:37:45 stage 10: market-change alarm + data completeness (kill switch)
+04:37:45 DONE

@@ -7,8 +7,16 @@
 //! newest 30 % = test, never seen before the final numbers. A PURGE gap after train and after validation drops rows
 //! whose label window could overlap the next part.
 //!
-//! Usage: `wtrain FILE PURGE_MS OUT_PREFIX [feature,feature,...]` (default: every column but ms and y)
+//! Usage: `wtrain FILE PURGE_MS OUT_PREFIX [feature,feature,...]` (default: every column but ms, y and the group)
 //! Output: OUT_PREFIX.md (metrics), OUT_PREFIX.model (trees), OUT_PREFIX.test.tsv (ms, y, p on the test part)
+//!
+//! Memorising checks (owner 14 Dec: "jangan cuma hafal"), all printed in the report:
+//! - train AUC next to test AUC: a large gap means the model memorised the training rows;
+//! - `WTRAIN_SHUFFLE=seed`: labels of train and validation are shuffled before training; test AUC must then be
+//!   about 0.5, otherwise information leaks through the features or the split;
+//! - `WTRAIN_GROUP=column` (text, e.g. the funding wallet): test results again for groups never seen in train,
+//!   so a known wallet cannot be recognised from memory;
+//! - top-k precision on test, the measure used when only the best-ranked rows are acted on.
 use intel::calib::{CalKind, Calibrator};
 use intel::gbdt::{Gbdt, Params};
 use std::fmt::Write as _;
@@ -45,46 +53,77 @@ fn main() {
     let head: Vec<&str> = lines.next().expect("header").split('\t').collect();
     let col = |n: &str| head.iter().position(|h| *h == n).unwrap_or_else(|| panic!("column {n} missing"));
     let (ims, iy) = (col("ms"), col("y"));
+    let group_name = std::env::var("WTRAIN_GROUP").ok();
+    let ig = group_name.as_deref().map(col);
     let feats: Vec<usize> = match a.get(4) {
         Some(list) => list.split(',').map(col).collect(),
-        None => (0..head.len()).filter(|&i| i != ims && i != iy).collect(),
+        None => (0..head.len()).filter(|&i| i != ims && i != iy && Some(i) != ig).collect(),
     };
-    let mut rows: Vec<(i64, bool, Vec<f64>)> = lines.filter_map(|l| {
+    type Row = (i64, bool, Vec<f64>, String);
+    let mut rows: Vec<Row> = lines.filter_map(|l| {
         let f: Vec<&str> = l.split('\t').collect();
         let ms = f.get(ims)?.parse().ok()?;
         let y = matches!(*f.get(iy)?, "1" | "true");
         let x = feats.iter().map(|&i| f.get(i).and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite()).unwrap_or(-1e9)).collect();
-        Some((ms, y, x))
+        let g = ig.and_then(|i| f.get(i)).unwrap_or(&"").to_string();
+        Some((ms, y, x, g))
     }).collect();
     rows.sort_by_key(|r| r.0);
     let n = rows.len();
     let (a_end, b_end) = (n * 50 / 100, n * 70 / 100);
     let t_a = rows[a_end].0;
     let t_b = rows[b_end].0;
-    let part = |lo: i64, hi: i64| -> Vec<&(i64, bool, Vec<f64>)> { rows.iter().filter(|r| r.0 >= lo && r.0 < hi).collect() };
+    let shuffle_seed: Option<u64> = std::env::var("WTRAIN_SHUFFLE").ok().and_then(|s| s.parse().ok());
+    if let Some(seed) = shuffle_seed {
+        // Fisher-Yates on the labels of train + validation only (rows before t_b); test labels stay true.
+        let mut s = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        let mut next = move || { s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); s >> 33 };
+        let m = rows.iter().filter(|r| r.0 < t_b).count();
+        for i in (1..m).rev() {
+            let j = (next() % (i as u64 + 1)) as usize;
+            let (yi, yj) = (rows[i].1, rows[j].1);
+            rows[i].1 = yj;
+            rows[j].1 = yi;
+        }
+    }
+    let part = |lo: i64, hi: i64| -> Vec<&Row> { rows.iter().filter(|r| r.0 >= lo && r.0 < hi).collect() };
     let train: Vec<_> = rows.iter().filter(|r| r.0 < t_a - purge).collect();
     let val = part(t_a, t_b - purge);
     let test = part(t_b, i64::MAX);
-    let xy = |s: &[&(i64, bool, Vec<f64>)]| -> (Vec<Vec<f64>>, Vec<bool>) { (s.iter().map(|r| r.2.clone()).collect(), s.iter().map(|r| r.1).collect()) };
+    let xy = |s: &[&Row]| -> (Vec<Vec<f64>>, Vec<bool>) { (s.iter().map(|r| r.2.clone()).collect(), s.iter().map(|r| r.1).collect()) };
     let (xtr, ytr) = xy(&train);
     let (xva, yva) = xy(&val);
     let (xte, yte) = xy(&test);
     let base = ytr.iter().filter(|&&b| b).count() as f64 / ytr.len().max(1) as f64;
 
-    // settings chosen on validation log-loss
-    let mut best: Option<(f64, Params)> = None;
+    // settings chosen on validation log-loss; every setting is trained at the same time on its own thread
+    // (one thread per tree build), then the first lowest log-loss in grid order wins, as before.
+    let mut grid = Vec::new();
     for depth in [2, 3, 4] {
         for rounds in [100, 300] {
             for lr in [0.05, 0.1] {
                 for mlh in [2.0, 10.0] {
-                    let p = Params { rounds, depth, lr, min_leaf_hess: mlh, lambda: 1.0, n_thresholds: 32 };
-                    let m = Gbdt::fit(&xtr, &ytr, &vec![1.0; ytr.len()], &p);
-                    let pv: Vec<f64> = xva.iter().map(|x| m.predict(x)).collect();
-                    let ll = logloss(&pv, &yva);
-                    if best.as_ref().is_none_or(|b| ll < b.0) { best = Some((ll, p)); }
+                    grid.push(Params { rounds, depth, lr, min_leaf_hess: mlh, lambda: 1.0, n_thresholds: 32 });
                 }
             }
         }
+    }
+    let cores = intel::gbdt::threads();
+    intel::gbdt::set_threads(1);
+    let w = vec![1.0; ytr.len()];
+    let lls: Vec<f64> = std::thread::scope(|s| {
+        let (xtr, ytr, xva, yva, w) = (&xtr, &ytr, &xva, &yva, &w);
+        let hs: Vec<_> = grid.iter().map(|p| s.spawn(move || {
+            let m = Gbdt::fit(xtr, ytr, w, p);
+            let pv: Vec<f64> = xva.iter().map(|x| m.predict(x)).collect();
+            logloss(&pv, yva)
+        })).collect();
+        hs.into_iter().map(|h| h.join().expect("grid thread")).collect()
+    });
+    intel::gbdt::set_threads(cores);
+    let mut best: Option<(f64, Params)> = None;
+    for (ll, p) in lls.into_iter().zip(grid) {
+        if best.as_ref().is_none_or(|b| ll < b.0) { best = Some((ll, p)); }
     }
     let (val_ll, params) = best.unwrap();
     let model = Gbdt::fit(&xtr, &ytr, &vec![1.0; ytr.len()], &params);
@@ -106,6 +145,27 @@ fn main() {
         let f = pte.iter().filter(|&&p| p >= th).count();
         let h = pte.iter().zip(&yte).filter(|(&p, &t)| p >= th && t).count();
         writeln!(r, "| {th} | {f} | {h} | {:.1} % | {:.1} % |", 100.0 * h as f64 / f.max(1) as f64, 100.0 * h as f64 / pos_te.max(1) as f64).unwrap();
+    }
+    // memorising checks
+    let ptr_raw: Vec<f64> = xtr.iter().map(|x| model.predict(x)).collect();
+    let (auc_tr, auc_te) = (auc(&ptr_raw, &ytr), auc(&pte_raw, &yte));
+    writeln!(r, "\n| Memorising check | value |\n|---|--:|\n| labels shuffled before training | {} |\n| AUC on train rows | {auc_tr:.3} |\n| AUC on test rows | {auc_te:.3} |\n| gap (train − test) | {:.3} |", shuffle_seed.map_or("no".to_string(), |s| format!("yes, seed {s} (test AUC must be ≈ 0.5)")), auc_tr - auc_te).unwrap();
+    let topk = |p: &[f64], y: &[bool]| -> String {
+        let mut o: Vec<(f64, bool)> = p.iter().copied().zip(y.iter().copied()).collect();
+        o.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+        [10usize, 25, 50, 100, 200, 500].iter().filter(|&&k| k <= o.len()).map(|&k| {
+            let h = o[..k].iter().filter(|v| v.1).count();
+            format!("| top {k} | {h} | {:.1} % |", 100.0 * h as f64 / k as f64)
+        }).collect::<Vec<_>>().join("\n")
+    };
+    writeln!(r, "\n| Test ranked by p | right | precision |\n|---|--:|--:|\n{}", topk(&pte, &yte)).unwrap();
+    if let Some(gn) = &group_name {
+        let seen: std::collections::HashSet<&str> = train.iter().map(|r| r.3.as_str()).collect();
+        let idx: Vec<usize> = (0..test.len()).filter(|&i| !seen.contains(test[i].3.as_str())).collect();
+        let (pu, yu): (Vec<f64>, Vec<bool>) = idx.iter().map(|&i| (pte[i], yte[i])).unzip();
+        let pu_raw: Vec<f64> = idx.iter().map(|&i| pte_raw[i]).collect();
+        writeln!(r, "\n**Test rows whose `{gn}` never appears in train:** {} rows, {} positives, AUC {:.3}.\n\n| Unseen {gn}, ranked by p | right | precision |\n|---|--:|--:|\n{}",
+            yu.len(), yu.iter().filter(|&&b| b).count(), auc(&pu_raw, &yu), topk(&pu, &yu)).unwrap();
     }
     std::fs::write(format!("{}.md", a[3]), &r).expect("write md");
     std::fs::write(format!("{}.model", a[3]), model.to_text()).expect("write model");

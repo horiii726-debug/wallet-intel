@@ -57,7 +57,35 @@ fn thresholds(x: &[Vec<f64>], f: usize, n: usize) -> Vec<f64> {
     t
 }
 
-fn build(x: &[Vec<f64>], g: &[f64], h: &[f64], idx: &[usize], thr: &[Vec<f64>], depth: usize, p: &Params) -> Node {
+/// Nodes with at least this many rows search their split on several threads.
+const PAR_MIN_ROWS: usize = 20_000;
+static THREADS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// Threads one tree build may use: `set_threads(n)`, else every core this process may use (cgroup limits
+/// included, so a 17.5-core container gets 17).
+pub fn threads() -> usize {
+    match THREADS.load(std::sync::atomic::Ordering::Relaxed) {
+        0 => std::thread::available_parallelism().map_or(1, |n| n.get()),
+        n => n,
+    }
+}
+
+/// Limit the threads of one tree build (e.g. 1 when many models are trained side by side).
+pub fn set_threads(n: usize) {
+    THREADS.store(n, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Bin of a value against a feature's sorted thresholds: k = number of thresholds below the value, so
+/// `x <= thr[k]` exactly when `bin(x) <= k`. Not-a-number goes to the last bin (right of every threshold),
+/// as `x <= t` is false for it.
+fn bin_of(v: f64, ts: &[f64]) -> u16 {
+    if v.is_nan() { ts.len() as u16 } else { ts.partition_point(|&t| t < v) as u16 }
+}
+
+/// Histogram tree builder (the XGBoost / LightGBM "hist" method): each node sums gradients per bin once
+/// (O(rows x features)), then scans the bins, instead of re-reading every row for every threshold. Gives the
+/// same candidate splits and the same choice (features, then thresholds ascending, first best gain wins).
+fn build(bins: &[Vec<u16>], g: &[f64], h: &[f64], idx: &[usize], thr: &[Vec<f64>], depth: usize, p: &Params) -> Node {
     let (gs, hs): (f64, f64) = idx.iter().fold((0.0, 0.0), |a, &i| (a.0 + g[i], a.1 + h[i]));
     let leaf = Node::Leaf(gs / (hs + p.lambda));
     if depth == 0 || hs < 2.0 * p.min_leaf_hess {
@@ -65,29 +93,57 @@ fn build(x: &[Vec<f64>], g: &[f64], h: &[f64], idx: &[usize], thr: &[Vec<f64>], 
     }
     let score = |g: f64, h: f64| g * g / (h + p.lambda);
     let parent = score(gs, hs);
-    let mut best: Option<(f64, usize, f64)> = None;
-    for (f, ts) in thr.iter().enumerate() {
-        for &t in ts {
-            let (mut gl, mut hl) = (0.0, 0.0);
-            for &i in idx {
-                if x[i][f] <= t {
-                    gl += g[i];
-                    hl += h[i];
-                }
-            }
-            let (gr, hr) = (gs - gl, hs - hl);
-            if hl < p.min_leaf_hess || hr < p.min_leaf_hess {
+    // best split over features lo..hi (features in order, thresholds ascending, first best gain wins)
+    let search = |lo: usize, hi: usize| -> Option<(f64, usize, usize)> {
+        let mut best: Option<(f64, usize, usize)> = None;
+        for (f, ts) in thr.iter().enumerate().take(hi).skip(lo) {
+            if ts.is_empty() {
                 continue;
             }
-            let gain = score(gl, hl) + score(gr, hr) - parent;
-            if gain > 1e-12 && best.is_none_or(|b| gain > b.0) {
-                best = Some((gain, f, t));
+            let mut hg = vec![0.0f64; ts.len() + 1];
+            let mut hh = vec![0.0f64; ts.len() + 1];
+            for &i in idx {
+                let b = bins[i][f] as usize;
+                hg[b] += g[i];
+                hh[b] += h[i];
+            }
+            let (mut gl, mut hl) = (0.0, 0.0);
+            for k in 0..ts.len() {
+                gl += hg[k];
+                hl += hh[k];
+                let (gr, hr) = (gs - gl, hs - hl);
+                if hl < p.min_leaf_hess || hr < p.min_leaf_hess {
+                    continue;
+                }
+                let gain = score(gl, hl) + score(gr, hr) - parent;
+                if gain > 1e-12 && best.is_none_or(|b| gain > b.0) {
+                    best = Some((gain, f, k));
+                }
             }
         }
+        best
+    };
+    // Large nodes: features are split over threads (each thread scans its own block of features). Results are
+    // merged in feature order with the same "strictly greater gain wins" rule, so the tree is identical.
+    let nt = threads().min(thr.len()).max(1);
+    let best = if nt > 1 && idx.len() >= PAR_MIN_ROWS {
+        let chunk = thr.len().div_ceil(nt);
+        let parts: Vec<Option<(f64, usize, usize)>> = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..nt).map(|t| s.spawn(move || search(t * chunk, ((t + 1) * chunk).min(thr.len())))).collect();
+            hs.into_iter().map(|h| h.join().expect("split search thread")).collect()
+        });
+        parts.into_iter().flatten().fold(None, |a: Option<(f64, usize, usize)>, b| if a.is_none_or(|a| b.0 > a.0) { Some(b) } else { a })
+    } else {
+        search(0, thr.len())
+    };
+    let Some((_, f, k)) = best else { return leaf };
+    let (l, r): (Vec<usize>, Vec<usize>) = idx.iter().partition(|&&i| bins[i][f] as usize <= k);
+    Node::Split {
+        f,
+        thr: thr[f][k],
+        left: Box::new(build(bins, g, h, &l, thr, depth - 1, p)),
+        right: Box::new(build(bins, g, h, &r, thr, depth - 1, p)),
     }
-    let Some((_, f, t)) = best else { return leaf };
-    let (l, r): (Vec<usize>, Vec<usize>) = idx.iter().partition(|&&i| x[i][f] <= t);
-    Node::Split { f, thr: t, left: Box::new(build(x, g, h, &l, thr, depth - 1, p)), right: Box::new(build(x, g, h, &r, thr, depth - 1, p)) }
 }
 
 impl Gbdt {
@@ -99,6 +155,7 @@ impl Gbdt {
         let base = (pos.clamp(1e-6, 1.0 - 1e-6) / (1.0 - pos.clamp(1e-6, 1.0 - 1e-6))).ln();
         let nf = x.first().map_or(0, |r| r.len());
         let thr: Vec<Vec<f64>> = (0..nf).map(|f| thresholds(x, f, p.n_thresholds)).collect();
+        let bins: Vec<Vec<u16>> = x.iter().map(|r| (0..nf).map(|f| bin_of(r[f], &thr[f])).collect()).collect();
         let mut m = Gbdt { base, lr: p.lr, trees: Vec::new() };
         let mut f_cur = vec![base; n];
         let idx: Vec<usize> = (0..n).collect();
@@ -111,7 +168,7 @@ impl Gbdt {
                 g[i] = w[i] * (y[i] as u8 as f64 - pr);
                 h[i] = w[i] * pr * (1.0 - pr);
             }
-            let t = build(x, &g, &h, &idx, &thr, p.depth, p);
+            let t = build(&bins, &g, &h, &idx, &thr, p.depth, p);
             for i in 0..n {
                 f_cur[i] += p.lr * t.eval(&x[i]);
             }
@@ -172,6 +229,77 @@ impl Gbdt {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// the previous builder: re-reads every row for every threshold (reference for the histogram builder)
+    fn build_naive(x: &[Vec<f64>], g: &[f64], h: &[f64], idx: &[usize], thr: &[Vec<f64>], depth: usize, p: &Params) -> Node {
+        let (gs, hs): (f64, f64) = idx.iter().fold((0.0, 0.0), |a, &i| (a.0 + g[i], a.1 + h[i]));
+        let leaf = Node::Leaf(gs / (hs + p.lambda));
+        if depth == 0 || hs < 2.0 * p.min_leaf_hess {
+            return leaf;
+        }
+        let score = |g: f64, h: f64| g * g / (h + p.lambda);
+        let parent = score(gs, hs);
+        let mut best: Option<(f64, usize, f64)> = None;
+        for (f, ts) in thr.iter().enumerate() {
+            for &t in ts {
+                let (mut gl, mut hl) = (0.0, 0.0);
+                for &i in idx {
+                    if x[i][f] <= t {
+                        gl += g[i];
+                        hl += h[i];
+                    }
+                }
+                let (gr, hr) = (gs - gl, hs - hl);
+                if hl < p.min_leaf_hess || hr < p.min_leaf_hess {
+                    continue;
+                }
+                let gain = score(gl, hl) + score(gr, hr) - parent;
+                if gain > 1e-12 && best.is_none_or(|b| gain > b.0) {
+                    best = Some((gain, f, t));
+                }
+            }
+        }
+        let Some((_, f, t)) = best else { return leaf };
+        let (l, r): (Vec<usize>, Vec<usize>) = idx.iter().partition(|&&i| x[i][f] <= t);
+        Node::Split { f, thr: t, left: Box::new(build_naive(x, g, h, &l, thr, depth - 1, p)), right: Box::new(build_naive(x, g, h, &r, thr, depth - 1, p)) }
+    }
+
+    #[test]
+    fn threaded_split_search_gives_the_same_trees() {
+        let x: Vec<Vec<f64>> = (0..30_000).map(|i| vec![(i % 97) as f64, ((i * 7) % 13) as f64, ((i * 31) % 101) as f64 / 7.0]).collect();
+        let y: Vec<bool> = (0..30_000).map(|i| (i % 97) > 40 && (i * 7) % 13 < 9 || (i * 31) % 101 < 5).collect();
+        let w = vec![1.0; x.len()];
+        let p = Params { rounds: 5, depth: 4, ..Default::default() };
+        set_threads(1);
+        let one = Gbdt::fit(&x, &y, &w, &p);
+        set_threads(3);
+        let many = Gbdt::fit(&x, &y, &w, &p);
+        set_threads(0);
+        assert_eq!(one.to_text(), many.to_text());
+    }
+
+    #[test]
+    fn histogram_builder_matches_the_naive_builder() {
+        // random-ish data with repeated values, a missing-value marker (-1e9) and NaN
+        let mut s: u64 = 12345;
+        let mut rnd = move || { s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (s >> 33) as f64 / (1u64 << 31) as f64 };
+        let x: Vec<Vec<f64>> = (0..3000).map(|i| {
+            let a = (rnd() * 50.0).floor();
+            let b = if i % 13 == 0 { -1e9 } else { rnd() };
+            let c = if i % 17 == 0 { f64::NAN } else { rnd() * 3.0 };
+            vec![a, b, c]
+        }).collect();
+        let y: Vec<bool> = x.iter().map(|r| (r[0] > 25.0) ^ (r[1] > 0.6) || r[2].is_nan()).collect();
+        let p = Params { rounds: 1, depth: 4, lr: 0.3, min_leaf_hess: 2.0, lambda: 1.0, n_thresholds: 16 };
+        let thr: Vec<Vec<f64>> = (0..3).map(|f| thresholds(&x, f, p.n_thresholds)).collect();
+        let bins: Vec<Vec<u16>> = x.iter().map(|r| (0..3).map(|f| bin_of(r[f], &thr[f])).collect()).collect();
+        let g: Vec<f64> = y.iter().map(|&t| t as u8 as f64 - 0.4).collect();
+        let h = vec![0.24; x.len()];
+        let idx: Vec<usize> = (0..x.len()).collect();
+        let fast = build(&bins, &g, &h, &idx, &thr, p.depth, &p);
+        let slow = build_naive(&x, &g, &h, &idx, &thr, p.depth, &p);
+        assert!(x.iter().all(|r| (fast.eval(r) - slow.eval(r)).abs() < 1e-9));
+    }
 
     #[test]
     fn learns_an_interaction_a_line_cannot() {

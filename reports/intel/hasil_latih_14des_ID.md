@@ -46,3 +46,49 @@
 | Detik 10: rug | **0,877** | p ≥ 0,5: **70% benar**, 63% rug tertangkap; p ≥ 0,7: 81% benar, 35% tertangkap |
 | Detik 10: naik ≥ 5x | 0,805 | 50 teratas: 58% benar; p ≥ 0,3: 49% benar, 24% tertangkap |
 | Detik 10: naik ≥ 10x | 0,791 | 50 teratas: 20% benar (coin 10x hanya 1,4% dari semua coin) |
+
+# Ciri coin naik vs rug, dan uji "penjaga posisi" (14 Des 2026, sore)
+
+## Ciri pembeda (22.892 coin dengan hasil; `tools/entity/rise_patterns.sql`, angka mentah di `rise_patterns_raw.md`)
+
+Kekuatan satu ciri saja (AUC: 0,5 = tidak membedakan, 1,0 = sempurna), coin naik ≥ 5x vs coin rug:
+
+| Kapan diketahui | Ciri | AUC |
+|---|---|--:|
+| detik 0 | SOL pembeli lain di blok 0 | 0,63 |
+| detik 0 | jumlah pembeli lain di blok 0 | 0,63 |
+| detik 0 | modal dev | 0,56 |
+| detik 10 | **harga di detik 10 dibanding harga masuk** | **0,87** |
+| detik 10 | harga tertinggi dalam 10 detik | 0,78 |
+| detik 10 | SOL masuk dalam 10 detik | 0,72 |
+| detik 60 | **SOL masuk dalam 60 detik** | **0,85** |
+
+Rekam jejak dev (ontology, median per kelompok):
+
+| Kelompok | Coin | Dev tanpa riwayat | Coin dev sebelumnya | Rug dev sebelumnya |
+|---|--:|--:|--:|--:|
+| rug | 4.363 | 2 % | 73 | 37 % |
+| naik 2–5x | 2.096 | 15 % | 63 | 18 % |
+| naik 10–20x | 144 | 11 % | 40 | 32 % |
+| naik 20–50x | 37 | 0 % | 35 | 9 % |
+| migrasi | 269 | 31 % | 18 | 3 % |
+
+Kesimpulan: di detik 0 tanda pembedanya lemah. Rekam jejak dev (rug sebelumnya) adalah tanda terkuat sebelum lahir.
+
+## Penjaga posisi (`tools/entity/src/bin/guard.rs`)
+
+Setiap posisi dibaca trade per trade. Bukti "mirip rug" dijumlahkan dengan uji berurutan ala SPRT, dan posisi dijual kalau beberapa konfirmasi berturut-turut. Penjaga dilatih di coin lama, disetel di coin tengah, lalu diuji sekali di **6.857 coin terbaru**. Jual terisi 1 slot setelah keputusan, dengan biaya 1% per sisi.
+
+Harga beli realistis (setelah semua trade blok 0), untung rata-rata per posisi kalau SEMUA coin dibeli:
+
+| Cara jual | Rata-rata | Rug | Coin 10x+ |
+|---|--:|--:|--:|
+| tahan 10 menit | −4,9 % | −84,6 % | +946 % |
+| trailing stop 10 % | −0,8 % | −15,5 % | +63 % |
+| penjaga | −1,7 % | −35,2 % | +172 % |
+| penjaga + mode moonshot | −1,3 % | −51,9 % | +274 % |
+
+Catatan jujur:
+- Selisih rata-rata antar cara jual masih di dalam batas kebetulan (± 2–5 %).
+- Penjaga menyelamatkan rug tapi memotong moonshot. Belum ada cara jual yang menang di keduanya.
+- Membeli semua coin selalu rugi. Untung harus datang dari pilihan coin (ML-2), lalu penjaga mengurangi rugi.

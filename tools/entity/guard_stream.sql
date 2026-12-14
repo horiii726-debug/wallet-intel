@@ -4,7 +4,7 @@
 --          sol, buy (1/0), role (1 dev, 2 wallet of the dev's ontology person, 0 other), liq (curve SOL), class, liq_ath, person (the dev's ontology person, else the creator)
 CREATE TEMP TABLE lf AS SELECT mint, create_ms, class, liq_ath FROM 'data/intel/entity/launch_features2.parquet';
 CREATE TEMP TABLE la AS SELECT mint, any_value(creator) creator, min(TRY_CAST(slot AS BIGINT)) cslot
-  FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/launches/*.parquet'
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/launches/*.parquet'
   WHERE mint IN (SELECT mint FROM lf) GROUP BY 1;
 CREATE TEMP TABLE wp AS SELECT wallet, person FROM read_csv('data/intel/ontology/wallet_person.tsv', delim='\t', header=true);
 CREATE TEMP TABLE tr AS
@@ -12,7 +12,7 @@ CREATE TEMP TABLE tr AS
          t."user" u, (t.is_buy = 'true')::INT buy,
          TRY_CAST(t.price_num AS DOUBLE) / NULLIF(TRY_CAST(t.price_den AS DOUBLE), 0) px,
          TRY_CAST(t.liq_lamports AS DOUBLE) / 1e9 liq, TRY_CAST(t.quote_amount AS DOUBLE) / 1e9 sol
-  FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/trades/*.parquet' t
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/trades/*.parquet' t
   WHERE t.venue = 'curve' AND t.mint IN (SELECT mint FROM lf);
 CREATE TEMP TABLE en AS
   SELECT tr.mint, coalesce(arg_min(px, slot * 100000 + txi) FILTER (WHERE slot = la.cslot), arg_min(px, slot * 100000 + txi)) entry

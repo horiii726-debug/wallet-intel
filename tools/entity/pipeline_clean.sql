@@ -5,7 +5,7 @@
 CREATE MACRO addr_ok(x) AS x IS NOT NULL AND regexp_full_match(x, '[1-9A-HJ-NP-Za-km-z]{32,44}');
 CREATE MACRO sig_ok(x) AS x IS NOT NULL AND regexp_full_match(x, '[1-9A-HJ-NP-Za-km-z]{64,90}');
 CREATE MACRO ms_ok(x) AS x IS NOT NULL AND x BETWEEN 1795000000000 AND epoch_ms(now()) + 86400000;
-SET VARIABLE grpc = 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet';
+SET VARIABLE grpc = 'data/grpc_helius_12dec/grpc_duckdb_parquet';
 
 -- 1. CryptoHouse creates (sig, ms, mint, user, creator); duplicate = same sig seen again (a window pulled twice)
 CREATE TEMP TABLE ch_raw AS

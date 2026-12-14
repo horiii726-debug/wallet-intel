@@ -1,5 +1,5 @@
 -- Per-coin results from every gRPC trade (Pump curve), one row per coin we saw launch.
--- Run from data_grpc_helius_12dec: duckdb -c ".read coin_results.sql"
+-- Run from wallet_intel/: tools/duckdb/duckdb.exe -c ".read tools/entity/coin_results.sql"
 -- entry   = first trade price in the create slot (our block-0 buy), else the first trade
 -- ath_x   = highest trade price / entry; liq_ath_x = same, only trades with >= 1 SOL curve liquidity
 -- last_x  = last trade price / entry; dev_sell_s = creator's first sell, seconds after create
@@ -8,13 +8,13 @@
 CREATE TEMP TABLE la AS
   SELECT mint, creator, TRY_CAST(slot AS BIGINT) cslot,
          coalesce(TRY_CAST(recv_ms AS BIGINT), TRY_CAST(block_time AS BIGINT)*1000) cms
-  FROM 'grpc_duckdb_parquet/launches/*.parquet';
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/launches/*.parquet';
 CREATE TEMP TABLE tr AS
   SELECT t.mint, TRY_CAST(t.slot AS BIGINT) slot, TRY_CAST(t.tx_index AS BIGINT) txi, TRY_CAST(t.recv_ms AS BIGINT) ms,
          t."user" u, t.is_buy = 'true' buy,
          TRY_CAST(t.price_num AS DOUBLE) / NULLIF(TRY_CAST(t.price_den AS DOUBLE), 0) px,
          TRY_CAST(t.liq_lamports AS DOUBLE) / 1e9 liq, TRY_CAST(t.quote_amount AS DOUBLE) / 1e9 sol
-  FROM 'grpc_duckdb_parquet/trades/*.parquet' t
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/trades/*.parquet' t
   WHERE t.venue = 'curve' AND t.mint IN (SELECT mint FROM la);
 CREATE TEMP TABLE en AS
   SELECT tr.mint, arg_min(px, slot * 100000 + txi) FILTER (WHERE slot = la.cslot) e0, arg_min(px, slot * 100000 + txi) e1
@@ -27,7 +27,7 @@ CREATE TEMP TABLE seg AS
        nd AS (SELECT ms e, row_number() OVER (ORDER BY ms) i FROM g WHERE n IS NULL OR n - ms > 120000)
   SELECT s, e FROM st JOIN nd USING (i);
 CREATE TEMP TABLE mg AS
-  SELECT mint, min(TRY_CAST(recv_ms AS BIGINT)) mms FROM 'grpc_duckdb_parquet/migrations/*.parquet'
+  SELECT mint, min(TRY_CAST(recv_ms AS BIGINT)) mms FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/migrations/*.parquet'
   WHERE event = 'CompleteEvent' GROUP BY 1;
 CREATE TEMP TABLE agg AS
   SELECT tr.mint, count(*) n_trades, sum(sol) volume_sol, max(px) pmax, max(px) FILTER (WHERE liq >= 1) pmax_liq,

@@ -10,7 +10,7 @@ CREATE TEMP TABLE ac AS
   SELECT c.mint, min(c.ms) ms, coalesce(any_value(wp.person), any_value(c.creator)) person
   FROM 'data/intel/entity/all_creates.parquet' c LEFT JOIN wp ON wp.wallet = c.creator WHERE c.ms IS NOT NULL GROUP BY c.mint;
 CREATE TEMP TABLE mg AS SELECT mint, min(ms) mms FROM (
-  SELECT mint, TRY_CAST(recv_ms AS BIGINT) ms FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/migrations/*.parquet' WHERE event = 'CompleteEvent'
+  SELECT mint, TRY_CAST(recv_ms AS BIGINT) ms FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/migrations/*.parquet' WHERE event = 'CompleteEvent'
   UNION ALL SELECT column2, column1::BIGINT FROM read_csv('data/intel/cryptohouse/complete/*.tsv', delim='\t', header=false, columns={'column0':'VARCHAR','column1':'BIGINT','column2':'VARCHAR','column3':'VARCHAR'})
 ) WHERE ms IS NOT NULL GROUP BY 1;
 CREATE TEMP TABLE cr AS SELECT r.*, ac.person FROM 'data/intel/clean/coin_results.parquet' r JOIN ac USING (mint)

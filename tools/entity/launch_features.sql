@@ -3,12 +3,12 @@
 -- Early features (after entry, for exits / study): first 10 s / 60 s crowd, dev sell, dev buy-back.
 -- Linked = buyer belongs to the creator's person in the ontology (funding / payer links).
 CREATE TEMP TABLE la AS SELECT mint, creator, fee_payer, TRY_CAST(slot AS BIGINT) cslot, coalesce(TRY_CAST(recv_ms AS BIGINT), TRY_CAST(block_time AS BIGINT)*1000) cms
-  FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/launches/*.parquet';
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/launches/*.parquet';
 CREATE TEMP TABLE wp AS SELECT wallet, person FROM read_csv('data/intel/ontology/wallet_person.tsv', delim='\t', header=true);
 CREATE TEMP TABLE tr AS
   SELECT t.mint, TRY_CAST(t.slot AS BIGINT) slot, TRY_CAST(t.recv_ms AS BIGINT) ms, t."user" u, t.is_buy = 'true' buy,
          TRY_CAST(t.quote_amount AS DOUBLE) / 1e9 sol
-  FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/trades/*.parquet' t
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/trades/*.parquet' t
   WHERE t.venue = 'curve' AND t.mint IN (SELECT mint FROM la);
 CREATE TEMP TABLE j AS
   SELECT tr.*, la.creator, la.cslot, la.cms, (tr.slot = la.cslot) b0, (tr.ms - la.cms) / 1000.0 dt,
@@ -47,7 +47,7 @@ COPY (
 CREATE TEMP TABLE px AS
   SELECT t.mint, TRY_CAST(t.slot AS BIGINT) slot, TRY_CAST(t.tx_index AS BIGINT) txi, TRY_CAST(t.recv_ms AS BIGINT) ms,
          TRY_CAST(t.price_num AS DOUBLE) / NULLIF(TRY_CAST(t.price_den AS DOUBLE), 0) p
-  FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/trades/*.parquet' t
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/trades/*.parquet' t
   WHERE t.venue = 'curve' AND t.mint IN (SELECT mint FROM la);
 CREATE TEMP TABLE p10 AS
   SELECT px.mint, max(px.p) FILTER (WHERE px.ms - la.cms <= 10000) / any_value(c.entry) max_x_10s,

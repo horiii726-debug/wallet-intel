@@ -62,15 +62,16 @@ fn main() {
         Some(list) => list.split(',').map(col).collect(),
         None => (0..head.len()).filter(|&i| i != ims && i != iy && Some(i) != ig).collect(),
     };
-    type Row = (i64, bool, Vec<f64>, String, f64);
+    type Row = (i64, bool, Vec<f64>, String, f64, String);
     let mut rows: Vec<Row> = lines.filter_map(|l| {
         let f: Vec<&str> = l.split('\t').collect();
         let ms = f.get(ims)?.parse().ok()?;
         let y = matches!(*f.get(iy)?, "1" | "true");
         let x = feats.iter().map(|&i| f.get(i).and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite()).unwrap_or(-1e9)).collect();
         let g = ig.and_then(|i| f.get(i)).unwrap_or(&"").to_string();
+        let key = f.first().unwrap_or(&"").to_string();
         let wt = iw.and_then(|i| f.get(i)).and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite()).map_or(1.0, |v| v.clamp(0.05, 20.0));
-        Some((ms, y, x, g, wt))
+        Some((ms, y, x, g, wt, key))
     }).collect();
     rows.sort_by_key(|r| r.0);
     let n = rows.len();
@@ -190,6 +191,33 @@ fn main() {
             writeln!(o, "{}\t{:.6}", f[0], cal.predict(model.predict(&x))).unwrap();
         }
         std::fs::write(format!("{}.apply.tsv", a[3]), o).expect("write apply");
+    }
+    // WTRAIN_GROUPFOLD=k (owner: "acak datanya"): shuffle by GROUP (dev), not by row. Every group goes to one of k
+    // folds (hash of the group name); each fold is scored by a model trained on the other k-1 folds with the
+    // settings chosen above, so every row gets an out-of-fold score from a model that never saw its dev.
+    // Writes OUT.oof.tsv (key, y, p) and adds the out-of-fold metrics to the report.
+    if let Some(k) = std::env::var("WTRAIN_GROUPFOLD").ok().and_then(|s| s.parse::<u64>().ok()).filter(|&k| k >= 2) {
+        let fold = |g: &str| -> u64 { g.bytes().fold(1469598103934665603u64, |h, b| (h ^ b as u64).wrapping_mul(1099511628211)) % k };
+        let folds: Vec<u64> = rows.iter().map(|r| fold(&r.3)).collect();
+        let mut oof = vec![0.0f64; rows.len()];
+        for f in 0..k {
+            let tr: Vec<usize> = (0..rows.len()).filter(|&i| folds[i] != f).collect();
+            let x: Vec<Vec<f64>> = tr.iter().map(|&i| rows[i].2.clone()).collect();
+            let y: Vec<bool> = tr.iter().map(|&i| rows[i].1).collect();
+            let w: Vec<f64> = tr.iter().map(|&i| rows[i].4).collect();
+            let m = Gbdt::fit(&x, &y, &w, &params);
+            for i in (0..rows.len()).filter(|&i| folds[i] == f) { oof[i] = m.predict(&rows[i].2); }
+        }
+        let ys: Vec<bool> = rows.iter().map(|r| r.1).collect();
+        let b = ys.iter().filter(|&&v| v).count() as f64 / ys.len() as f64;
+        writeln!(r, "
+**Group {k}-fold (shuffled by `{}`), every row scored by a model that never saw its group:** rows {}, AUC {:.3}, log-loss {:.5} vs no model {:.5}.",
+            group_name.as_deref().unwrap_or("-"), rows.len(), auc(&oof, &ys), logloss(&oof, &ys), logloss(&vec![b; ys.len()], &ys)).unwrap();
+        let mut o = String::from("key	y	p
+");
+        for (row, p) in rows.iter().zip(&oof) { writeln!(o, "{}	{}	{p:.6}", row.5, row.1 as u8).unwrap(); }
+        std::fs::write(format!("{}.oof.tsv", a[3]), o).expect("write oof");
+        std::fs::write(format!("{}.md", a[3]), &r).expect("write md");
     }
     print!("{r}");
 }

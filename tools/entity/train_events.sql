@@ -7,11 +7,11 @@ CREATE TEMP TABLE chc AS SELECT sig, ms, mint, creator, user payer, 'cryptohouse
 CREATE TEMP TABLE allc AS SELECT * FROM la UNION ALL SELECT * FROM chc WHERE mint NOT IN (SELECT mint FROM la);
 COPY allc TO 'data/intel/entity/all_creates.parquet';
 
-CREATE TEMP TABLE x AS SELECT "from" f, "to" t, recv_ms::BIGINT ms FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/xfer_index/*.parquet';
+CREATE TEMP TABLE x AS SELECT "from" f, "to" t, recv_ms::BIGINT ms FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/xfer_index/*.parquet';
 CREATE TEMP TABLE deg AS SELECT f, count(DISTINCT t) d FROM x GROUP BY 1;
 CREATE TEMP TABLE chain AS SELECT * FROM 'data/intel/clean/chain_funding.parquet';
 CREATE TEMP TABLE chub AS SELECT funder FROM chain GROUP BY 1 HAVING count(*) > 30;
-CREATE TEMP TABLE mg AS SELECT mint, min(TRY_CAST(recv_ms AS BIGINT)) ms FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/migrations/*.parquet' WHERE event = 'CompleteEvent' GROUP BY 1;
+CREATE TEMP TABLE mg AS SELECT mint, min(TRY_CAST(recv_ms AS BIGINT)) ms FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/migrations/*.parquet' WHERE event = 'CompleteEvent' GROUP BY 1;
 CREATE TEMP TABLE q AS SELECT row, ms, t, f FROM 'data/intel/entity/ml1_eval_feat2_rows.parquet';
 
 COPY (SELECT * FROM (

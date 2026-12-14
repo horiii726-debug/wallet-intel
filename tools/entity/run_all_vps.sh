@@ -12,9 +12,9 @@ log() { echo "$(date -u +%H:%M:%S) $*" | tee -a $L/run_all.log; }
 
 log "setup: Linux DuckDB, data links"
 cp -f tools/duckdb/duckdb_linux_vps tools/duckdb/duckdb.exe && chmod +x tools/duckdb/duckdb.exe
-mkdir -p "C:/Users/horii/wallet_intel/data_grpc_helius_12dec"
-ln -sfn /root/wi/gh/data_export "C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet"
-ln -sfn /root/wi/data_grpc_helius_12dec/helius_ftrace "C:/Users/horii/wallet_intel/data_grpc_helius_12dec/helius_ftrace"
+mkdir -p "data/grpc_helius_12dec"
+ln -sfn /root/wi/gh/data_export "data/grpc_helius_12dec/grpc_duckdb_parquet"
+ln -sfn /root/wi/data_grpc_helius_12dec/helius_ftrace "data/grpc_helius_12dec/helius_ftrace"
 $D -c "SELECT 1" >/dev/null || { log "DuckDB does not run"; exit 1; }
 
 log "build + lint + tests"

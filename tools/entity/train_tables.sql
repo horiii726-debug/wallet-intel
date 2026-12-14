@@ -5,7 +5,7 @@ CREATE TEMP TABLE r AS SELECT * FROM 'data/intel/entity/ml1_eval_feat2_rows.parq
 CREATE TEMP TABLE lf AS SELECT * FROM 'data/intel/entity/ml1_labels_fixed.parquet';
 CREATE TEMP TABLE qg AS SELECT * FROM read_csv('data/intel/entity/dev_all_good.tsv.queries', delim='\t', header=true, nullstr='-');
 CREATE TEMP TABLE qr AS SELECT row, r_person_good AS r_person_rug, r_person_known AS r_person_known_rug FROM read_csv('data/intel/entity/dev_all_rug.tsv.queries', delim='\t', header=true, nullstr='-');
-CREATE TEMP TABLE sc AS SELECT "from" f, "to" t, recv_ms::BIGINT ms, TRY_CAST(lamports AS DOUBLE) / 1e9 sol FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/ml_scores/*.parquet';
+CREATE TEMP TABLE sc AS SELECT "from" f, "to" t, recv_ms::BIGINT ms, TRY_CAST(lamports AS DOUBLE) / 1e9 sol FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/ml_scores/*.parquet';
 
 COPY (
   SELECT r.ms, lf.y_fixed::INT AS y,

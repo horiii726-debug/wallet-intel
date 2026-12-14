@@ -19,3 +19,7 @@ logs_run_live.out
 
 # benchmark build output
 tools/mlbench/target/
+
+# one-folder layout (14 Dec): raw gRPC/Helius data (on GitHub as data_export) and local backups stay out of git
+data/grpc_helius_12dec/
+backups/

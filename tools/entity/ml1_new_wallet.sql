@@ -7,7 +7,7 @@
 SET threads TO 8;
 CREATE TEMP TABLE x AS
   SELECT DISTINCT "from" f, "to" t, recv_ms::BIGINT ms, lamports::BIGINT lam
-  FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/xfer_index/*.parquet'
+  FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/xfer_index/*.parquet'
   WHERE "from" <> "to";
 CREATE TEMP TABLE c AS SELECT mint, min(ms) ms, any_value(creator) creator, any_value(payer) payer
   FROM 'data/intel/entity/all_creates.parquet' WHERE ms IS NOT NULL GROUP BY mint;

@@ -49,7 +49,7 @@ COPY (
   FROM cf
 ) TO 'data/intel/entity/ram_apply_ml2.tsv' (DELIMITER '\t', HEADER true);
 -- ML-1 apply file: the same feature columns as ml1_train.tsv (train_tables.sql), key = row, newest 30 % only
-CREATE TEMP TABLE sc AS SELECT "from" f, "to" t, recv_ms::BIGINT ms, TRY_CAST(lamports AS DOUBLE) / 1e9 sol FROM 'C:/Users/horii/wallet_intel/data_grpc_helius_12dec/grpc_duckdb_parquet/ml_scores/*.parquet';
+CREATE TEMP TABLE sc AS SELECT "from" f, "to" t, recv_ms::BIGINT ms, TRY_CAST(lamports AS DOUBLE) / 1e9 sol FROM 'data/grpc_helius_12dec/grpc_duckdb_parquet/ml_scores/*.parquet';
 COPY (
   SELECT r.row AS key, r.ms, lf.y_fixed::INT AS y, r.p AS p_old,
          (SELECT max(sol) FROM sc WHERE sc.f = r.f AND sc.t = r.t AND sc.ms = r.ms) AS sol,

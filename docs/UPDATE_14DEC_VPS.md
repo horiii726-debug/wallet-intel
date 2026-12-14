@@ -86,6 +86,29 @@ Per-trade model: test AUC 0.632, log-loss 0.6723 against 0.6880 for no model (2.
 ### ML-2 "worth keeping in RAM" (`tools/entity/ml2_layak.sql`)
 The label is our own realised trade (`coin_returns.tsv` from `GUARD2_DUMP=1`). Out of 4,564 test coins, the top 30 % by P(worth) won 38 % of the time against 29 % for the rest, and returned about +1 % against −1.3 % for the rest. AUC is 0.576. A much deeper 7-day dev record (every create since 4 Dec, CryptoHouse migrations, ATH with liquidity, recency weights) did **not** improve it (AUC 0.578).
 
+### Misses and the RAM gate (later round)
+On the test coins, ML-2 "worth keeping" with a 30 % RAM gate missed 432 of 691 coins that rose ≥ 2x from our entry, 99 of 174 that reached 5x, and 24 of 50 that reached 10x. Widening the gate catches more, but it adds more losers than winners:
+
+| RAM gate | 10x caught | 5x caught | 2x caught | Total return (units) |
+|--:|--:|--:|--:|--:|
+| 30 % | 26/50 | 75/174 | 37 % | +12 |
+| **50 %** | **36/50** | **108/174** | **58 %** | **+22 (best)** |
+| 70 % | 42/50 | 136/174 | 77 % | −11 |
+| 90 % | 48/50 | 169/174 | 96 % | −13 |
+| 100 % | 50/50 | 174/174 | 100 % | −29 |
+
+Cost-weighted training (`WTRAIN_WEIGHT`: weight = |return|, so a missed 10x costs more) did not help, and it is not used. The gate is set to 50 %.
+
+### IMM regime filter + Shiryaev–Roberts in the guard (later round)
+The IMM regime filter (Blom & Bar-Shalom 1988) gives P(pump / flat / dump) on every trade. The Shiryaev–Roberts statistic detects the switch to dump. Results on the RAM-gate coins (3,535 test coins); ML-2 scores were left out of the guard's inputs to avoid stacking leakage:
+
+| Guard | Test log-loss gain vs no model | Mean return | Rug coins | 10x+ coins |
+|---|--:|--:|--:|--:|
+| without IMM | 0.9 % | −0.5 % ± 2.9 | −37 % | +230 % |
+| **with IMM + S–R** | **1.3 %** | **+0.9 % ± 4.8** | −37 % | **+485 %** |
+
+"IMM: price is flat" became the guard's most important input. It is kept.
+
 ### Monitoring
 - The CUSUM market-change alarm (`tools/entity/src/bin/cusum.rs`) fires on the 30 Nov → 11 Dec shift, as intended.
 - The CryptoHouse migration puller (`tools/entity/cryptohouse_complete.sql`, CompleteEvent `5F72619CD42E9808` from `vendor/pump.json`) has found 3,174+ migrations for 4–8 Dec. It runs about 700–830 a day.

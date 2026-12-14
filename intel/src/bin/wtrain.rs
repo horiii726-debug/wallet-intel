@@ -55,18 +55,22 @@ fn main() {
     let (ims, iy) = (col("ms"), col("y"));
     let group_name = std::env::var("WTRAIN_GROUP").ok();
     let ig = group_name.as_deref().map(col);
+    // WTRAIN_WEIGHT=column: row weight for training (cost-sensitive: e.g. |return| so a missed 10x costs more than a
+    // missed flat coin). Weights are clamped to [0.05, 20]; validation and test metrics stay unweighted.
+    let iw = std::env::var("WTRAIN_WEIGHT").ok().map(|c| col(&c));
     let feats: Vec<usize> = match a.get(4) {
         Some(list) => list.split(',').map(col).collect(),
         None => (0..head.len()).filter(|&i| i != ims && i != iy && Some(i) != ig).collect(),
     };
-    type Row = (i64, bool, Vec<f64>, String);
+    type Row = (i64, bool, Vec<f64>, String, f64);
     let mut rows: Vec<Row> = lines.filter_map(|l| {
         let f: Vec<&str> = l.split('\t').collect();
         let ms = f.get(ims)?.parse().ok()?;
         let y = matches!(*f.get(iy)?, "1" | "true");
         let x = feats.iter().map(|&i| f.get(i).and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite()).unwrap_or(-1e9)).collect();
         let g = ig.and_then(|i| f.get(i)).unwrap_or(&"").to_string();
-        Some((ms, y, x, g))
+        let wt = iw.and_then(|i| f.get(i)).and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite()).map_or(1.0, |v| v.clamp(0.05, 20.0));
+        Some((ms, y, x, g, wt))
     }).collect();
     rows.sort_by_key(|r| r.0);
     let n = rows.len();
@@ -92,6 +96,7 @@ fn main() {
     let test = part(t_b, i64::MAX);
     let xy = |s: &[&Row]| -> (Vec<Vec<f64>>, Vec<bool>) { (s.iter().map(|r| r.2.clone()).collect(), s.iter().map(|r| r.1).collect()) };
     let (xtr, ytr) = xy(&train);
+    let wtr: Vec<f64> = train.iter().map(|r| r.4).collect();
     let (xva, yva) = xy(&val);
     let (xte, yte) = xy(&test);
     let base = ytr.iter().filter(|&&b| b).count() as f64 / ytr.len().max(1) as f64;
@@ -110,7 +115,7 @@ fn main() {
     }
     let cores = intel::gbdt::threads();
     intel::gbdt::set_threads(1);
-    let w = vec![1.0; ytr.len()];
+    let w = wtr.clone();
     let lls: Vec<f64> = std::thread::scope(|s| {
         let (xtr, ytr, xva, yva, w) = (&xtr, &ytr, &xva, &yva, &w);
         let hs: Vec<_> = grid.iter().map(|p| s.spawn(move || {
@@ -126,7 +131,7 @@ fn main() {
         if best.as_ref().is_none_or(|b| ll < b.0) { best = Some((ll, p)); }
     }
     let (val_ll, params) = best.unwrap();
-    let model = Gbdt::fit(&xtr, &ytr, &vec![1.0; ytr.len()], &params);
+    let model = Gbdt::fit(&xtr, &ytr, &wtr, &params);
     let sva: Vec<f64> = xva.iter().map(|x| model.predict(x)).collect();
     let cal = Calibrator::fit(CalKind::Platt, &sva, &yva);
     let pte: Vec<f64> = xte.iter().map(|x| cal.predict(model.predict(x))).collect();

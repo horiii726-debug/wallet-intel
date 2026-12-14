@@ -61,7 +61,7 @@ fn peak_s(c: &Coin) -> f64 {
     c.ev.iter().filter(|p| p.dt <= HOLD_MS).fold((0.0f64, 0i64), |a, p| if p.x0 > a.0 { (p.x0, p.dt) } else { a }).1 as f64 / 1000.0
 }
 
-const NAMES: [&str; 46] = [
+const NAMES: [&str; 50] = [
     "dt_s", "ln_x", "ln_x_peak", "s_since_peak", "ln_x0", "trade_sol_signed", "is_buy", "role",
     "net_sol_2s", "net_sol_5s", "net_sol_15s", "buy_sol_5s", "sell_sol_5s", "trades_5s", "trades_15s",
     "v2", "v5", "accel", "hawkes_fast", "hawkes_slow", "hawkes_ratio", "buy_int_fast", "sell_int_fast",
@@ -70,6 +70,7 @@ const NAMES: [&str; 46] = [
     "s_to_dev_rise_peak", "pre_rise", "h_top_share", "vs_dev_top_path", "vs_dev_dead_path", "s_to_dev_top_peak",
     "kal_gap", "kal_vel", "kal_vel_sd", "kal_z",
     "knn_p_rise", "knn_p_rug", "knn_weight",
+    "imm_p_pump", "imm_p_flat", "imm_p_dump", "sr_dump_log",
 ];
 const NFEAT: usize = NAMES.len();
 
@@ -98,6 +99,37 @@ impl Kalman {
         self.p00 = (1.0 - k0) * p00;
         self.p01 = (1.0 - k0) * p01;
         self.p11 = p11 - k1 * p01;
+    }
+}
+
+/// IMM-style regime filter (Blom & Bar-Shalom 1988, radar tracking of manoeuvring targets), reduced to its regime
+/// part: three motion models of the log price per second (pump: drift +0.05/s, flat: 0, dump: -0.10/s, each with
+/// its own noise), a Markov switch between them (stay 0.95 per trade), and Bayes' rule on each trade's move;
+/// p = P(regime | trades so far). Plus the Shiryaev-Roberts statistic for "the coin switched to dump":
+/// R = (1 + R) x f_dump / f_flat, the fastest change detector for a given false-alarm rate (Pollak 1985).
+/// Fixed settings, not tuned on data.
+struct Imm { p: [f64; 3], sr: f64, last: Option<f64> }
+
+impl Imm {
+    const MU: [f64; 3] = [0.05, 0.0, -0.10];
+    const SD: [f64; 3] = [0.08, 0.03, 0.15];
+    const STAY: f64 = 0.95;
+    fn new() -> Self { Imm { p: [0.3, 0.5, 0.2], sr: 0.0, last: None } }
+    fn dens(m: usize, r: f64, dt: f64, sol: f64) -> f64 {
+        let var = Self::SD[m].powi(2) * dt + 0.0004 / (0.05 + sol);
+        (-(r - Self::MU[m] * dt).powi(2) / (2.0 * var)).exp() / var.sqrt()
+    }
+    fn step(&mut self, gap: f64, z: f64, sol: f64) {
+        let Some(prev) = self.last.replace(z) else { return };
+        let dt = gap.max(0.05);
+        let r = z - prev;
+        let mv = (1.0 - Self::STAY) / 2.0;
+        let pr: Vec<f64> = (0..3).map(|j| (0..3).map(|i| self.p[i] * if i == j { Self::STAY } else { mv }).sum()).collect();
+        let l: Vec<f64> = (0..3).map(|m| Self::dens(m, r, dt, sol)).collect();
+        let s: f64 = pr.iter().zip(&l).map(|(a, b)| a * b).sum::<f64>().max(1e-300);
+        for ((pm, &a), &b) in self.p.iter_mut().zip(&pr).zip(&l) { *pm = a * b / s; }
+        let lr = (l[2] / l[1].max(1e-300)).min(1e6);
+        self.sr = ((1.0 + self.sr) * lr).min(1e12);
     }
 }
 
@@ -145,6 +177,7 @@ fn features(c: &Coin, h: &Hist) -> Vec<Vec<f64>> {
     let (mut hf, mut hs, mut bf, mut sf, mut last_t) = (0.0f64, 0.0f64, 0.0f64, 0.0f64, 0i64);
     let (mut dev_sold, mut linked_sold) = (0.0f64, 0.0f64);
     let mut kal = Kalman::new(ev.first().map_or(0.0, |e| e.x.ln()));
+    let mut imm = Imm::new();
     let x_at = |dt: i64, upto: usize| -> f64 { let k = ev[..=upto].partition_point(|p| p.dt <= dt); if k == 0 { 1.0 } else { ev[k - 1].x } };
     for (i, e) in ev.iter().enumerate() {
         if e.dt > HOLD_MS { break; }
@@ -155,6 +188,7 @@ fn features(c: &Coin, h: &Hist) -> Vec<Vec<f64>> {
         bf *= df; sf *= df;
         if e.buy { bf += e.sol } else { sf += e.sol }
         kal.step(gap, e.x.ln(), e.sol);
+        imm.step(gap, e.x.ln(), e.sol);
         last_t = e.dt;
         if !e.buy && e.role == 1 { dev_sold += e.sol }
         if !e.buy && e.role == 2 { linked_sold += e.sol }
@@ -189,6 +223,7 @@ fn features(c: &Coin, h: &Hist) -> Vec<Vec<f64>> {
             h.good_peak_med - dt_s, c.pre_rise, h.top_share, (e.x0 / median(&mut tb)).ln(), (e.x0 / median(&mut db)).ln(), h.top_peak_med - dt_s,
             e.x.ln() - kal.l, kal.v, kal.p11.sqrt(), kal.v / kal.p11.sqrt().max(1e-9),
             knn.0, knn.1, knn.2,
+            imm.p[0], imm.p[1], imm.p[2], imm.sr.ln_1p(),
         ]);
     }
     out
@@ -442,6 +477,12 @@ fn main() {
     let subsets: Vec<(&str, Vec<usize>)> = vec![
         ("all test coins", te_i.clone()),
         ("ML-2 buys: pre-launch P(rug) < 0.3", te_i.iter().copied().filter(|&i| coins[i].pre_rug < 0.3).collect()),
+        ("RAM gate: pre-launch score in top 50 %", {
+            let mut s: Vec<f64> = te_i.iter().map(|&i| coins[i].pre_rise).filter(|v| v.is_finite()).collect();
+            s.sort_by(|a, b| b.total_cmp(a));
+            let cut = s.get(s.len() / 2).copied().unwrap_or(0.0);
+            te_i.iter().copied().filter(|&i| coins[i].pre_rise >= cut).collect()
+        }),
         ("ML-2 buys: P(rug) < 0.3 and P(rise) in top 30 %", {
             let mut s: Vec<f64> = te_i.iter().map(|&i| coins[i].pre_rise).filter(|v| v.is_finite()).collect();
             s.sort_by(|a, b| b.total_cmp(a));
